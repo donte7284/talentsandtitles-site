@@ -1,0 +1,315 @@
+<!-- @config -->
+{"no":23,
+ "hook_html":"Ten pieces of silver.<br>One lost.<br>She won't stop.",
+ "turn_at":"Nine out of ten","turn_html":"Nine out of ten isn't the count. <em>Find the one that's missing.</em>","turn_size":80,"turn_hl":"Find the one",
+ "question_at":"What have you stopped","question":"What have you stopped looking for because most of it is fine?",
+ "ref":"LUKE 15 : 8–10","send":"Send this to someone who knows every number.",
+ "theme":{"sky-a":"#3b2716","sky-b":"#2a1a0e","sky-c":"#1c1109","sky-d":"#100904","beam":"255,222,170"}}
+<!-- @css -->
+/* claymation set (as ep19): a lit warm-tan clay room between a dark studio band on top (hook, labels)
+   and a dark band below (captions at y 1330 stay cream on dark) */
+#bgWarm{opacity:1;inset:auto;left:26px;right:26px;top:574px;height:722px;border-radius:46px;
+  background:
+    radial-gradient(760px 300px at 50% 12%, rgba(255,242,214,.55), rgba(255,242,214,0) 70%),
+    linear-gradient(180deg,#f8d8a4 0%,#f2c98a 27%,#e7ad6c 31%,#dc9452 48%,#c47a3e 78%,#a45f2b 100%);
+  box-shadow:inset 0 -40px 70px rgba(70,30,6,.45), inset 0 18px 30px rgba(255,255,255,.18), 0 30px 90px rgba(0,0,0,.65)}
+.beam{opacity:.18}
+#hook{top:205px}
+#hook .big{font-size:88px}
+#lblNine,#lblCandle,#lblSweep,#lblSeek,#lblFind,#lblFound,#lblFriends,#lblRejoice,#lblPiece{opacity:0}
+.label{text-shadow:0 3px 14px rgba(0,0,0,.6)}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="cCream" cx=".34" cy=".28" r=".9"><stop offset="0" stop-color="#fffdf2"/><stop offset=".5" stop-color="#efe6cf"/><stop offset="1" stop-color="#b5a582"/></radialGradient>
+          <radialGradient id="cEarth" cx=".34" cy=".2" r=".95"><stop offset="0" stop-color="#f0b679"/><stop offset=".45" stop-color="#c97f42"/><stop offset="1" stop-color="#7a4320"/></radialGradient>
+          <radialGradient id="cRug" cx=".42" cy=".3" r=".8"><stop offset="0" stop-color="#e98f6e"/><stop offset=".55" stop-color="#c8553d"/><stop offset="1" stop-color="#7e2c1a"/></radialGradient>
+          <radialGradient id="cRed" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#ff9a80"/><stop offset=".45" stop-color="#e94f37"/><stop offset="1" stop-color="#8a2313"/></radialGradient>
+          <radialGradient id="cBlue" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#9fd0f6"/><stop offset=".45" stop-color="#3f88c5"/><stop offset="1" stop-color="#1b4572"/></radialGradient>
+          <radialGradient id="cSilver" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9ced6"/><stop offset="1" stop-color="#687079"/></radialGradient>
+          <radialGradient id="cGold" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#f6c90e"/><stop offset="1" stop-color="#8f6a04"/></radialGradient>
+          <radialGradient id="cGreen" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#b9f0a0"/><stop offset=".45" stop-color="#5bb153"/><stop offset="1" stop-color="#2c6a28"/></radialGradient>
+          <radialGradient id="cWax" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#fffdf2"/><stop offset=".5" stop-color="#f1e4c4"/><stop offset="1" stop-color="#b9a47a"/></radialGradient>
+          <radialGradient id="cFlame" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffc23a"/><stop offset="1" stop-color="#e8621c"/></radialGradient>
+          <radialGradient id="warmGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+          <linearGradient id="cPole" x1="0" x2="1"><stop offset="0" stop-color="#a8642a"/><stop offset=".5" stop-color="#8a4b16"/><stop offset="1" stop-color="#4f2a0b"/></linearGradient>
+          <linearGradient id="cStraw" x1="0" x2="1"><stop offset="0" stop-color="#b88a2a"/><stop offset=".5" stop-color="#f2cf6a"/><stop offset="1" stop-color="#9a6e1a"/></linearGradient>
+          <radialGradient id="softSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a1a06" stop-opacity=".5"/><stop offset=".6" stop-color="#3a1a06" stop-opacity=".22"/><stop offset="1" stop-color="#3a1a06" stop-opacity="0"/></radialGradient>
+          <radialGradient id="holeG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+          <pattern id="fp" width="90" height="70" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke-linecap="round">
+              <path d="M10 30 Q25 14 42 28" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+              <path d="M14 36 Q27 24 40 35" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+              <path d="M52 58 Q66 44 82 56" stroke="#5a2a0a" stroke-opacity=".12" stroke-width="2"/>
+              <path d="M56 64 Q67 54 78 62" stroke="#5a2a0a" stroke-opacity=".08" stroke-width="2"/>
+              <path d="M60 14 Q70 8 80 16" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+            </g>
+          </pattern>
+          <mask id="darkMask" maskUnits="userSpaceOnUse" x="0" y="540" width="1080" height="800">
+            <rect x="0" y="540" width="1080" height="800" fill="#fff"/>
+            <circle id="lightHole" cx="170" cy="930" r="0" fill="url(#holeG)"/>
+          </mask>
+        </defs>
+        <g id="room"></g>
+        <g id="rugG"></g>
+        <g id="houses"></g>
+        <g id="counter"></g>
+        <g id="coins"></g>
+        <g id="chestG"></g>
+        <g id="broomW"></g>
+        <g id="dust"></g>
+        <rect id="dark" x="0" y="556" width="1080" height="750" fill="#140904" opacity="0" mask="url(#darkMask)"/>
+        <g id="candleW"></g>
+        <g id="fx"></g>
+      </svg>
+      <div id="lblNine" class="label c" style="top:470px;font-size:36px">NINE STILL THERE</div>
+      <div id="lblCandle" class="label c" style="top:470px;font-size:36px">SHE LIGHTS A CANDLE</div>
+      <div id="lblSweep" class="label c" style="top:470px;font-size:36px">SWEEPS THE HOUSE</div>
+      <div id="lblSeek" class="label c" style="top:470px;font-size:36px">SEEKS DILIGENTLY</div>
+      <div id="lblFind" class="label c" style="top:470px;font-size:36px">TILL SHE FINDS IT</div>
+      <div id="lblFound" class="label c" style="top:470px;font-size:40px">FOUND</div>
+      <div id="lblFriends" class="label c" style="top:470px;font-size:34px">FRIENDS AND NEIGHBOURS</div>
+      <div id="lblRejoice" class="label c" style="top:470px;font-size:38px">REJOICE WITH ME</div>
+      <div id="lblPiece" class="label c" style="top:470px;font-size:32px">THE PIECE WHICH I HAD LOST</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  const CX = i => 198 + i*76, CY = 1092, LOST = 7, CHEST = [930, 1010], CAND = [170, 1000];
+  window.EP23 = {CX, CY, LOST, CHEST, CAND};
+
+  // room: a clay floor line, a shelf on the wall
+  const rm = $("room");
+  mk("rect", {x:40, y:784, width:1000, height:14, rx:7, fill:"#b06a33", opacity:.55}, rm);
+  mk("rect", {id:"shelf", x:70, y:770, width:940, height:20, rx:10, fill:"url(#cPole)", opacity:0}, rm);
+
+  // the rug the coins sit on
+  const rug = mk("g", {id:"rug", opacity:0}, $("rugG"));
+  mk("ellipse", {cx:552, cy:1112, rx:440, ry:104, fill:"url(#softSh)"}, rug);
+  mk("ellipse", {cx:540, cy:1100, rx:420, ry:92, fill:"url(#cRug)"}, rug);
+  mk("ellipse", {cx:540, cy:1100, rx:420, ry:92, fill:"url(#fp)"}, rug);
+  mk("ellipse", {cx:540, cy:1100, rx:370, ry:72, fill:"none", stroke:"#f6c90e", "stroke-opacity":.55, "stroke-width":6, "stroke-dasharray":"22 14"}, rug);
+
+  // ten silver clay coins (standing a little, so they read as coins)
+  function coin(parent, x, y, id){
+    const o = mk("g", {transform:`translate(${x} ${y})`}, parent);
+    const g = mk("g", {id, opacity:0}, o);
+    mk("ellipse", {cx:6, cy:24, rx:36, ry:9, fill:"url(#softSh)"}, g);
+    mk("ellipse", {cx:0, cy:6, rx:32, ry:30, fill:"#5d636b"}, g);
+    mk("ellipse", {cx:0, cy:0, rx:32, ry:30, fill:"url(#cSilver)"}, g);
+    mk("ellipse", {cx:0, cy:0, rx:32, ry:30, fill:"url(#fp)"}, g);
+    mk("ellipse", {cx:0, cy:0, rx:21, ry:19, fill:"none", stroke:"#7d848d", "stroke-opacity":.6, "stroke-width":3}, g);
+    mk("ellipse", {cx:-10, cy:-12, rx:10, ry:5, fill:"#fff", opacity:.55, transform:"rotate(-30 -10 -12)"}, g);
+    return g;
+  }
+  for(let i=0;i<10;i++) if(i !== LOST) coin($("coins"), CX(i), CY, "co"+i);
+  // the empty place of the lost one
+  mk("ellipse", {id:"gap", cx:CX(LOST), cy:CY, rx:40, ry:38, fill:"none", stroke:"#d9735a", "stroke-width":6, "stroke-dasharray":"14 10", opacity:0}, $("coins"));
+  const gl = mk("text", {id:"gapLbl", x:CX(LOST), y:CY + 76, "text-anchor":"middle", "font-family":"Inter", "font-weight":800, "font-size":24, "letter-spacing":4, fill:"#7e2c1a", opacity:0}, $("coins"));
+  gl.textContent = "LOST";
+  // the lost coin itself lives in fx (it travels above the dark)
+  coin($("fx"), CX(LOST), CY, "co7");
+  mk("ellipse", {id:"foundRing", cx:CHEST[0], cy:CHEST[1] - 150, rx:58, ry:56, fill:"none", stroke:"#f6c90e", "stroke-width":8, opacity:0}, $("fx"));
+  mk("ellipse", {id:"pieceRing", cx:CX(LOST), cy:CY - 170, rx:66, ry:64, fill:"none", stroke:"#f6c90e", "stroke-width":8, opacity:0}, $("fx"));
+  mk("ellipse", {id:"rowRing", cx:540, cy:CY, rx:420, ry:70, fill:"none", stroke:"#f6c90e", "stroke-width":9, opacity:0}, $("fx"));
+
+  // a clay chest in the far corner (the coin rolls behind it)
+  const ch0 = mk("g", {transform:`translate(${CHEST[0]} ${CHEST[1]})`}, $("chestG"));
+  const ch = mk("g", {id:"chest", opacity:0}, ch0);
+  mk("ellipse", {cx:10, cy:6, rx:110, ry:18, fill:"url(#softSh)"}, ch);
+  mk("rect", {x:-90, y:-120, width:180, height:120, rx:18, fill:"url(#cEarth)"}, ch);
+  mk("rect", {x:-90, y:-120, width:180, height:120, rx:18, fill:"url(#fp)"}, ch);
+  mk("path", {d:"M-96 -112 Q0 -176 96 -112 L96 -104 L-96 -104 Z", fill:"url(#cPole)"}, ch);
+  mk("rect", {x:-96, y:-108, width:192, height:16, rx:8, fill:"#5a2a0a"}, ch);
+  mk("rect", {x:-14, y:-100, width:28, height:36, rx:6, fill:"url(#cGold)"}, ch);
+  mk("ellipse", {cx:-40, cy:-74, rx:22, ry:10, fill:"#fff2d8", opacity:.25}, ch);
+
+  // the counter tile on the wall: n / 10
+  const co = mk("g", {transform:"translate(540 680)"}, $("counter"));
+  const ct = mk("g", {id:"ct", opacity:0}, co);
+  mk("ellipse", {cx:10, cy:66, rx:120, ry:12, fill:"url(#softSh)"}, ct);
+  mk("rect", {x:-116, y:-56, width:232, height:112, rx:32, fill:"url(#cCream)"}, ct);
+  mk("rect", {x:-116, y:-56, width:232, height:112, rx:32, fill:"url(#fp)"}, ct);
+  mk("rect", {id:"ctBad", x:-116, y:-56, width:232, height:112, rx:32, fill:"url(#cRed)", opacity:0}, ct);
+  mk("rect", {id:"ctOk", x:-126, y:-66, width:252, height:132, rx:40, fill:"none", stroke:"#f6c90e", "stroke-width":8, opacity:0}, ct);
+  for(let n=0;n<=10;n++){ const t = mk("text", {id:"cn"+n, x:-14, y:22, "text-anchor":"end", "font-family":"Inter", "font-weight":800, "font-size":64, fill:"#5a2a0a", opacity:n===0?1:0}, ct); t.textContent = n; }
+  const sl = mk("text", {x:-6, y:22, "font-family":"Inter", "font-weight":800, "font-size":44, fill:"#8a6a3a"}, ct); sl.textContent = "/ 10";
+
+  // friends and neighbours: little clay houses on the shelf, windows that light
+  const HX = [140, 270, 810, 940], HC = ["url(#cBlue)", "url(#cGreen)", "url(#cRed)", "url(#cBlue)"];
+  HX.forEach((x, i) => {
+    const o = mk("g", {transform:`translate(${x} 770)`}, $("houses"));
+    const h = mk("g", {id:"hs"+i, opacity:0}, o);
+    mk("rect", {x:-44, y:-84, width:88, height:84, rx:12, fill:"url(#cCream)"}, h);
+    mk("rect", {x:-44, y:-84, width:88, height:84, rx:12, fill:"url(#fp)"}, h);
+    mk("path", {d:"M-56 -78 L0 -132 L56 -78 Q0 -70 -56 -78 Z", fill:HC[i]}, h);
+    mk("rect", {x:-14, y:-46, width:28, height:46, rx:12, fill:"url(#cPole)"}, h);
+    mk("rect", {id:"hw"+i, x:-34, y:-70, width:18, height:18, rx:5, fill:"#5a3a1a"}, h);
+    mk("rect", {id:"hl"+i, x:-34, y:-70, width:18, height:18, rx:5, fill:"#ffd36b", opacity:0}, h);
+    mk("rect", {id:"hw2"+i, x:16, y:-70, width:18, height:18, rx:5, fill:"#5a3a1a"}, h);
+    mk("rect", {id:"hl2"+i, x:16, y:-70, width:18, height:18, rx:5, fill:"#ffd36b", opacity:0}, h);
+  });
+
+  // the clay candle on a dish (it is carried around the room)
+  const cw = mk("g", {transform:`translate(${CAND[0]} ${CAND[1]})`}, $("candleW"));
+  const cd = mk("g", {id:"candle", opacity:0}, cw);
+  mk("circle", {id:"glow", cx:0, cy:-140, r:170, fill:"url(#warmGlow)", opacity:0}, cd);
+  mk("ellipse", {cx:8, cy:8, rx:70, ry:12, fill:"url(#softSh)"}, cd);
+  mk("ellipse", {cx:0, cy:0, rx:58, ry:16, fill:"#6e2618"}, cd);
+  mk("ellipse", {cx:0, cy:-6, rx:58, ry:16, fill:"url(#cRed)"}, cd);
+  mk("rect", {x:-22, y:-110, width:44, height:104, rx:14, fill:"url(#cWax)"}, cd);
+  mk("rect", {x:-22, y:-110, width:44, height:104, rx:14, fill:"url(#fp)"}, cd);
+  mk("path", {d:"M-14 -104 Q-18 -80 -12 -66", fill:"none", stroke:"#fffdf2", "stroke-width":6, "stroke-linecap":"round", opacity:.8}, cd);
+  mk("rect", {x:-2, y:-124, width:4, height:16, rx:2, fill:"#2a1a0e"}, cd);
+  const fl = mk("g", {id:"flame", opacity:0, transform:"translate(0 -122)"}, cd);
+  mk("path", {id:"flameP", d:"M0 0 C-18 -8 -16 -34 0 -62 C16 -34 18 -8 0 0 Z", fill:"url(#cFlame)"}, fl);
+  mk("path", {d:"M0 -4 C-7 -10 -6 -22 0 -34 C6 -22 7 -10 0 -4 Z", fill:"#fffbe6"}, fl);
+
+  // the clay broom
+  const bw = mk("g", {transform:"translate(260 1180)"}, $("broomW"));
+  const br = mk("g", {id:"broom", opacity:0}, bw);
+  mk("ellipse", {cx:10, cy:10, rx:80, ry:12, fill:"url(#softSh)"}, br);
+  mk("rect", {x:-7, y:-300, width:14, height:236, rx:7, fill:"url(#cPole)", transform:"rotate(18 0 -70)"}, br);
+  mk("path", {d:"M-40 -74 L36 -74 Q62 -20 64 6 Q0 18 -64 6 Q-62 -20 -40 -74 Z", fill:"url(#cStraw)"}, br);
+  mk("path", {d:"M-40 -74 L36 -74 Q62 -20 64 6 Q0 18 -64 6 Q-62 -20 -40 -74 Z", fill:"url(#fp)"}, br);
+  mk("rect", {x:-44, y:-84, width:84, height:16, rx:8, fill:"url(#cRed)"}, br);
+  [-36,-18,0,18,36].forEach(x => mk("path", {d:`M${x*0.7} -64 L${x} 4`, stroke:"#9a6e1a", "stroke-width":3, "stroke-opacity":.6}, br));
+  // dust puffs
+  for(let i=0;i<9;i++){ const x = 320 + i*64, y = 1196 + (i%3)*10;
+    mk("circle", {id:"ds"+i, cx:x, cy:y, r:14 + (i%3)*6, fill:"url(#cCream)", opacity:0}, $("dust")); }
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper, G = window.EP23, hookOff = K.EP.hookOff;
+  T.ten = at("ten pieces"); T.silver = at("silver"); T.loses = at("loses one"); T.one = at("one", {from:T.loses});
+  T.will = at("will not stop"); T.stop = at("stop"); T.until = at("until"); T.finds = at("finds it");
+  T.nine = at("Nine are"); T.still = at("still there");
+  T.lights = at("She lights"); T.candle = at("candle"); T.sweeps = at("She sweeps"); T.house = at("house");
+  T.seeks = at("She seeks"); T.dil = at("diligently"); T.till = at("till she find"); T.find = at("find it", {from:T.till});
+  T.when = at("And when"); T.found = at("found it"); T.calleth = at("calleth"); T.friends = at("friends"); T.neigh = at("neighbours"); T.together = at("together");
+  T.rejoice = at("Rejoice"); T.me = at("me"); T.forI = at("for I have"); T.piece = at("piece"); T.lost = at("lost", {from:T.piece});
+  K.camera(tl, [[0, T.nine, 1, 1.03], [T.nine, T.lights, 1.0, 1.04, 0, -8], [T.lights, T.when, 1.02, 1.07, 0, -24],
+                [T.when, T.rejoice, 1.0, 1.05, 0, -10], [T.rejoice, P + .6, 1.02, 1.07, 0, -20]]);
+  const pop = (sel, t, st, d) => tl.fromTo(sel, {opacity:0, scaleX:1.35, scaleY:.25, transformOrigin:"50% 100%"},
+    {opacity:1, scaleX:1, scaleY:1, transformOrigin:"50% 100%", duration:d||.6, ease:"elastic.out(1,.5)", stagger:st||0, immediateRender:false}, t);
+  const sw = (lbl, t, prev) => { if(prev) K.hide(tl, prev, t - .12, {}, .14); K.show(tl, lbl, t, {y:14}, .3); };
+  const squash = (sel, t, k) => tl.to(sel, {scaleY:k||.8, scaleX:2-(k||.8), transformOrigin:"50% 100%", duration:.09, yoyo:true, repeat:1, ease:"power2.out"}, t);
+  const setNum = (n, t, pulse) => {
+    for(let i=0;i<=10;i++) tl.set("#cn"+i, {opacity:i===n?1:0}, t);
+    if(pulse !== false) tl.fromTo("#ct", {scale:1}, {scale:1.14, transformOrigin:"50% 50%", duration:.1, yoyo:true, repeat:1, ease:"power2.out", immediateRender:false}, t);
+  };
+  const all = []; for(let i=0;i<10;i++) all.push("#co"+i);
+
+  // hook: the room, ten coins counted onto the rug, one rolls away behind the chest
+  tl.fromTo("#rug", {opacity:0, scaleY:.5, transformOrigin:"50% 50%"}, {opacity:1, scaleY:1, duration:.5, ease:"back.out(1.6)"}, .05);
+  pop("#ct", .2, 0, .6);
+  pop("#chest", .35, 0, .6);
+  const tc = (T.silver + .3 - T.ten)/10;
+  for(let i=0;i<10;i++){ const t = T.ten - .05 + i*tc;
+    tl.fromTo("#co"+i, {opacity:0, y:-160}, {opacity:1, y:0, duration:.32, ease:"bounce.out", immediateRender:false}, t);
+    setNum(i + 1, t + .2); }
+  // loses one: it hops, rolls off right and disappears behind the chest
+  const dx = G.CHEST[0] - G.CX(G.LOST), dyc = G.CHEST[1] - 60 - G.CY;
+  tl.to("#co7", {y:-70, duration:.18, ease:"power2.out"}, T.loses);
+  tl.to("#co7", {y:0, duration:.18, ease:"power2.in"}, T.loses + .18);
+  tl.to("#co7", {x:dx, y:dyc, rotation:400, transformOrigin:"50% 50%", duration:.55, ease:"power1.in"}, T.one);
+  tl.to("#co7", {opacity:0, duration:.08}, T.one + .5);
+  tl.to("#chest", {x:4, duration:.05, yoyo:true, repeat:3}, T.one + .52);
+  setNum(9, T.one + .55);
+  tl.to("#ctBad", {opacity:.85, duration:.25}, T.one + .55);
+  tl.fromTo("#gap", {opacity:0, scale:.5, transformOrigin:"50% 50%"}, {opacity:1, scale:1, duration:.35, ease:"back.out(2)", immediateRender:false}, T.will - .1);
+  tl.to("#gapLbl", {opacity:1, duration:.3}, T.stop);
+  tl.to("#gap", {scale:1.15, transformOrigin:"50% 50%", duration:.22, yoyo:true, repeat:3, ease:"sine.inOut"}, T.until);
+  tl.to("#ct", {rotation:-4, transformOrigin:"50% 50%", duration:.12, yoyo:true, repeat:3}, T.finds);
+
+  // nine are still there: the nine bounce in turn
+  sw("#lblNine", T.nine);
+  const nine = all.filter(s => s !== "#co7");
+  tl.to(nine.join(","), {y:-34, duration:.16, yoyo:true, repeat:1, ease:"sine.out", stagger:.11}, T.nine + .1);
+  tl.to("#ctBad", {opacity:.55, duration:.3}, T.still);
+  pop("#shelf", T.still + .2, 0, .5);
+
+  // she lights a candle: the room goes dark, a candle pops up, its flame catches, a pool of light opens
+  sw("#lblCandle", T.lights, "#lblNine");
+  tl.to("#dark", {opacity:.88, duration:.5, ease:"power2.out"}, T.lights - .35);
+  pop("#candle", T.lights, 0, .55);
+  tl.fromTo("#flame", {opacity:0, scale:.1, transformOrigin:"50% 100%"}, {opacity:1, scale:1, duration:.35, ease:"back.out(3)", immediateRender:false}, T.candle);
+  tl.to("#glow", {opacity:1, duration:.4}, T.candle + .05);
+  tl.fromTo("#lightHole", {attr:{r:0}}, {attr:{r:430}, duration:.9, ease:"power2.out", immediateRender:false}, T.candle);
+  // the flame flickers from here on
+  const flick = Math.ceil((P - T.candle)/.16);
+  tl.to("#flameP", {scaleX:.82, scaleY:1.08, transformOrigin:"50% 100%", duration:.16, yoyo:true, repeat:flick, ease:"sine.inOut"}, T.candle + .3);
+  tl.to("#glow", {scale:1.06, transformOrigin:"50% 50%", duration:.24, yoyo:true, repeat:Math.ceil(flick*.66), ease:"sine.inOut"}, T.candle + .3);
+
+  // she sweeps the house: broom strokes along the floor, dust puffs
+  sw("#lblSweep", T.sweeps, "#lblCandle");
+  tl.to("#lightHole", {attr:{r:620, cx:420}, duration:.5, ease:"power2.out"}, T.sweeps - .1);
+  pop("#broom", T.sweeps, 0, .45);
+  const sweepEnd = T.seeks - .15, sd = (sweepEnd - T.sweeps - .3)/4;
+  for(let k=0;k<4;k++){
+    const t = T.sweeps + .3 + k*sd, x = 120 + k*130;
+    tl.to("#broom", {x:x, rotation:-14, transformOrigin:"50% 100%", duration:sd*.6, ease:"power2.inOut"}, t);
+    tl.to("#broom", {rotation:6, duration:sd*.4, ease:"power1.out"}, t + sd*.6);
+    for(let j=0;j<2;j++){ const id = "#ds"+(k*2 + j);
+      tl.fromTo(id, {opacity:0, scale:.3, transformOrigin:"50% 50%"}, {opacity:.85, scale:1, y:-26, duration:.3, ease:"power2.out", immediateRender:false}, t + sd*.4 + j*.08);
+      tl.to(id, {opacity:0, y:-60, duration:.35}, t + sd*.4 + j*.08 + .3); }
+  }
+  K.hide(tl, "#broom", T.seeks, {y:30}, .3);
+
+  // she seeks diligently: the light is carried into each corner
+  sw("#lblSeek", T.seeks, "#lblSweep");
+  tl.to("#lightHole", {attr:{r:300}, duration:.4}, T.seeks);
+  const stops = [[T.seeks + .1, 300, -60], [T.dil + .2, 620, -170], [T.till - .2, 760, -40]];
+  stops.forEach(([t, x, y]) => {
+    tl.to("#candle", {x:x - G.CAND[0], y:y + 60, duration:.5, ease:"power2.inOut"}, t);
+    tl.to("#lightHole", {attr:{cx:x + 0, cy:G.CAND[1] + y + 60 - 70}, duration:.5, ease:"power2.inOut"}, t);
+  });
+  // corner of the chest: the chest shakes, and the coin shows
+  sw("#lblFind", T.till, "#lblSeek");
+  tl.to("#chest", {rotation:-5, transformOrigin:"0% 100%", duration:.12, yoyo:true, repeat:3}, T.till + .1);
+  const fx = G.CHEST[0] - G.CX(G.LOST), fy = G.CHEST[1] - 150 - G.CY;
+  tl.set("#co7", {x:fx, y:fy + 80, rotation:0, opacity:0}, T.find - .3);
+  tl.to("#co7", {opacity:1, y:fy, duration:.35, ease:"back.out(2)"}, T.find - .15);
+  tl.fromTo("#foundRing", {opacity:0, scale:.5, transformOrigin:"50% 50%"}, {opacity:1, scale:1.25, duration:.4, ease:"power2.out", immediateRender:false}, T.find);
+  tl.to("#foundRing", {opacity:0, scale:1.7, duration:.5}, T.find + .45);
+  tl.fromTo("#foundRing", {opacity:0, scale:.5}, {opacity:1, scale:1.25, duration:.4, ease:"power2.out", immediateRender:false}, T.find + .75);
+  tl.to("#foundRing", {opacity:0, scale:1.7, duration:.4}, T.find + 1.15);
+
+  // when she hath found it: the light opens, the coin hops home, 10 / 10
+  sw("#lblFound", T.when, "#lblFind");
+  tl.to("#lightHole", {attr:{r:1100}, duration:.8, ease:"power2.in"}, T.when);
+  tl.to("#dark", {opacity:0, duration:.6}, T.when + .4);
+  tl.to("#candle", {x:0, y:0, duration:.5, ease:"power2.inOut"}, T.when);
+  tl.to("#co7", {x:fx*.5, y:fy - 140, duration:.3, ease:"power2.out"}, T.found - .1);
+  tl.to("#co7", {x:0, y:0, duration:.32, ease:"power2.in"}, T.found + .2);
+  squash("#co7", T.found + .52, .7);
+  tl.to("#gap,#gapLbl", {opacity:0, duration:.2}, T.found + .45);
+  setNum(10, T.found + .52);
+  tl.to("#ctBad", {opacity:0, duration:.2}, T.found + .52);
+  tl.to("#ctOk", {opacity:1, duration:.25}, T.found + .52);
+
+  // she calleth her friends and neighbours together: houses pop on the shelf, windows light
+  sw("#lblFriends", T.calleth, "#lblFound");
+  pop("#hs0,#hs1,#hs2,#hs3", T.calleth, .16, .6);
+  [T.friends, T.friends + .3, T.neigh, T.neigh + .3].forEach((t, i) => {
+    tl.to("#hl"+i+",#hl2"+i, {opacity:1, duration:.15}, t); squash("#hs"+i, t, .86); });
+  tl.to("#hs0,#hs1,#hs2,#hs3", {y:-14, duration:.18, yoyo:true, repeat:1, ease:"sine.out", stagger:.1}, T.together);
+  tl.to("#hs0,#hs1", {x:30, duration:.6, ease:"power2.inOut"}, T.together + .5);
+  tl.to("#hs2,#hs3", {x:-30, duration:.6, ease:"power2.inOut"}, T.together + .5);
+
+  // rejoice with me: ten together, gold ring round the row
+  sw("#lblRejoice", T.rejoice, "#lblFriends");
+  tl.to(all.join(","), {y:-46, duration:.2, yoyo:true, repeat:1, ease:"sine.out", stagger:.05}, T.rejoice);
+  tl.fromTo("#rowRing", {opacity:0, scale:.8, transformOrigin:"50% 50%"}, {opacity:1, scale:1, duration:.45, ease:"back.out(1.8)", immediateRender:false}, T.me - .1);
+  tl.to("#hs0,#hs1,#hs2,#hs3", {rotation:6, transformOrigin:"50% 100%", duration:.16, yoyo:true, repeat:3, stagger:.06}, T.me);
+
+  // for I have found the piece which I had lost: the one coin is lifted, gold
+  sw("#lblPiece", T.forI, "#lblRejoice");
+  tl.to("#rowRing", {opacity:.35, duration:.3}, T.forI);
+  tl.to("#co7", {y:-170, scale:1.6, transformOrigin:"50% 50%", duration:.5, ease:"back.out(1.6)"}, T.forI + .1);
+  tl.fromTo("#pieceRing", {opacity:0, scale:.8, transformOrigin:"50% 50%"}, {opacity:1, scale:1.1, duration:.4, ease:"power2.out", immediateRender:false}, T.piece);
+  tl.to("#co7", {rotation:12, duration:.25, yoyo:true, repeat:3, ease:"sine.inOut"}, T.piece + .2);
+  tl.to("#ct", {scale:1.16, transformOrigin:"50% 50%", duration:.14, yoyo:true, repeat:1}, T.lost);
+  tl.to("#pieceRing", {scale:1.35, opacity:0, duration:.5}, T.lost + .2);
+  tl.to(nine.join(","), {y:-18, duration:.14, yoyo:true, repeat:1, ease:"sine.out", stagger:.04}, T.lost + .1);
+});

@@ -1,0 +1,251 @@
+<!-- @config -->
+{"no":22,
+ "hook_html":"Feed the hungry.<br>But don't outrun<br>your strength.",
+ "turn_at":"Pace isn't laziness","turn_html":"Pace isn't laziness. <em>Pace is how you finish.</em>","turn_size":88,"turn_hl":"Pace is how you finish",
+ "question_at":"Where are you running","question":"Where are you running faster than you have strength?",
+ "ref":"MOSIAH 4 : 26–27","send":"Send this to someone close to burning out.",
+ "theme":{"beam":"255,244,222"}}
+<!-- @css -->
+/* paper_cutout story palette: warm paper, layered cut shapes, soft drop shadows (styles/build_b.py, as in ep18) */
+#bg{background:radial-gradient(1100px 1200px at 50% 38%, #f1e6d4 0%, #e9dcc9 55%, #dccab0 100%)}
+.beam{display:none}
+#vignette{background:radial-gradient(900px 1300px at 50% 40%, rgba(0,0,0,0) 55%, rgba(74,46,24,.28) 100%)}
+#grain{opacity:.07}
+#header{color:#7a5418;opacity:1}
+#header span{background:#9c7a2f}
+#mark{color:rgba(74,46,24,.62)}
+#hook{z-index:5;background:#33241a;padding:46px 30px 44px;border-radius:8px;box-shadow:0 16px 30px rgba(58,36,22,.38), 0 3px 0 #4a3424 inset}
+#hook .big{font-size:84px}
+.label{color:#6e4810}
+.label.warn{color:#a8432c}
+#world,#front{position:absolute;left:0;top:0}
+#bread,#garm,#gauge,#runner,#tearMk,#crown,#bigBk,.gv,.bkI,.sh,.odI,#trk,#trk .stp,#prize,#cnt,
+#lblKing,#lblImpart,#lblAccord,#lblAdds,#lblOrder,#lblNot,#lblFaster,#lblDil,#lblPrize{opacity:0}
+<!-- @html -->
+      <svg id="world" class="obj" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="cut" x="-15%" y="-15%" width="130%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/>
+            <feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="0" k2="1" k3="-.08" k4="0" result="tex"/><feDropShadow in="tex" dx="6" dy="12" stdDeviation="7" flood-color="#3a2416" flood-opacity=".35"/></filter>
+          <filter id="cutHi" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/>
+            <feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="0" k2="1" k3="-.08" k4="0" result="tex"/><feDropShadow in="tex" dx="10" dy="22" stdDeviation="12" flood-color="#3a2416" flood-opacity=".38"/></filter>
+        </defs>
+        <!-- back layers: layered paper hills and a ledge -->
+        <g id="back">
+          <path d="M-20 1240 L-20 900 Q200 820 420 880 Q640 940 860 850 Q1000 800 1100 830 L1100 1240 Z" fill="#e6d4b8" filter="url(#cut)"/>
+          <path d="M-20 1240 L-20 1000 Q260 940 520 990 Q780 1040 1100 960 L1100 1240 Z" fill="#dbc29f" filter="url(#cut)"/>
+          <path d="M-10 1200 L1090 1200 L1090 1275 L-10 1275 Z" fill="#a98a6a" filter="url(#cut)"/>
+          <path d="M-10 1200 L1090 1200 L1090 1212 L-10 1212 Z" fill="#c4a785"/>
+        </g>
+        <!-- feed the hungry: a loaf -->
+        <g transform="translate(320 1030)"><g id="bread"></g></g>
+        <!-- clothe the naked: a folded garment -->
+        <g transform="translate(760 1030)"><g id="garm"></g></g>
+        <!-- the crown of the king -->
+        <g transform="translate(540 790)"><g id="crown"></g></g>
+        <!-- one big basket that gives -->
+        <g transform="translate(540 1110)"><g id="bigBk"></g></g>
+        <g id="gives"></g>
+        <!-- baskets of different sizes, each giving its share -->
+        <g id="bks"></g>
+        <!-- wisdom and order: the gifts in numbered rows -->
+        <g id="ord"></g>
+        <!-- strength gauge and the runner -->
+        <g transform="translate(540 1120)"><g id="gauge"></g></g>
+        <g transform="translate(540 1120)"><g id="tearMk"></g></g>
+        <g transform="translate(540 1040)"><g id="runner"></g></g>
+        <!-- be diligent: steady steps to the prize -->
+        <g id="trk"></g>
+        <g transform="translate(940 1000)"><g id="prize"></g></g>
+        <g transform="translate(540 760)"><g id="cnt">
+          <g filter="url(#cut)"><rect x="-110" y="-84" width="220" height="168" rx="10" fill="#fffaf0"/></g>
+          <text id="cntN" x="0" y="22" text-anchor="middle" font-family="Lora" font-weight="700" font-size="84" fill="#7a4a12">1</text>
+          <text x="0" y="62" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" letter-spacing="5" fill="#8a6a3a">STEPS</text>
+        </g></g>
+      </svg>
+      <!-- the ledge front: a dark paper band that carries the captions -->
+      <svg id="front" class="obj" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <rect x="-20" y="1272" width="1120" height="690" fill="#3a281c"/>
+        <g filter="url(#cut)"><path d="M-20 1262 L1100 1262 L1100 1960 L-20 1960 Z" fill="#3a281c"/></g>
+        <path d="M-20 1262 L1100 1262 L1100 1272 L-20 1272 Z" fill="#5a3d29"/>
+        <g stroke="#45301f" stroke-width="3" fill="none" opacity=".9">
+          <path d="M0 1560 Q300 1540 540 1566 T1080 1552"/><path d="M0 1640 Q360 1660 620 1630 T1080 1646"/><path d="M0 1730 Q260 1712 520 1740 T1080 1724"/>
+        </g>
+      </svg>
+      <div id="lblKing" class="label c" style="top:470px;font-size:40px">KING BENJAMIN</div>
+      <div id="lblImpart" class="label c" style="top:470px;font-size:36px">IMPART OF YOUR SUBSTANCE</div>
+      <div id="lblAccord" class="label c" style="top:470px;font-size:32px">ACCORDING TO WHAT HE HATH</div>
+      <div id="lblAdds" class="label c" style="top:470px;font-size:40px">THEN HE ADDS</div>
+      <div id="lblOrder" class="label c" style="top:470px;font-size:40px">WISDOM AND ORDER</div>
+      <div id="lblNot" class="label c warn" style="top:470px;font-size:40px">NOT REQUISITE</div>
+      <div id="lblFaster" class="label c warn" style="top:470px;font-size:32px">FASTER THAN HIS STRENGTH</div>
+      <div id="lblDil" class="label c" style="top:470px;font-size:40px">BE DILIGENT</div>
+      <div id="lblPrize" class="label c" style="top:470px;font-size:40px">WIN THE PRIZE</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  // a paper loaf at the origin, size s
+  function loaf(p, s){
+    const g = mk("g", {transform:`scale(${s})`}, p), c = mk("g", {filter:"url(#cut)"}, g);
+    mk("path", {d:"M-120 30 Q-130 -40 -60 -70 Q0 -92 60 -70 Q130 -40 120 30 Z", fill:"#b9783e"}, c);
+    mk("path", {d:"M-112 18 Q-118 -36 -56 -60 Q0 -80 56 -60 Q118 -36 112 18 Z", fill:"#d9995a"}, g);
+    [-50, 0, 50].forEach(x => mk("path", {d:`M${x-22} -40 Q${x} -58 ${x+22} -30`, fill:"none", stroke:"#f3cf95", "stroke-width":9, "stroke-linecap":"round"}, g));
+    mk("rect", {x:-122, y:22, width:244, height:16, rx:8, fill:"#8f5628"}, g);
+    return g;
+  }
+  // a folded garment
+  function cloth(p, s){
+    const g = mk("g", {transform:`scale(${s})`}, p), c = mk("g", {filter:"url(#cut)"}, g);
+    mk("rect", {x:-120, y:-10, width:240, height:52, rx:8, fill:"#2a6f7a"}, c);
+    mk("rect", {x:-110, y:-56, width:220, height:50, rx:8, fill:"#3d8f8b"}, c);
+    mk("rect", {x:-100, y:-98, width:200, height:46, rx:8, fill:"#e7c26a"}, c);
+    [-30, 8, 46].forEach((y, i) => mk("path", {d:`M-90 ${y-26} L90 ${y-26}`, stroke:i===0 ? "#f6dc93" : "#a8d4c8", "stroke-width":5, "stroke-dasharray":"14 10"}, g));
+    return g;
+  }
+  loaf($("bread"), 1.1); cloth($("garm"), 1.1);
+  // crown
+  { const c = mk("g", {filter:"url(#cutHi)"}, $("crown"));
+    mk("path", {d:"M-150 70 L-150 -40 L-90 10 L-40 -80 L0 0 L40 -80 L90 10 L150 -40 L150 70 Z", fill:"#d9a944"}, c);
+    mk("rect", {x:-150, y:40, width:300, height:34, fill:"#b0832c"}, $("crown"));
+    [-90, 0, 90].forEach((x, i) => mk("circle", {cx:x, cy:57, r:11, fill:i===1 ? "#a8432c" : "#264653"}, $("crown")));
+    [-40, 40].forEach(x => mk("circle", {cx:x, cy:-80, r:12, fill:"#f2d27e"}, $("crown"))); }
+  // basket
+  function basket(p, s){
+    const g = mk("g", {transform:`scale(${s})`}, p), c = mk("g", {filter:"url(#cut)"}, g);
+    mk("path", {d:"M-150 -40 L150 -40 L120 80 L-120 80 Z", fill:"#9c6b45"}, c);
+    mk("rect", {x:-160, y:-56, width:320, height:26, rx:10, fill:"#c89466"}, g);
+    for(let k=0;k<3;k++) mk("path", {d:`M${-140+k*4} ${-6+k*30} L${140-k*4} ${-6+k*30}`, stroke:"#7a4a2e", "stroke-width":6}, g);
+    for(let k=0;k<6;k++){ const x = -110 + k*44; mk("path", {d:`M${x} -30 L${x*0.85} 78`, stroke:"#b98457", "stroke-width":5}, g); }
+    return g;
+  }
+  basket($("bigBk"), 1.15);
+  // gifts from the big basket: 6 small loaves/garments flying out
+  const GV = [[150, 860], [330, 760], [540, 700], [750, 760], [930, 860], [540, 900]];
+  GV.forEach((p, i) => { const o = mk("g", {transform:"translate(540 1060)"}, $("gives")); const g = mk("g", {id:"gv"+i, class:"gv"}, o); (i%2 ? cloth : loaf)(g, .42); g.dataset.x = p[0] - 540; g.dataset.y = p[1] - 1060; });
+  // three baskets of different sizes: big gives 3, middle 2, small 1
+  const BK = [[230, 1.0, 3], [560, .72, 2], [850, .48, 1]];
+  BK.forEach(([x, s, n], i) => {
+    const o = mk("g", {transform:`translate(${x} ${1150 - 40*s})`}, $("bks")), g = mk("g", {id:"bk"+i, class:"bkI"}, o); basket(g, s);
+    for(let k=0;k<n;k++){ const so = mk("g", {transform:`translate(${(k-(n-1)/2)*110*Math.max(s,.7)} ${-110*s - 20})`}, g), sh = mk("g", {class:"sh sh"+i}, so); loaf(sh, .36); }
+  });
+  // numbered rows: 6 gifts, 3 x 2
+  for(let k=0;k<6;k++){
+    const x = 290 + (k%3)*250, y = 790 + Math.floor(k/3)*230;
+    const o = mk("g", {transform:`translate(${x} ${y})`}, $("ord")), g = mk("g", {id:"od"+k, class:"odI"}, o);
+    mk("g", {filter:"url(#cut)"}, g).appendChild(mk("rect", {x:-100, y:-90, width:200, height:180, rx:12, fill:"#fffaf0"}));
+    const it = mk("g", {transform:"translate(0 10)"}, g); (k%2 ? cloth : loaf)(it, .55);
+    mk("circle", {cx:-74, cy:-64, r:24, fill:"#264653"}, g);
+    mk("text", {x:-74, y:-55, "text-anchor":"middle", "font-family":"Inter", "font-weight":800, "font-size":26, fill:"#f4ecd8"}, g).textContent = k+1;
+  }
+  // strength gauge
+  { const g = $("gauge"), c = mk("g", {filter:"url(#cut)"}, g);
+    mk("rect", {x:-400, y:-34, width:800, height:68, rx:34, fill:"#4a3424"}, c);
+    mk("rect", {id:"gFill", x:-388, y:-22, width:776, height:44, rx:22, fill:"#e9c46a"}, g);
+    mk("rect", {x:-388, y:-22, width:776, height:12, rx:6, fill:"#f6dc93", opacity:.7}, g);
+    mk("text", {x:0, y:-58, "text-anchor":"middle", "font-family":"Inter", "font-weight":800, "font-size":26, "letter-spacing":6, fill:"#6e4810"}, g).textContent = "STRENGTH"; }
+  { const g = $("tearMk"); mk("path", {d:"M40 -60 L10 -28 L48 -6 L14 22 L44 58", fill:"none", stroke:"#a8432c", "stroke-width":12, "stroke-linecap":"round", "stroke-linejoin":"round"}, g); }
+  // runner token: a red paper disc with a chevron
+  { const g = $("runner"), c = mk("g", {filter:"url(#cutHi)"}, g);
+    mk("circle", {cx:0, cy:0, r:46, fill:"#c8553d"}, c);
+    mk("path", {d:"M-16 -22 L12 0 L-16 22", fill:"none", stroke:"#fffaf0", "stroke-width":10, "stroke-linecap":"round", "stroke-linejoin":"round"}, g);
+    [[-70,-14],[-90,6],[-66,22]].forEach(([x,y]) => mk("rect", {class:"spd", x, y, width:30, height:6, rx:3, fill:"#a8432c"}, g)); }
+  // diligent track: 8 steps to the prize
+  for(let k=0;k<8;k++){ const x = 110 + k*94; const g = mk("g", {id:"sp"+k, class:"stp"}, $("trk"));
+    mk("g", {filter:"url(#cut)"}, g).appendChild(mk("rect", {x:x-34, y:1060 - k*14, width:68, height:140 + k*14, rx:6, fill:k%2 ? "#e9c46a" : "#d9a944"}));
+    mk("rect", {x:x-34, y:1060 - k*14, width:68, height:10, rx:4, fill:"#f6dc93"}, g); }
+  { const g = $("prize"), c = mk("g", {filter:"url(#cutHi)"}, g);
+    mk("path", {d:"M-34 30 L-50 150 L-18 128 L0 160 L0 40 Z", fill:"#a8432c"}, c);
+    mk("path", {d:"M34 30 L50 150 L18 128 L0 160 L0 40 Z", fill:"#c8553d"}, c);
+    for(let k=0;k<12;k++){ const a = k/12*Math.PI*2; mk("circle", {cx:Math.cos(a)*62, cy:Math.sin(a)*62, r:24, fill:"#d9a944"}, c); }
+    mk("circle", {cx:0, cy:0, r:62, fill:"#e9c46a"}, g); mk("circle", {cx:0, cy:0, r:46, fill:"#fffaf0"}, g);
+    mk("text", {x:0, y:9, "text-anchor":"middle", "font-family":"Inter", "font-weight":800, "font-size":22, "letter-spacing":2, fill:"#7a4a12"}, g).textContent = "PRIZE"; }
+})();
+K.run(function(tl, K){
+  const at = K.at, E = K.E, T = {}, P = K.EP.paper, hookOff = K.EP.hookOff;
+  T.feed = at("feed"); T.hungry = at("hungry"); T.clothe = at("clothe"); T.naked = at("naked");
+  T.warns = at("warns"); T.run1 = at("run"); T.faster1 = at("faster"); T.str1 = at("strength");
+  T.king = at("King Benjamin"); T.impart = at("impart"); T.subst = at("substance"); T.every = at("every man"); T.according = at("according"); T.hath = at("hath");
+  T.then = at("Then he adds"); T.see = at("see that"); T.things = at("things"); T.done = at("done"); T.wisdom = at("wisdom"); T.order = at("order");
+  T.for = at("For it is not"); T.not = at("not requisite"); T.req = at("requisite"); T.run2 = at("run", {from:T.for}); T.faster2 = at("faster", {from:T.for}); T.str2 = at("strength", {from:T.for});
+  T.andyet = at("And yet"); T.dil = at("diligent"); T.thereby = at("thereby"); T.win = at("win"); T.prize = at("prize");
+  tl.fromTo("#hook", {opacity:0}, {opacity:1, duration:.15, ease:"none", immediateRender:true}, .05);
+  K.camera(tl, [[0, T.king - .2, 1, 1.05], [T.king - .2, T.then - .1, 1.0, 1.045], [T.then - .1, T.for - .1, 1.0, 1.05], [T.for - .1, T.andyet - .1, 1.0, 1.05], [T.andyet - .1, P + .6, 1.01, 1.06]]);
+  const lbl = (sel, t, tOff) => { K.show(tl, sel, t, {y:14}, .3); if(tOff) K.hide(tl, sel, tOff, {}, .2); };
+  const fill = (sx, t, d, col) => { tl.to("#gFill", {scaleX:sx, transformOrigin:"0% 50%", duration:d, ease:"power1.in"}, t); if(col) tl.to("#gFill", {fill:col, duration:d*.6}, t + d*.3); };
+
+  // hook: feed the hungry (a loaf), clothe the naked (a folded garment)
+  tl.fromTo("#bread", {opacity:0, y:-500, rotation:-12}, {opacity:1, y:0, rotation:0, duration:.5, ease:"back.out(1.5)", immediateRender:false}, T.feed - .1);
+  tl.to("#bread", {scaleY:.92, duration:.1, yoyo:true, repeat:1, transformOrigin:"50% 100%"}, T.hungry);
+  tl.fromTo("#garm", {opacity:0, scaleX:0, rotation:8}, {opacity:1, scaleX:1, rotation:0, duration:.5, ease:"back.out(1.6)", transformOrigin:"50% 50%", immediateRender:false}, T.clothe - .05);
+  tl.to("#garm", {rotation:-4, duration:.2, yoyo:true, repeat:1, ease:"sine.inOut"}, T.naked);
+  // ... then warns them not to run faster than they have strength: a gauge; the runner outruns it
+  tl.to("#bread,#garm", {y:-170, scale:.8, duration:.5, ease:K.IO, transformOrigin:"50% 50%"}, T.warns - .2);
+  K.show(tl, "#gauge", T.warns, {y:60}, .4);
+  tl.set("#runner", {x:-400}, 0);
+  tl.fromTo("#runner", {opacity:0, x:-440}, {opacity:1, x:-380, duration:.25, immediateRender:false}, T.run1 - .15);
+  tl.to("#runner", {x:380, duration:1.0, ease:"power2.in"}, T.faster1 - .1);
+  fill(.12, T.faster1 + .2, .9, "#c8553d");
+  tl.to("#runner", {y:60, rotation:80, scale:.7, duration:.35, ease:"power2.in"}, T.str1 + .2);
+  tl.to("#bread,#garm", {x:"+=8", duration:.06, yoyo:true, repeat:3, ease:"none"}, T.str1 + .1);
+
+  // King Benjamin: the gauge leaves, a crown
+  tl.to("#gauge,#runner,#bread,#garm", {opacity:0, y:"+=240", duration:.45, ease:"power2.in", stagger:.04}, T.king - .35);
+  lbl("#lblKing", Math.max(T.king, hookOff + .05), T.impart - .1);
+  tl.fromTo("#crown", {opacity:0, y:-300, rotation:-10}, {opacity:1, y:0, rotation:0, duration:.55, ease:"back.out(1.5)", immediateRender:false}, T.king);
+  tl.to("#crown", {scale:1.06, duration:.2, yoyo:true, repeat:1, transformOrigin:"50% 50%"}, at("Benjamin") + .2);
+  // impart of your substance: a basket gives out loaves and garments
+  lbl("#lblImpart", T.impart, T.every - .1);
+  tl.to("#crown", {y:-200, scale:.5, opacity:0, duration:.45, ease:"power2.in", transformOrigin:"50% 50%"}, T.impart - .1);
+  tl.fromTo("#bigBk", {opacity:0, y:400}, {opacity:1, y:0, duration:.45, ease:"back.out(1.3)", immediateRender:false}, T.impart);
+  for(let i=0;i<6;i++){ const el = document.getElementById("gv"+i), t0 = T.of = T.impart + .45 + i*.17;
+    tl.fromTo(el, {opacity:0, x:0, y:0, scale:.4}, {opacity:1, x:+el.dataset.x, y:+el.dataset.y, scale:1, duration:.5, ease:"back.out(1.4)", immediateRender:false}, t0); }
+  tl.to("#bigBk", {scaleY:.94, duration:.1, yoyo:true, repeat:5, transformOrigin:"50% 100%"}, T.impart + .45);
+  // every man according to that which he hath: three baskets of different sizes, each its share
+  lbl("#lblAccord", T.every, T.then - .15);
+  tl.to(".gv,#bigBk", {opacity:0, y:"+=200", duration:.4, ease:"power2.in", stagger:.03}, T.every - .2);
+    [0,1,2].forEach(i => K.show(tl, "#bk"+i, T.every + .15 + i*.15, {y:300}, .45));
+  [0,1,2].forEach(i => tl.fromTo(".sh"+i, {opacity:0, y:120}, {opacity:1, y:0, duration:.4, ease:"back.out(1.6)", stagger:.15, immediateRender:false}, T.according + i*.3));
+  tl.to(".bkI", {y:"-=10", duration:.12, yoyo:true, repeat:1, stagger:.12, ease:"sine.inOut"}, T.hath);
+
+  // then he adds: see that all these things are done in wisdom and order -> numbered rows
+  lbl("#lblAdds", T.then, T.wisdom - .1);
+  tl.to(".bkI", {opacity:0, y:"+=260", duration:.45, ease:"power2.in", stagger:.06}, T.then - .1);
+  for(let k=0;k<6;k++){ const t0 = T.see + k*((T.done - T.see)/6);
+    tl.fromTo("#od"+k, {opacity:0, x:(k%3-1)*-120 + (k*53%90-45), y:-160 + (k*37%80), rotation:(k%2 ? 18 : -22)}, {opacity:1, x:(k%3-1)*-60, y:-60, rotation:(k%2 ? 9 : -11), duration:.4, ease:"back.out(1.3)", immediateRender:false}, t0); }
+  lbl("#lblOrder", T.wisdom, T.for - .1);
+  tl.to(".odI", {x:0, y:0, rotation:0, duration:.45, ease:"back.out(1.6)", stagger:.08}, T.wisdom);
+  tl.to(".odI", {scale:1.06, duration:.15, yoyo:true, repeat:1, stagger:.06, transformOrigin:"50% 50%"}, T.order + .2);
+
+  // for it is not requisite that a man should run faster than he has strength: the gauge tears
+  tl.to(".odI", {opacity:0, y:"+=280", duration:.45, ease:"power2.in", stagger:.04}, T.for - .2);
+  lbl("#lblNot", T.not, T.run2 - .1);
+  tl.set("#gFill", {scaleX:1, fill:"#e9c46a"}, T.for);
+  tl.set("#runner", {x:-380, y:0, rotation:0, scale:1}, T.for);
+  tl.set("#gauge", {y:0}, T.for);
+  K.show(tl, "#gauge", T.for, {y:80}, .45);
+  tl.to("#runner", {opacity:1, duration:.3}, T.req);
+  tl.to("#runner", {x:-300, duration:.4, ease:"sine.inOut", yoyo:true, repeat:1}, T.req + .1);
+  lbl("#lblFaster", T.run2);
+  tl.to("#runner", {x:380, duration:1.1, ease:"power2.in"}, T.run2);
+  fill(.04, T.faster2, 1.0, "#a8432c");
+  tl.to("#gauge", {x:"+=10", duration:.05, yoyo:true, repeat:5, ease:"none"}, T.str2);
+  tl.fromTo("#tearMk", {opacity:0, scale:1.6}, {opacity:1, scale:1, duration:.25, ease:"back.out(2)", transformOrigin:"50% 50%", immediateRender:false}, T.str2 + .05);
+  tl.to("#gauge", {rotation:4, duration:.3, ease:"power2.out", transformOrigin:"0% 50%"}, T.str2 + .2);
+  tl.to("#runner", {y:90, rotation:110, scale:.6, duration:.4, ease:"power2.in"}, T.str2 + .3);
+
+  // and yet he should be diligent: steady steps up to the prize
+  K.hide(tl, "#lblFaster", T.andyet - .15, {}, .2);
+  tl.to("#gauge,#tearMk,#runner", {opacity:0, y:"+=260", duration:.45, ease:"power2.in", stagger:.05}, T.andyet - .2);
+  lbl("#lblDil", T.dil, T.win - .1);
+  tl.set("#trk", {opacity:1}, T.andyet);
+  K.show(tl, "#cnt", T.dil, {scale:.6}, .35);
+  const tEnd = T.prize - .2, step = (tEnd - T.andyet)/8;
+  for(let k=0;k<8;k++) tl.fromTo("#sp"+k, {opacity:0, y:220}, {opacity:1, y:0, duration:.35, ease:"back.out(1.5)", immediateRender:false}, T.andyet + k*step);
+  const cn = document.getElementById("cntN"), cv = {v:1}, upd = () => { cn.textContent = Math.max(1, Math.round(cv.v)); };
+  tl.fromTo(cv, {v:1}, {v:8, duration:7*step, ease:"steps(7)", onUpdate:upd, immediateRender:false}, T.andyet);
+  for(let k=0;k<8;k++) tl.to("#cnt", {scale:1.08, duration:.08, yoyo:true, repeat:1, transformOrigin:"50% 50%"}, T.andyet + k*step + .1);
+  lbl("#lblPrize", T.win);
+  tl.fromTo("#prize", {opacity:0, y:-400, rotation:-30}, {opacity:1, y:0, rotation:0, duration:.5, ease:"back.out(1.6)", transformOrigin:"50% 50%", immediateRender:false}, T.prize - .25);
+  tl.to("#prize", {rotation:8, duration:.2, yoyo:true, repeat:1, ease:"sine.inOut"}, T.prize + .4);
+});
