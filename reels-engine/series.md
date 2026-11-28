@@ -97,6 +97,10 @@ Only an approval of the posted batch counts; a change request means revise, re-p
 | 17 | The ten virgins (stained_glass) | MATTHEW 25 : 1–13 | `public/reels/parable-17-ten-virgins.mp4` | 33.2 s | Sun 29 Nov 2026, 10:00 PT |
 | 18 | Small and simple things (paper_cutout) | ALMA 37 : 1–8 | `public/reels/parable-18-small-simple.mp4` | 35.2 s | Mon 30 Nov 2026, 10:00 PT |
 | 19 | The talents (claymation) | MATTHEW 25 : 14–29 | `public/reels/parable-19-talents.mp4` | 36.8 s | Wed 2 Dec 2026, 10:00 PT |
+| 20 | Nehemiah's wall (ink_wash) | NEHEMIAH 4 : 6–21 | `public/reels/parable-20-nehemiah-wall.mp4` | 32.6 s | Fri 4 Dec 2026, 10:00 PT |
+| 21 | Jethro's advice (stained_glass) | EXODUS 18 : 13–24 | `public/reels/parable-21-jethro.mp4` | 41.0 s | Sun 6 Dec 2026, 10:00 PT |
+| 22 | Don't run faster than your strength (paper_cutout) | MOSIAH 4 : 26–27 | `public/reels/parable-22-run-faster.mp4` | 37.5 s | Mon 7 Dec 2026, 10:00 PT |
+| 23 | The lost coin (claymation) | LUKE 15 : 8–10 | `public/reels/parable-23-lost-coin.mp4` | 37.5 s | Wed 9 Dec 2026, 10:00 PT |
 
 Notes:
 - No. 1 originally said Elisha "asks just one question"; 2 Kings 4:2 has him ask "What shall I do for thee? tell me, what hast thou in the house?" Changed to "The prophet asks her: what do you have in your house?" before it posted: re-voiced at speed 0.92 with pauses before "Nothing" and the punchline, `public/reels/parable-01-widows-oil.mp4` replaced, and both Oct 12 Metricool posts updated to the new video (media link `...parable-01-widows-oil.mp4?v=2`).
@@ -105,21 +109,22 @@ Notes:
 - No. 8-11 are the first episodes on the HyperFrames engine, built on `claude/hyperframes-engine` (Oct 28). The narrations run 91-105 spoken words, above the usual 75-95, so the videos are 33-37 s. Nothing was scheduled when the run started, and the Wed Oct 28 slot had passed, so they went out Fri/Sun/Mon/Wed Oct 30-Nov 4.
 - No. 12-15 are the first styled episodes (weekly run on `claude/stoic-rubin-gjs0lp`, Nov 18), in rotation order ink_wash, stained_glass, paper_cutout, claymation. Nothing was scheduled; the Wed Nov 18 slot had passed, so they go out Fri/Sun/Mon/Wed Nov 20-25. Donte approved the batch in the session. No. 14 rendered at 119 MB and was re-encoded (x264 crf 23) to 15 MB. Light story backgrounds (ink wash, paper, clay) need a dark band behind the captions. Don't use template ids (glass, wood, stone...) for episode elements.
 - No. 16-19 are the Nov 21 scheduled weekly run (branch `claude/stoic-rubin-ffg6b9`), published without Donte's review under his Nov 18 decision; rotation ink_wash, stained_glass, paper_cutout, claymation. The last parable was Wed Nov 25, so they go out Fri/Sun/Mon/Wed Nov 27-Dec 2. No. 18 uses Alma 37:1-8 (Alma hands Helaman the records; 37:6 is the line) and rendered at 103 MB, re-encoded (crf 23) to 15.6 MB. Metricool returned "not found" for some media links in the first minute after the Vercel deploy; a retry a minute later worked.
+- No. 20-23 are the Nov 28 scheduled weekly run (branch `claude/stoic-rubin-xzs2b3`), published without Donte's review; rotation ink_wash, stained_glass, paper_cutout, claymation. The last parable was Wed Dec 2, so they go out Fri/Sun/Mon/Wed Dec 4-9. No. 22 uses Mosiah 4:26-27 (4:26 gives what is to be done in wisdom and order). No. 21 runs 41 s (104 spoken words). No. 22 rendered at 128 MB and No. 20 at 28 MB; both re-encoded (crf 23).
 
 ## Story backlog
 Roughly one Book of Mormon story in every four. References checked against `scripture/`.
 
 | Story | Reference | The builder's turn (draft angle) |
 |---|---|---|
-| Nehemiah's wall | Nehemiah 4:6, 17 | Half the wall done because "the people had a mind to work"; one hand building, the other ready. |
-| Jethro's advice | Exodus 18:13-24 | Moses judged from morning to evening alone; "thou wilt surely wear away." Delegate. |
-| **Don't run faster than your strength** (BoM) | Mosiah 4:27 | Diligent, but in wisdom and order. Pace beats burnout. |
-| The lost coin | Luke 15:8-10 | One of ten missing; she lit a candle and swept until she found it. Track every unit. |
 | Waiting for perfect weather | Ecclesiastes 11:4-6 | "He that observeth the wind shall not sow." Start before conditions are ideal. |
 | Field before house | Proverbs 24:27 | Prepare the work in the field first, then build your house. Income before lifestyle. |
 | **The seed experiment** (BoM) | Alma 32:28-43 | Plant it, watch it swell, nourish it with patience. Test an idea small, then tend it. |
 | **Air in the barges** (BoM) | Ether 2:16-20 | The barges were built "tight like unto a dish"; he asked how they would breathe. Find the flaw before launch. |
 | **Line upon line** (BoM) | 2 Nephi 28:30 | "Here a little and there a little." Skills compound in small pieces. |
+| Bezaleel's skill | Exodus 35:30-35 | Filled "in all manner of workmanship", and put in his heart "that he may teach". Master the craft, then teach it. |
+| **Nephi's temple** (BoM) | 2 Nephi 5:15-17 | Not built "of so many precious things" because they weren't in the land, but the workmanship "exceedingly fine". Build with what you have. |
+| Faithful in the least | Luke 16:10 | "He that is faithful in that which is least is faithful also in much." Small jobs done right earn big ones. |
+| The borrowed axe head | 2 Kings 6:1-7 | Room too strait, every man a beam; the axe head "was borrowed" and fell in the water. Guard what's entrusted to you. |
 Add new ideas at the bottom; mark a story done by moving it to the episode log.
 
 **Keep the backlog stocked (every weekly run):** before writing narrations, if fewer than eight stories would remain after this run's four, add new ones to the bottom until at least eight remain: stories that fit the series (a concrete action a builder can learn from), every reference checked with `verse.py`, about one in four from the Book of Mormon, no story already in the episode log. Name the added stories in the report.
