@@ -1,0 +1,276 @@
+<!-- @config -->
+{"no":26,
+ "hook_html":"Plant a seed.<br>Watch whether<br>it grows.",
+ "turn_at":"Test it small","turn_html":"Test it small. <em>Then tend it.</em>","turn_size":100,"turn_hl":"Then tend it",
+ "question_at":"What idea did you plant","question":"What idea did you plant and stop watering?",
+ "ref":"ALMA 32 : 28–41","send":"Send this to someone with an idea in the ground.",
+ "theme":{"beam":"255,244,222"}}
+<!-- @css -->
+/* paper_cutout story palette: warm paper, layered cut shapes, soft drop shadows (styles/build_b.py, as in ep22) */
+#bg{background:radial-gradient(1100px 1200px at 50% 38%, #f1e6d4 0%, #e9dcc9 55%, #dccab0 100%)}
+.beam{display:none}
+#vignette{background:radial-gradient(900px 1300px at 50% 40%, rgba(0,0,0,0) 55%, rgba(74,46,24,.28) 100%)}
+#grain{opacity:.07}
+#header{color:#7a5418;opacity:1}
+#header span{background:#9c7a2f}
+#mark{color:rgba(74,46,24,.62)}
+#hook{z-index:5;background:#33241a;padding:46px 30px 44px;border-radius:8px;box-shadow:0 16px 30px rgba(58,36,22,.38), 0 3px 0 #4a3424 inset}
+#hook .big{font-size:88px}
+.label{color:#6e4810}
+.label.warn{color:#a8432c}
+#world,#front{position:absolute;left:0;top:0}
+#seedFall,#seedIn,#seedGlow,#crack,#sprout,#plant,#wilt,#rootGhost,#noX,#sun,#dry,#cracks,#can,#drops .drop,#glass2,#tree,#roots path,#stake,.chk,
+#lblExp,#lblSwell,#lblSprout,#lblGrow,#lblTried,#lblNeg,#lblHeat,#lblNoRoot,#lblWither,#lblNourish,#lblDil,#lblPat,#lblRoot{opacity:0}
+<!-- @html -->
+      <svg id="world" class="obj" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="cut" x="-15%" y="-15%" width="130%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/>
+            <feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="0" k2="1" k3="-.08" k4="0" result="tex"/><feDropShadow in="tex" dx="6" dy="12" stdDeviation="7" flood-color="#3a2416" flood-opacity=".35"/></filter>
+          <filter id="cutHi" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/>
+            <feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="0" k2="1" k3="-.08" k4="0" result="tex"/><feDropShadow in="tex" dx="10" dy="22" stdDeviation="12" flood-color="#3a2416" flood-opacity=".38"/></filter>
+        </defs>
+        <!-- back layers: paper hills -->
+        <g id="back">
+          <path d="M-20 1100 L-20 860 Q200 790 420 850 Q640 910 860 820 Q1000 770 1100 800 L1100 1100 Z" fill="#e6d4b8" filter="url(#cut)"/>
+          <path d="M-20 1100 L-20 960 Q260 900 520 950 Q780 1000 1100 920 L1100 1100 Z" fill="#dbc29f" filter="url(#cut)"/>
+        </g>
+        <!-- the dry heat that comes with neglect -->
+        <linearGradient id="dryG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8a25a" stop-opacity="0"/><stop offset=".35" stop-color="#e8a25a" stop-opacity="1"/><stop offset="1" stop-color="#e8a25a" stop-opacity="1"/></linearGradient>
+        <rect id="dry" x="-20" y="300" width="1120" height="800" fill="url(#dryG)" opacity="0"/>
+        <!-- the sun -->
+        <g transform="translate(860 690)"><g id="sun"><g id="rays"></g></g></g>
+        <!-- soil: a cut-away cross-section of earth layers -->
+        <g id="soil">
+          <path d="M-20 1080 Q270 1066 540 1078 Q810 1090 1100 1074 L1100 1270 L-20 1270 Z" fill="#8a5a36" filter="url(#cut)"/>
+          <path d="M-20 1150 Q300 1138 560 1152 Q820 1164 1100 1146 L1100 1270 L-20 1270 Z" fill="#6e4429" filter="url(#cut)"/>
+          <path d="M-20 1080 Q270 1066 540 1078 Q810 1090 1100 1074 L1100 1092 Q810 1106 540 1094 Q270 1082 -20 1096 Z" fill="#a8744a"/>
+          <g fill="#5a3620" opacity=".55"><circle cx="140" cy="1120" r="7"/><circle cx="300" cy="1196" r="5"/><circle cx="760" cy="1124" r="6"/><circle cx="920" cy="1210" r="8"/><circle cx="420" cy="1236" r="4"/><circle cx="660" cy="1230" r="5"/></g>
+        </g>
+        <g id="cracks" stroke="#4a2c18" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M200 1086 L226 1112 L214 1134"/><path d="M820 1088 L800 1116 L818 1140"/><path d="M380 1082 L392 1104"/><path d="M690 1086 L676 1110"/>
+        </g>
+        <!-- roots: missing (ghost + X), then grown -->
+        <g id="rootGhost" fill="none" stroke="#a8432c" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round">
+          <path d="M540 1100 Q520 1160 470 1220"/><path d="M540 1100 Q560 1170 620 1230"/><path d="M540 1100 L540 1240"/>
+        </g>
+        <g id="noX" transform="translate(540 1180)"><path d="M-40 -40 L40 40 M40 -40 L-40 40" stroke="#a8432c" stroke-width="16" stroke-linecap="round"/></g>
+        <g id="roots" fill="none" stroke="#f1d9a8" stroke-linecap="round"></g>
+        <!-- the seed: falls, lies in the soil, swells, cracks -->
+        <g transform="translate(540 1130)"><g id="seedIn">
+          <ellipse id="seedGlow" cx="0" cy="0" rx="58" ry="46" fill="#f6dc93" opacity="0"/>
+          <g id="seedBody"><g filter="url(#cut)"><ellipse cx="0" cy="0" rx="30" ry="21" fill="#9c6b45"/></g><ellipse cx="-8" cy="-7" rx="13" ry="6" fill="#c89466"/></g>
+          <path id="crack" d="M-6 -20 L4 -6 L-4 4 L6 20" fill="none" stroke="#f6dc93" stroke-width="5" stroke-linecap="round"/>
+        </g></g>
+        <g transform="translate(540 790)"><g id="seedFall"><g filter="url(#cutHi)"><ellipse cx="0" cy="0" rx="30" ry="21" fill="#9c6b45"/></g><ellipse cx="-8" cy="-7" rx="13" ry="6" fill="#c89466"/></g></g>
+        <!-- sprout and sapling (the one that is neglected) -->
+        <g id="plant">
+          <g id="sprout"></g>
+          <g id="sap"></g>
+        </g>
+        <!-- the nourished tree -->
+        <clipPath id="treeClip"><rect id="treeClipR" x="0" y="1090" width="1080" height="0"/></clipPath>
+        <g id="tree"><g id="treeGrow" clip-path="url(#treeClip)"></g></g>
+        <!-- watering can and drops -->
+        <g transform="translate(270 700)"><g id="can"></g></g>
+        <g id="drops"></g>
+        <!-- an hourglass for patience -->
+        <g transform="translate(860 860)"><g id="glass2"></g></g>
+        <!-- the experiment stake: three boxes fill -->
+        <g transform="translate(180 820)"><g id="stake">
+          <rect x="-12" y="40" width="24" height="250" fill="#9c6b45" filter="url(#cut)"/>
+          <g filter="url(#cut)"><rect x="-110" y="-120" width="220" height="180" rx="12" fill="#fffaf0"/></g>
+          <text x="0" y="-80" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" letter-spacing="4" fill="#8a6a3a">EXPERIMENT</text>
+          <g id="boxes"></g>
+        </g></g>
+      </svg>
+      <!-- the soil front: a dark paper band that carries the captions -->
+      <svg id="front" class="obj" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <rect x="-20" y="1272" width="1120" height="690" fill="#3a281c"/>
+        <g filter="url(#cut)"><path d="M-20 1262 L1100 1262 L1100 1960 L-20 1960 Z" fill="#3a281c"/></g>
+        <path d="M-20 1262 L1100 1262 L1100 1272 L-20 1272 Z" fill="#5a3d29"/>
+        <g stroke="#45301f" stroke-width="3" fill="none" opacity=".9">
+          <path d="M0 1560 Q300 1540 540 1566 T1080 1552"/><path d="M0 1640 Q360 1660 620 1630 T1080 1646"/><path d="M0 1730 Q260 1712 520 1740 T1080 1724"/>
+        </g>
+      </svg>
+      <div id="lblExp" class="label c" style="top:470px;font-size:40px">A GOOD SEED?</div>
+      <div id="lblSwell" class="label c" style="top:470px;font-size:40px">SWELLETH</div>
+      <div id="lblSprout" class="label c" style="top:470px;font-size:40px">SPROUTETH</div>
+      <div id="lblGrow" class="label c" style="top:470px;font-size:36px">BEGINNETH TO GROW</div>
+      <div id="lblTried" class="label c" style="top:470px;font-size:36px">EXPERIMENT TRIED</div>
+      <div id="lblNeg" class="label c warn" style="top:470px;font-size:40px">NEGLECTED</div>
+      <div id="lblHeat" class="label c warn" style="top:470px;font-size:36px">HEAT OF THE SUN</div>
+      <div id="lblNoRoot" class="label c warn" style="top:470px;font-size:40px">NO ROOT</div>
+      <div id="lblWither" class="label c warn" style="top:470px;font-size:40px">WITHERS AWAY</div>
+      <div id="lblNourish" class="label c" style="top:470px;font-size:40px">NOURISH IT</div>
+      <div id="lblDil" class="label c" style="top:470px;font-size:40px">GREAT DILIGENCE</div>
+      <div id="lblPat" class="label c" style="top:470px;font-size:40px">PATIENCE</div>
+      <div id="lblRoot" class="label c" style="top:470px;font-size:40px">TAKES ROOT</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  // a paper leaf at (x,y), pointing at angle a (deg), length L; green plus a brown twin for withering
+  function leaf(p, x, y, a, L, cls){
+    const o = mk("g", {transform:`translate(${x} ${y}) rotate(${a})`}, p), g = mk("g", {class:"lf " + (cls||"")}, o);
+    const d = `M0 0 Q${L*.45} ${-L*.32} ${L} 0 Q${L*.45} ${L*.32} 0 0 Z`;
+    mk("g", {filter:"url(#cut)"}, g).appendChild(mk("path", {d, fill:"#5f8f3e"}));
+    mk("path", {d:`M4 0 L${L*.85} 0`, stroke:"#a9c97a", "stroke-width":4, "stroke-linecap":"round"}, g);
+    mk("path", {class:"brown", d, fill:"#8a6030", opacity:0}, g);
+    return g;
+  }
+  // sprout: short stem and two seed leaves
+  { const s = $("sprout");
+    mk("path", {id:"sprStem", d:"M540 1120 Q536 1070 540 1010", fill:"none", stroke:"#5f8f3e", "stroke-width":12, "stroke-linecap":"round"}, s);
+    leaf(s, 540, 1012, -150, 62, "sl"); leaf(s, 540, 1012, -30, 62, "sl"); }
+  // sapling: taller stem with three leaf pairs
+  { const s = $("sap");
+    mk("path", {id:"sapStem", d:"M540 1080 Q548 980 536 900 Q526 820 542 740", fill:"none", stroke:"#4f7a33", "stroke-width":16, "stroke-linecap":"round"}, s);
+    [[960, 80], [870, 92], [790, 100]].forEach(([y, L], i) => { leaf(s, 540, y, -160 + i*6, L, "pl"); leaf(s, 538, y - 20, -20 - i*6, L, "pl"); });
+    leaf(s, 542, 742, -90, 70, "pl"); }
+  // the nourished tree: trunk, branches and a layered paper canopy
+  { const t = $("tree"), tg = $("treeGrow");
+    const tr = mk("g", {id:"trunk", filter:"url(#cut)"}, tg);
+    mk("path", {d:"M520 1084 Q526 990 516 930 Q508 870 528 800 L552 800 Q568 870 562 930 Q556 990 562 1084 Z", fill:"#7a4a2e"}, tr);
+    mk("path", {d:"M532 940 Q470 900 420 860 M548 900 Q610 860 660 820 M536 840 Q500 800 470 770", fill:"none", stroke:"#7a4a2e", "stroke-width":14, "stroke-linecap":"round"}, tr);
+    const can = mk("g", {id:"canopy"}, t);
+    [[540, 790, 130, "#3f6f2e"], [410, 850, 95, "#4f7f35"], [675, 845, 100, "#4f7f35"], [470, 740, 95, "#5f8f3e"], [615, 735, 98, "#5f8f3e"], [545, 690, 85, "#73a24a"]].forEach(([x, y, r, c], i) => {
+      const g = mk("g", {class:"cp", transform:`translate(${x} ${y})`}, can); const k = mk("g", {class:"cpi"}, g);
+      mk("g", {filter:"url(#cut)"}, k).appendChild(mk("circle", {cx:0, cy:0, r, fill:c}));
+      mk("path", {d:`M${-r*.5} ${-r*.35} Q0 ${-r*.62} ${r*.5} ${-r*.35}`, fill:"none", stroke:"#a9c97a", "stroke-width":5, opacity:.7, "stroke-linecap":"round"}, k);
+    }); }
+  // roots, drawn on at "take root"
+  ["M540 1096 Q500 1150 440 1190 Q400 1214 360 1250", "M540 1096 Q590 1160 660 1196 Q700 1220 740 1250", "M540 1096 Q534 1170 548 1250",
+   "M480 1170 Q450 1200 430 1240", "M620 1184 Q650 1220 640 1250", "M540 1096 Q470 1120 380 1130 Q320 1136 260 1160", "M540 1096 Q620 1118 720 1126 Q790 1132 840 1160"].forEach((d, i) =>
+    mk("path", {d, "stroke-width": i < 3 ? 12 : (i < 5 ? 7 : 9)}, $("roots")));
+  // the sun: paper disc with rays
+  { const r = $("rays"); for(let k=0;k<12;k++){ const a = k*30; mk("path", {d:"M-14 -96 L0 -150 L14 -96 Z", fill:k%2 ? "#e9a23a" : "#d9822b", transform:`rotate(${a})`}, r); }
+    const s = mk("g", {filter:"url(#cutHi)"}, $("sun")); mk("circle", {cx:0, cy:0, r:86, fill:"#e9a23a"}, s); mk("circle", {cx:0, cy:0, r:66, fill:"#f2c25a"}, $("sun")); }
+  // watering can
+  { const g = $("can"), c = mk("g", {filter:"url(#cutHi)"}, g);
+    mk("path", {d:"M-80 -60 L60 -60 L70 60 L-90 60 Z", fill:"#2a6f7a"}, c);
+    mk("path", {d:"M60 -20 L170 -80 L180 -66 L70 10 Z", fill:"#3d8f8b"}, c);
+    mk("rect", {x:168, y:-96, width:30, height:30, rx:6, fill:"#e7c26a", transform:"rotate(-30 183 -81)"}, c);
+    mk("path", {d:"M-80 -40 Q-140 -20 -100 40", fill:"none", stroke:"#2a6f7a", "stroke-width":14}, g);
+    mk("rect", {x:-82, y:-6, width:150, height:12, fill:"#a8d4c8", opacity:.7}, g); }
+  // drops: 12, falling from the spout onto the soil around the plant
+  for(let k=0;k<12;k++){ const x = 420 + (k*37 % 90), o = mk("g", {transform:`translate(${x} 640)`}, $("drops")), g = mk("g", {class:"drop", id:"dp"+k}, o);
+    mk("path", {d:"M0 -18 Q12 0 0 10 Q-12 0 0 -18 Z", fill:"#5aa9c8"}, g); mk("circle", {cx:-3, cy:0, r:3, fill:"#dff2f7"}, g); }
+  // hourglass
+  { const g = $("glass2"), c = mk("g", {filter:"url(#cutHi)"}, g);
+    mk("rect", {x:-70, y:-130, width:140, height:22, rx:6, fill:"#9c6b45"}, c); mk("rect", {x:-70, y:108, width:140, height:22, rx:6, fill:"#9c6b45"}, c);
+    mk("path", {d:"M-52 -108 L52 -108 L8 0 L52 108 L-52 108 L-8 0 Z", fill:"#fffaf0"}, c);
+    mk("path", {id:"sandTop", d:"M-40 -96 L40 -96 L6 -8 L-6 -8 Z", fill:"#d9a944"}, g);
+    mk("path", {id:"sandBot", d:"M-44 104 L44 104 L0 40 Z", fill:"#d9a944"}, g); }
+  // stake boxes 1 2 3
+  [-64, 0, 64].forEach((x, i) => { const b = $("boxes");
+    mk("rect", {x:x-26, y:-50, width:52, height:52, rx:6, fill:"none", stroke:"#8a6a3a", "stroke-width":4}, b);
+    const f = mk("g", {class:"chk", id:"chk"+i}, b);
+    mk("rect", {x:x-26, y:-50, width:52, height:52, rx:6, fill:"#d9a944"}, f);
+    mk("path", {d:`M${x-14} -24 L${x-3} -12 L${x+15} -36`, fill:"none", stroke:"#fffaf0", "stroke-width":7, "stroke-linecap":"round", "stroke-linejoin":"round"}, f); });
+})();
+K.run(function(tl, K){
+  const at = K.at, E = K.E, T = {}, P = K.EP.paper, hookOff = K.EP.hookOff;
+  T.exp0 = at("experiment"); T.plant = at("plant"); T.seed0 = at("seed"); T.watch = at("watch"); T.grows = at("grows");
+  T.good = at("good seed"); T.swell = at("swell"); T.swelleth = at("swelleth"); T.sprouteth = at("sprouteth"); T.beginneth = at("beginneth"); T.grow = at("grow", {from:T.beginneth});
+  T.tried = at("tried"); T.exp1 = at("experiment", {from:T.tried});
+  T.but = at("But if"); T.neglect = at("neglect"); T.tree = at("tree"); T.heat = at("heat"); T.sun = at("sun"); T.cometh = at("cometh");
+  T.hath = at("hath no"); T.noroot = at("root"); T.withers = at("withers"); T.away = at("away");
+  T.nourish = at("Nourish"); T.dil = at("diligence"); T.pat = at("patience"); T.shall = at("shall take"); T.take = at("take root");
+  const lbl = (sel, t, tOff) => { K.show(tl, sel, t, {y:14}, .3); if(tOff) K.hide(tl, sel, tOff, {}, .2); };
+  tl.fromTo("#hook", {opacity:0}, {opacity:1, duration:.15, ease:"none", immediateRender:true}, .05);
+  K.camera(tl, [[0, T.good - .2, 1, 1.04], [T.good - .2, T.but - .1, 1.0, 1.05, 0, -10], [T.but - .1, T.nourish - .1, 1.0, 1.05], [T.nourish - .1, P + .6, 1.0, 1.05, 0, 10]]);
+
+  // hook: Alma turns faith into an experiment -> the stake; plant a seed -> the seed drops into the soil; watch whether it grows
+  K.show(tl, "#stake", T.exp0, {y:120, rotation:-6}, .45);
+  tl.fromTo("#seedFall", {opacity:0, y:-120, rotation:-30}, {opacity:1, y:0, rotation:0, duration:.3, ease:"power2.out", immediateRender:false}, T.plant - .15);
+  tl.to("#seedFall", {y:340, rotation:200, duration:.45, ease:"power2.in"}, T.seed0 - .05);
+  tl.set("#seedFall", {opacity:0}, T.seed0 + .4);
+  tl.set("#seedIn", {opacity:1}, T.seed0 + .4);
+  tl.fromTo("#soil", {y:0}, {y:6, duration:.1, yoyo:true, repeat:1, immediateRender:false}, T.seed0 + .4);
+  tl.to("#stake", {rotation:-4, transformOrigin:"50% 100%", duration:.2, yoyo:true, repeat:1, ease:"sine.inOut"}, T.watch);
+  tl.fromTo("#seedIn", {scale:1}, {scale:1.12, duration:.25, yoyo:true, repeat:1, transformOrigin:"50% 50%", ease:"sine.inOut", immediateRender:false}, T.grows);
+
+  // if it be a good seed, it will begin to swell
+  lbl("#lblExp", Math.max(T.good - .3, hookOff + .05), T.swelleth - .15);
+  tl.to("#seedGlow", {opacity:.85, duration:.4}, T.good);
+  tl.to("#seedBody", {scale:1.35, transformOrigin:"50% 50%", duration:.8, ease:"power2.out"}, T.swell - .1);
+  // swelleth (1), sprouteth (2), beginneth to grow (3)
+  lbl("#lblSwell", T.swelleth, T.sprouteth - .12);
+  tl.to("#seedBody", {scale:1.7, duration:.5, ease:"back.out(2)"}, T.swelleth);
+  tl.to("#crack", {opacity:1, duration:.2}, T.swelleth + .3);
+  K.show(tl, "#chk0", T.swelleth + .1, {scale:.4}, .3);
+  lbl("#lblSprout", T.sprouteth, T.beginneth - .12);
+  tl.set("#plant,#sprout", {opacity:1}, T.sprouteth - .05);
+  K.draw(tl, "#sprStem", T.sprouteth - .05, .45, 130);
+  tl.fromTo("#sprout .lf", {scale:0, opacity:0}, {scale:1, opacity:1, transformOrigin:"0% 50%", duration:.35, stagger:.1, ease:"back.out(2)", immediateRender:false}, T.sprouteth + .3);
+  K.show(tl, "#chk1", T.sprouteth + .1, {scale:.4}, .3);
+  tl.to("#seedGlow", {opacity:0, duration:.4}, T.sprouteth + .3);
+  lbl("#lblGrow", T.beginneth, T.tried - .12);
+  tl.to("#sprout", {opacity:0, duration:.3}, T.beginneth + .1);
+  tl.set("#sap", {opacity:1}, T.beginneth);
+  K.draw(tl, "#sapStem", T.beginneth, T.grow - T.beginneth + .5, 360);
+  tl.set("#sap .lf", {opacity:0}, 0);
+  tl.fromTo("#sap .lf", {scale:0, opacity:0}, {scale:1, opacity:1, transformOrigin:"0% 50%", duration:.35, stagger:.11, ease:"back.out(2)", immediateRender:false}, T.beginneth + .2);
+  K.show(tl, "#chk2", T.grow, {scale:.4}, .3);
+  // ye have tried the experiment
+  lbl("#lblTried", T.tried, T.but - .12);
+  tl.to(".chk", {scale:1.15, transformOrigin:"50% 50%", duration:.14, yoyo:true, repeat:1, stagger:.12}, T.exp1);
+  tl.to("#stake", {y:-10, duration:.2, yoyo:true, repeat:1, ease:"sine.inOut"}, T.exp1 + .3);
+  tl.to("#plant", {rotation:2, svgOrigin:"540 1080", duration:.6, yoyo:true, repeat:1, ease:"sine.inOut"}, T.tried);
+
+  // but if ye neglect the tree: the stake leaves, the land dries
+  tl.to("#stake", {opacity:0, y:"+=200", duration:.4, ease:"power2.in"}, T.but - .1);
+  lbl("#lblNeg", T.neglect, T.heat - .12);
+  tl.to("#dry", {opacity:.28, duration:.8}, T.neglect);
+  tl.to("#cracks", {opacity:1, duration:.4}, T.tree);
+  // when the heat of the sun cometh, and scorcheth it
+  lbl("#lblHeat", T.heat, T.hath - .12);
+  tl.fromTo("#sun", {opacity:0, y:-260, scale:.5}, {opacity:1, y:0, scale:1, duration:.55, ease:"back.out(1.4)", immediateRender:false}, T.heat - .1);
+  tl.fromTo("#rays", {rotation:0}, {rotation:90, svgOrigin:"0 0", duration:T.nourish - T.heat, ease:"none", immediateRender:false}, T.heat);
+  tl.to("#sun", {scale:1.12, transformOrigin:"50% 50%", duration:.2, yoyo:true, repeat:3, ease:"sine.inOut"}, T.cometh);
+  tl.to("#dry", {opacity:.42, duration:.6}, T.sun);
+  // it hath no root
+  lbl("#lblNoRoot", T.hath, T.withers - .12);
+  K.draw(tl, "#rootGhost path", T.hath, .4, 180);
+  tl.set("#rootGhost", {opacity:1}, T.hath);
+  K.show(tl, "#noX", T.noroot, {scale:1.8}, .25);
+  // and it withers away
+  lbl("#lblWither", T.withers);
+  tl.to("#plant .brown", {opacity:1, duration:.6, stagger:.03}, T.withers - .1);
+  tl.to("#sap", {rotation:24, svgOrigin:"540 1080", duration:.9, ease:"power2.in"}, T.withers);
+  tl.to("#sap .lf", {y:"+=120", rotation:"+=40", opacity:0, duration:.7, stagger:.06, ease:"power2.in"}, T.away);
+
+  // nourish it with great diligence, and with patience: a fresh start, water, time, roots
+  K.hide(tl, "#lblWither", T.nourish - .2, {}, .2);
+  tl.to("#sun", {opacity:0, y:-260, duration:.45, ease:"power2.in"}, T.nourish - .3);
+  tl.to("#dry,#cracks,#rootGhost,#noX,#sap", {opacity:0, duration:.4}, T.nourish - .25);
+  lbl("#lblNourish", T.nourish, T.dil - .12);
+  tl.set("#sap", {rotation:0}, T.nourish);
+  tl.set("#tree", {opacity:1}, T.nourish);
+  const grow = (h, t, d) => tl.to("#treeClipR", {attr:{y:1090 - h, height:h}, duration:d, ease:E}, t);
+  grow(70, T.nourish + .1, .4);
+  tl.set("#canopy .cpi", {scale:0, transformOrigin:"50% 50%"}, 0);
+  K.show(tl, "#can", T.nourish + .1, {x:-200, rotation:20}, .45);
+  tl.to("#can", {rotation:-28, transformOrigin:"50% 50%", duration:.35, ease:"power2.out"}, T.nourish + .5);
+  // drops: three waves, on "nourish", "diligence" and "patience"
+  const drop = (t, k0) => { for(let k=k0;k<k0+4;k++) tl.fromTo("#dp" + k, {opacity:0, y:0}, {opacity:1, y:420, duration:.55, ease:"power1.in", immediateRender:false}, t + (k-k0)*.12); };
+  drop(T.nourish + .65, 0);
+  lbl("#lblDil", T.dil, T.pat - .12);
+  drop(T.dil, 4);
+  grow(160, T.dil + .3, .5);
+  tl.to("#drops .drop", {opacity:0, duration:.2}, T.pat - .1);
+  lbl("#lblPat", T.pat, T.take - .12);
+  tl.to("#can", {opacity:0, x:"-=200", duration:.4, ease:"power2.in"}, T.pat - .1);
+  K.show(tl, "#glass2", T.pat, {y:-60}, .35);
+  tl.to("#glass2", {rotation:180, transformOrigin:"50% 50%", duration:.5, ease:K.IO}, T.pat + .45);
+  grow(260, T.pat + .6, .6);
+  tl.fromTo("#canopy .cpi", {scale:0}, {scale:.45, transformOrigin:"50% 50%", duration:.4, stagger:.06, ease:"back.out(1.6)", immediateRender:false}, T.pat + .5);
+  // it shall take root
+  lbl("#lblRoot", T.take);
+  tl.to("#glass2", {opacity:0, duration:.3}, T.shall);
+  tl.set("#roots path", {opacity:1}, T.shall);
+  K.draw(tl, "#roots path", T.shall, 1.0, 360);
+  grow(420, T.take, .6);
+  tl.to("#canopy .cpi", {scale:1, transformOrigin:"50% 50%", duration:.55, stagger:.07, ease:"back.out(1.5)"}, T.take);
+});

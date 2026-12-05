@@ -1,0 +1,301 @@
+<!-- @config -->
+{"no":24,
+ "hook_html":"Whoever watches<br>the wind<br>never plants",
+ "turn_at":"The weather is never perfect","turn_html":"The weather is never perfect. <em>Plant anyway.</em>","turn_size":96,"turn_hl":"Plant anyway",
+ "question_at":"What are you waiting","question":"What are you waiting on the weather for?",
+ "ref":"ECCLESIASTES 11 : 4–6","send":"Send this to someone waiting for the right time."}
+<!-- @css -->
+/* ink wash (styles/build_fix.py ink_wash): rice paper #efe8d8, sumi ink, one red accent (the sun, the strikes) */
+#inkbg,#capband{position:absolute;inset:0;pointer-events:none}
+#inkbg{clip-path:circle(0px at 540px 1000px)}
+#inkbg canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+#capband{opacity:0}
+#hook{z-index:3}
+#hook .big{font-size:96px}
+.label{color:#1b1b1d}
+.label.warn{color:#c4583f}
+.lb,#count,#countSub{opacity:0}
+#hookArt,#nightW,#vane,#gusts,#clouds,#field,#bag,#strike1,#strike2,#enso,#sun,#moon,#row1,#row2,#sprout1,#sprout2,#tag1,#tag2{opacity:0}
+#count{position:absolute;left:830px;width:220px;top:572px;text-align:center;font:700 96px/1 Lora;color:#1b1b1d}
+#countSub{position:absolute;left:830px;width:220px;top:676px;text-align:center;font:800 22px/1.2 Inter;letter-spacing:.3em;color:#5a5650}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.4"/></filter>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="6"/></filter>
+          <radialGradient id="sunInk" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c4583f" stop-opacity=".95"/><stop offset=".7" stop-color="#c4583f" stop-opacity=".75"/><stop offset="1" stop-color="#c4583f" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect id="nightW" x="-40" y="-40" width="1160" height="2000" fill="#16161c" filter="url(#wash)"/>
+        <!-- hook (on navy): a wind vane and a closed seed bag -->
+        <g id="hookArt"><g id="hVane"></g><g id="hBag"></g></g>
+        <g id="sun"><circle cx="0" cy="0" r="62" fill="url(#sunInk)" filter="url(#wash)"/><circle cx="0" cy="0" r="46" fill="#c4583f" opacity=".88" filter="url(#rough)"/></g>
+        <g id="moon"><circle cx="0" cy="0" r="44" fill="#f4ecd8" opacity=".92" filter="url(#rough)"/><circle cx="18" cy="-10" r="38" fill="#2a2a30" opacity=".85"/></g>
+        <g id="clouds"></g>
+        <path id="enso" d="" fill="none" stroke="#f4ecd8" stroke-width="22" stroke-linecap="round" filter="url(#rough)"/>
+        <g id="gusts"></g>
+        <g id="field"></g>
+        <g id="row1"></g><g id="row2"></g>
+        <g id="sprout1"></g><g id="sprout2"></g>
+        <g id="vane"><g id="vanePole"></g><g id="vaneHead"></g></g>
+        <g id="bag"><g id="bagBody"></g></g>
+        <path id="strike1" d="M150 1150 Q540 1080 930 1170" fill="none" stroke="#c4583f" stroke-width="16" stroke-linecap="round" filter="url(#rough)"/>
+        <path id="strike2" d="M150 1220 Q540 1150 930 1235" fill="none" stroke="#c4583f" stroke-width="16" stroke-linecap="round" filter="url(#rough)"/>
+        <g id="tag1"><text x="58" y="1098" font-family="Inter" font-weight="800" font-size="26" letter-spacing="6" fill="#c4583f">THIS</text></g>
+        <g id="tag2"><text x="58" y="1198" font-family="Inter" font-weight="800" font-size="26" letter-spacing="6" fill="#c4583f">THAT</text></g>
+      </svg>
+      <div id="lbWind" class="label c lb" style="top:470px">WATCHES THE WIND</div>
+      <div id="lbNotSown" class="label c lb warn" style="top:470px">NOT SOWN</div>
+      <div id="lbClouds" class="label c lb" style="top:470px">REGARDS THE CLOUDS</div>
+      <div id="lbNotReap" class="label c lb warn" style="top:470px">NOT REAPED</div>
+      <div id="lbKnow" class="label c lb" style="top:470px">THOU KNOWEST NOT</div>
+      <div id="lbWorks" class="label c lb" style="top:470px">THE WORKS OF GOD</div>
+      <div id="lbMorning" class="label c lb" style="top:470px">MORNING · SOW</div>
+      <div id="lbEvening" class="label c lb" style="top:470px">EVENING · SOW</div>
+      <div id="lbWhich" class="label c lb" style="top:470px">WHICH SHALL PROSPER?</div>
+      <div id="lbEither" class="label c lb" style="top:470px">EITHER THIS · OR THAT</div>
+      <div id="count">0</div>
+      <div id="countSub">SEEDS<br>SOWN</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg", INK = "#141416", RED = "#c4583f";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  let seed = 24; const rng = () => (seed = (seed*16807) % 2147483647, (seed-1)/2147483646);
+  /* --- ink-wash paper: port of the ink_wash shader (value-noise fbm ridges, wet wash, dry brush, mist), drawn once --- */
+  const h = (x,y) => { const s = Math.sin(x*127.1 + y*311.7)*43758.5453; return s - Math.floor(s); };
+  const n2 = (x,y) => { const ix=Math.floor(x), iy=Math.floor(y); let fx=x-ix, fy=y-iy; fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy);
+    const a=h(ix,iy), b=h(ix+1,iy), c=h(ix,iy+1), d=h(ix+1,iy+1); return a+(b-a)*fx + (c-a)*fy + (a-b-c+d)*fx*fy; };
+  const fbm = (x,y,o) => { let s=0, a=.5; for(let i=0;i<(o||5);i++){ s+=a*n2(x,y); x=x*2.03+1.7; y=y*2.03+9.2; a*=.5; } return s; };
+  const ridge = (x,sd,sh) => Math.pow(Math.abs(Math.sin(x*1.3+sd)),sh)*.55 + fbm(x*2.2,sd,4)*.55 + Math.pow(Math.abs(Math.sin(x*3.1+sd*2)),sh*1.4)*.18;
+  const W = 270, H = 480, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const X = cv.getContext("2d"), img = X.createImageData(W, H), px = img.data;
+  const tops = [0,1,2].map(L => { const r = []; for(let i=0;i<W;i++){ const x = (i/W)*.5625*(1.1+L*.4) + L*3.7; r.push(.468 + ridge(x, L*5.3+1, 2+L)*(.07+L*.018) - L*.012); } return r; });
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){
+    const u = i/W*.5625, y = 1 - j/H;
+    let pr = .965 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pg = .925 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pb = .845 - fbm(u*14+3, y*14, 3)*.05;
+    let ink = 0;
+    for(let L=0;L<3;L++){
+      const x = u*(1.1+L*.4) + L*3.7, top = tops[L][i], d = top - y;
+      if(d <= -.004) continue;
+      const edge = Math.min(1, (d+.004)/.008);
+      const wet = fbm(x*4, y*3+L, 4);
+      const body = Math.exp(-d*(34-L*7))*(.75+.4*wet);
+      let dens = (.10+L*.08)*edge*Math.min(1, body);
+      dens *= 1 - .4 + .4*(.55+.9*fbm(x*30, y*90, 3));
+      const m = .474 - y; dens *= 1 - .85*Math.max(0, Math.min(1, 1 - Math.abs(m - .02)/.03));
+      ink = ink + (1-ink)*dens;
+    }
+    const k = (j*W+i)*4;
+    px[k] = 255*(pr*(1-ink) + .07*ink); px[k+1] = 255*(pg*(1-ink) + .07*ink); px[k+2] = 255*(pb*(1-ink) + .08*ink); px[k+3] = 255;
+  }
+  X.putImageData(img, 0, 0);
+  const big = document.createElement("canvas"); big.width = 1080; big.height = 1920; const B = big.getContext("2d");
+  B.imageSmoothingEnabled = true; B.drawImage(cv, 0, 0, 1080, 1920);
+  for(let i=0;i<5200;i++){ B.fillStyle = `rgba(110,88,56,${(rng()*.06).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 2+rng()*34, 1); }
+  for(let i=0;i<1600;i++){ B.fillStyle = `rgba(255,255,255,${(rng()*.18).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 1, 1+rng()*3); }
+  const vg = B.createRadialGradient(540, 860, 520, 540, 860, 1250); vg.addColorStop(0, "rgba(90,70,40,0)"); vg.addColorStop(1, "rgba(90,70,40,.20)");
+  B.fillStyle = vg; B.fillRect(0, 0, 1080, 1920);
+  const bgWrap = document.createElement("div"); bgWrap.id = "inkbg"; bgWrap.appendChild(big);
+  const stage = $("stage"); stage.parentNode.insertBefore(bgWrap, stage);
+
+  /* --- sumi band behind the captions (keeps cream captions readable on paper) --- */
+  const band = document.createElement("canvas"); band.width = 1080; band.height = 1920; const C = band.getContext("2d");
+  C.fillStyle = "rgba(20,20,22,.86)"; C.beginPath();
+  for(let x=-20;x<=1100;x+=20) C.lineTo(x, 1300 + Math.sin(x*.013)*7 + Math.sin(x*.047+1)*4);
+  for(let x=1100;x>=-20;x-=20) C.lineTo(x, 1508 + Math.sin(x*.011+2)*8 + Math.sin(x*.053)*4);
+  C.closePath(); C.fill();
+  for(let i=0;i<220;i++){ const y = 1290 + rng()*228, x0 = -40 + rng()*300, len = 700 + rng()*500; C.strokeStyle = `rgba(20,20,22,${(.10+rng()*.22).toFixed(3)})`; C.lineWidth = 1 + rng()*3.5; C.beginPath(); C.moveTo(x0, y); C.lineTo(x0+len, y + (rng()-.5)*6); C.stroke(); }
+  const bw = document.createElement("div"); bw.id = "capband"; bw.appendChild(band); stage.parentNode.insertBefore(bw, stage.nextSibling);
+
+  /* --- brush helpers --- */
+  function taper(pts, w){ // filled stroke that swells in the middle, like the style's brush helper
+    const L = [], R = [];
+    for(let i=0;i<pts.length;i++){
+      const a = pts[Math.max(0,i-1)], b = pts[Math.min(pts.length-1,i+1)], dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx,dy)||1;
+      const u = i/(pts.length-1), ww = w*(.15 + .85*Math.sin(u*Math.PI)) * (.85 + .3*h(i, w));
+      L.push([pts[i][0] - dy/l*ww/2, pts[i][1] + dx/l*ww/2]); R.push([pts[i][0] + dy/l*ww/2, pts[i][1] - dx/l*ww/2]);
+    }
+    return "M" + L.map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " L" + R.reverse().map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " Z";
+  }
+
+  /* --- objects --- */
+  function vane(parent, col, hi){ // a weathercock arrow on a post; the head rotates about (0,0)
+    const g = mk("g", {}, parent);
+    mk("path", {d:taper([[-120,0],[0,-3],[96,0]], 12), fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:"M96 0 L62 -26 L72 0 L62 26 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:"M-120 0 L-150 -34 L-96 -30 L-80 0 L-96 30 L-150 34 Z", fill:col, opacity:.9, filter:"url(#rough)"}, g);
+    mk("path", {d:"M-60 -4 L60 -4", stroke:hi, "stroke-width":3, opacity:.5, "stroke-linecap":"round"}, g);
+    mk("circle", {cx:0, cy:0, r:12, fill:col}, g);
+    return g;
+  }
+  function sack(parent, col, hi){ // a tied seed sack standing on y 0
+    const g = mk("g", {}, parent);
+    mk("path", {d:"M-70 0 Q-92 -70 -58 -130 Q-36 -150 -24 -160 L24 -160 Q36 -150 58 -130 Q92 -70 70 0 Q0 12 -70 0 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:"M-30 -168 Q-40 -196 -14 -206 M30 -168 Q40 -196 14 -206 M0 -170 L0 -204", fill:"none", stroke:col, "stroke-width":10, "stroke-linecap":"round", filter:"url(#rough)"}, g);
+    mk("path", {d:taper([[-34,-164],[0,-160],[34,-164]], 12), fill:hi, opacity:.8}, g);
+    mk("path", {d:"M-44 -112 Q-58 -60 -40 -16", fill:"none", stroke:hi, "stroke-width":5, opacity:.35, "stroke-linecap":"round"}, g);
+    return g;
+  }
+  // hook art
+  const hv = vane($("hVane"), "#e3bb5c", "#fff3c9"); hv.setAttribute("transform", "translate(400 1090) scale(1.15)");
+  mk("path", {d:taper([[400,1100],[400,1180],[402,1260]], 14), fill:"#e3bb5c"}, $("hVane"));
+  const hb = sack($("hBag"), "#f4ecd8", "#e3bb5c"); hb.setAttribute("transform", "translate(700 1260) scale(1.0)");
+
+  // field: soil wash, two furrows (rows), ground strokes
+  const F = $("field"), R1 = 1110, R2 = 1210;
+  mk("path", {d:"M90 1060 Q540 1036 990 1064 L1000 1262 Q540 1276 80 1258 Z", fill:INK, opacity:.16, filter:"url(#wash)"}, F);
+  [R1, R2].forEach((y, k) => {
+    const p = []; for(let x=130;x<=950;x+=30) p.push([x, y + Math.sin(x*.013+k)*4]);
+    mk("path", {d:taper(p, 14), fill:INK, opacity:.85, filter:"url(#rough)"}, F);
+    const q = []; for(let x=150;x<=930;x+=30) q.push([x, y - 20 + Math.sin(x*.017+k*2)*3]);
+    mk("path", {d:taper(q, 6), fill:INK, opacity:.35, filter:"url(#rough)"}, F);
+  });
+  const gp = []; for(let x=-60;x<=1140;x+=30) gp.push([x, 1262 + Math.sin(x*.009)*4]);
+  mk("path", {d:taper(gp, 14), fill:INK, opacity:.9, filter:"url(#rough)"}, F);
+  // seeds in each row (8 per row) and the sprouts that come from them
+  const SX = [190, 290, 390, 490, 590, 690, 790, 890];
+  [[R1, "row1", "sprout1"], [R2, "row2", "sprout2"]].forEach(([y, rid, sid], k) => {
+    SX.forEach((x, i) => {
+      const s = mk("g", {class:"sd"}, mk("g", {transform:`translate(${x + (k ? 20 : 0)} ${y - 8})`}, $(rid)));
+      mk("ellipse", {cx:0, cy:0, rx:10, ry:7, fill:INK, transform:`rotate(${(i*37)%60 - 30})`}, s);
+      const sp = mk("g", {class:"sp"}, mk("g", {transform:`translate(${x + (k ? 20 : 0)} ${y - 10})`}, $(sid)));
+      const hh = 46 + ((i*13 + k*7) % 22);
+      mk("path", {d:taper([[0,0],[2,-hh*.5],[-2,-hh]], 8), fill:INK, filter:"url(#rough)"}, sp);
+      mk("path", {d:`M-1 ${-hh+6} Q-30 ${-hh-6} -34 ${-hh+14} Q-18 ${-hh+20} -1 ${-hh+6} Z`, fill:INK, opacity:.85}, sp);
+      mk("path", {d:`M1 ${-hh*.6} Q28 ${-hh*.6-14} 34 ${-hh*.6+4} Q18 ${-hh*.6+12} 1 ${-hh*.6} Z`, fill:INK, opacity:.75}, sp);
+    });
+  });
+  // the wind vane on its post, left of the field
+  mk("path", {d:taper([[220,1062],[220,880],[222,712]], 16), fill:INK, filter:"url(#rough)"}, $("vanePole"));
+  mk("path", {d:"M170 1064 L270 1064", stroke:INK, "stroke-width":10, "stroke-linecap":"round", filter:"url(#rough)"}, $("vanePole"));
+  const vh = vane($("vaneHead"), INK, "#efe8d8"); $("vaneHead").setAttribute("transform", "translate(220 700)");
+  // the seed sack, closed, at the right edge of the field
+  sack($("bagBody"), INK, "#efe8d8"); $("bag").setAttribute("transform", "translate(900 1060) scale(.62)");
+  // gusts: dry-brush streaks across the sky
+  for(let i=0;i<6;i++){ const y = 780 + i*42, x0 = 120 + (i*137)%220, len = 380 + (i*71)%260, p = [];
+    for(let k=0;k<=8;k++) p.push([x0 + len*k/8, y + Math.sin(k*.9 + i)*10]);
+    mk("path", {class:"gu", d:taper(p, 7 + (i%3)*3), fill:INK, opacity:(.35 + (i%3)*.15).toFixed(2), filter:"url(#rough)"}, $("gusts")); }
+  // clouds: wet ink blooms
+  [[360, 640, 1], [640, 700, .85], [880, 820, .7]].forEach(([x, y, s], i) => {
+    const g = mk("g", {class:"cl", transform:`translate(${x} ${y}) scale(${s})`}, $("clouds"));
+    mk("ellipse", {cx:0, cy:0, rx:150, ry:52, fill:INK, opacity:.38, filter:"url(#soft)"}, g);
+    mk("ellipse", {cx:-50, cy:-30, rx:80, ry:48, fill:INK, opacity:.45, filter:"url(#soft)"}, g);
+    mk("ellipse", {cx:50, cy:-36, rx:90, ry:56, fill:INK, opacity:.5, filter:"url(#soft)"}, g);
+    mk("path", {d:taper([[-150,30],[0,40],[150,28]], 8), fill:INK, opacity:.6, filter:"url(#rough)"}, g);
+  });
+  // ensō: one open brush circle for "the works of God", drawn as a path
+  const ep = []; for(let k=0;k<=60;k++){ const a = -1.9 + k/60*Math.PI*1.86; ep.push(((540 + Math.cos(a)*150)).toFixed(1) + " " + ((760 + Math.sin(a)*150*(1 + .04*Math.sin(a*3)))).toFixed(1)); }
+  $("enso").setAttribute("d", "M" + ep.join(" L"));
+})();
+K.run(function(tl, K){
+  const at = K.at, E = K.E, T = {}, P = K.EP.paper;
+  T.watches = at("watches"); T.never = at("never plants");
+  T.he = at("He that observeth"); T.observeth = at("observeth"); T.wind = at("wind", {from:T.he}); T.notsow = at("not sow");
+  T.regard = at("regardeth"); T.clouds = at("clouds"); T.notreap = at("not reap");
+  T.thou = at("Thou knowest"); T.way = at("way"); T.spirit = at("spirit"); T.even = at("Even so"); T.works = at("works"); T.god = at("God"); T.maketh = at("maketh");
+  T.so = at("So in the morning"); T.morning = at("morning"); T.sow = at("sow thy"); T.seed = at("seed");
+  T.and2 = at("and in the evening"); T.evening = at("evening"); T.withhold = at("withhold"); T.hand = at("hand");
+  T.for = at("For thou"); T.whether = at("whether"); T.prosper = at("prosper"); T.either = at("either"); T.this = at("this", {from:T.either}); T.that = at("that", {from:T.this});
+  K.camera(tl, [[0, T.he, 1, 1.03], [T.he, T.thou, 1.0, 1.06, 0, -10], [T.thou, T.so, 1.0, 1.07, 0, 10], [T.so, T.for, 1.0, 1.05, 0, -8], [T.for, P + .6, 1.0, 1.07, 0, -16]]);
+  const swap = (a, b, t) => { if(a) K.hide(tl, a, t - .2, {}, .2); K.show(tl, b, t, {y:14}, .35); };
+  const toNight = (t, o) => { tl.to("#nightW", {opacity:o, duration:.6}, t); tl.to(".label:not(.warn)", {color:"#f4ecd8", duration:.4}, t); tl.to("#count,#countSub", {color:"#e9dfc8", duration:.4}, t); };
+  const toDay = (t) => { tl.to("#nightW", {opacity:0, duration:.6}, t); tl.to(".label:not(.warn)", {color:"#1b1b1d", duration:.4}, t); tl.to("#count", {color:"#1b1b1d", duration:.4}, t); tl.to("#countSub", {color:"#5a5650", duration:.4}, t); };
+
+  // 1. hook on navy: the vane swings in the wind; the sack stays shut
+  tl.set("#hookArt", {opacity:1}, 0);
+  tl.set("#hVane,#hBag", {opacity:0}, 0);
+  K.show(tl, "#hVane", .2, {y:60}, .45);
+  tl.to("#hVane g", {rotation:28, transformOrigin:"50% 50%", duration:.35, yoyo:true, repeat:3, ease:"sine.inOut"}, T.watches);
+  K.show(tl, "#hBag", T.never - .1, {y:60, rotation:5}, .45);
+
+  // 2. the paper bleeds in; he watches the wind, the field stays empty
+  tl.to("#inkbg", {clipPath:"circle(1500px at 540px 1000px)", duration:.9, ease:"power2.in"}, T.he - .45);
+  tl.fromTo("#inkbg canvas", {scale:1}, {scale:1.05, duration:P - T.he, ease:"none"}, T.he);
+  tl.to("#capband", {opacity:1, duration:.5}, T.he);
+  tl.to("#vignette", {opacity:0, duration:.8}, T.he - .3);
+  tl.to("#header", {color:"#8a6a26", duration:.6}, T.he);
+  tl.to("#mark", {color:"rgba(30,28,24,.6)", duration:.6}, T.he);
+  K.hide(tl, "#hookArt", T.he - .2, {y:-30}, .35);
+  K.show(tl, "#field", T.he, {y:16}, .4);
+  K.show(tl, "#vane", T.he + .1, {y:30}, .4);
+  K.show(tl, "#bag", T.he + .3, {y:20}, .4);
+  K.show(tl, "#count,#countSub", T.he + .3, {y:14}, .35);
+  K.show(tl, "#lbWind", T.observeth, {y:14}, .35);
+  tl.set("#gusts", {opacity:1}, T.wind - .1);
+  tl.fromTo("#gusts .gu", {x:-260, opacity:0}, {x:60, opacity:1, duration:.5, stagger:.08, ease:"power2.out", immediateRender:false}, T.wind - .1);
+  tl.to("#gusts .gu", {x:"+=160", opacity:0, duration:.8, stagger:.06, ease:"power1.in"}, T.wind + .9);
+  tl.to("#vaneHead", {rotation:"+=150", svgOrigin:"220 700", duration:.6, ease:"power2.inOut"}, T.wind);
+  tl.to("#vaneHead", {rotation:"-=110", svgOrigin:"220 700", duration:.7, ease:"power2.inOut"}, T.wind + .7);
+  swap("#lbWind", "#lbNotSown", T.notsow);
+  tl.set("#strike1", {opacity:1}, T.notsow);
+  K.draw(tl, "#strike1", T.notsow, .35, 820);
+  tl.to("#bag", {rotation:-4, svgOrigin:"900 1060", duration:.12, yoyo:true, repeat:3}, T.notsow + .2);
+  tl.to("#strike1", {opacity:0, duration:.4}, T.regard - .2);
+
+  // 3. he regards the clouds, nothing reaped
+  swap("#lbNotSown", "#lbClouds", T.regard);
+  tl.set("#clouds", {opacity:1}, T.regard);
+  tl.fromTo("#clouds .cl", {x:-320, opacity:0}, {x:0, opacity:1, duration:.9, stagger:.18, ease:"power2.out", immediateRender:false}, T.regard);
+  tl.to("#clouds .cl", {x:"+=60", duration:T.thou - T.clouds, ease:"none"}, T.clouds + .7);
+  tl.to("#vaneHead", {rotation:"+=90", svgOrigin:"220 700", duration:.6, ease:"power2.inOut"}, T.clouds);
+  swap("#lbClouds", "#lbNotReap", T.notreap);
+  tl.set("#strike2", {opacity:1}, T.notreap);
+  K.draw(tl, "#strike2", T.notreap, .35, 820);
+  tl.to("#strike2", {opacity:0, duration:.4}, T.thou + .3);
+
+  // 4. thou knowest not: the sky goes dark with ink; the works of God, one open circle
+  swap("#lbNotReap", "#lbKnow", T.thou);
+  toNight(T.thou, .62);
+  tl.to("#clouds .cl", {opacity:.25, duration:.6}, T.thou);
+  tl.to("#vaneHead", {rotation:"+=360", svgOrigin:"220 700", duration:1.2, ease:"power1.inOut"}, T.way);
+  tl.set("#gusts", {opacity:1}, T.spirit - .1);
+  tl.fromTo("#gusts .gu", {x:-200, opacity:0, fill:"#f4ecd8"}, {x:40, opacity:.55, duration:.5, stagger:.06, ease:"power2.out", immediateRender:false}, T.spirit - .1);
+  tl.to("#gusts .gu", {opacity:0, duration:.6}, T.even);
+  swap("#lbKnow", "#lbWorks", T.works);
+  tl.set("#enso", {opacity:1}, T.even + .2);
+  K.draw(tl, "#enso", T.even + .2, T.maketh - T.even, 900);
+  tl.to("#enso", {stroke:"#e3bb5c", duration:.4}, T.god);
+  tl.fromTo("#enso", {scale:1, transformOrigin:"540px 760px"}, {scale:1.06, transformOrigin:"540px 760px", duration:.3, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}, T.maketh + .2);
+
+  // 5. so: in the morning sow thy seed
+  swap("#lbWorks", "#lbMorning", T.morning);
+  toDay(T.so);
+  tl.to("#enso", {opacity:0, duration:.5}, T.so);
+  tl.to("#clouds", {opacity:0, duration:.5}, T.so);
+  tl.set("#sun", {opacity:1}, T.so);
+  tl.fromTo("#sun", {x:640, y:860, scale:.5, opacity:0}, {x:640, y:660, scale:1, opacity:1, duration:.8, ease:"power2.out", immediateRender:false}, T.so + .1);
+  tl.to("#bag", {rotation:-38, svgOrigin:"900 1060", duration:.4, ease:"power2.out"}, T.sow - .2);
+  tl.set("#row1", {opacity:1}, T.sow);
+  tl.fromTo("#row1 .sd", {y:-120, opacity:0}, {y:0, opacity:1, duration:.25, stagger:.09, ease:"power2.in", immediateRender:false}, T.sow);
+  // 6. and in the evening withhold not thine hand
+  swap("#lbMorning", "#lbEvening", T.evening);
+  tl.to("#sun", {x:820, y:860, opacity:0, duration:.7, ease:"sine.in"}, T.and2);
+  toNight(T.evening - .1, .45);
+  tl.set("#moon", {opacity:1}, T.evening);
+  tl.fromTo("#moon", {x:640, y:860, opacity:0}, {x:640, y:660, opacity:1, duration:.7, ease:"power2.out", immediateRender:false}, T.evening);
+  tl.to("#bag", {rotation:-50, svgOrigin:"900 1060", duration:.3}, T.withhold - .1);
+  tl.set("#row2", {opacity:1}, T.withhold);
+  tl.fromTo("#row2 .sd", {y:-120, opacity:0}, {y:0, opacity:1, duration:.25, stagger:.09, ease:"power2.in", immediateRender:false}, T.withhold);
+  tl.to("#bag", {rotation:0, svgOrigin:"900 1060", duration:.4}, T.hand + .4);
+
+  // 7. which shall prosper: both rows come up, either this or that
+  swap("#lbEvening", "#lbWhich", T.for);
+  toDay(T.for);
+  tl.to("#moon", {opacity:0, duration:.5}, T.for);
+  tl.set("#sprout1,#sprout2", {opacity:1}, T.prosper - .1);
+  tl.fromTo("#sprout1 .sp,#sprout2 .sp", {scaleY:0, opacity:0, svgOrigin:"0 0"}, {scaleY:1, opacity:1, svgOrigin:"0 0", duration:.45, stagger:.04, ease:"back.out(1.6)", immediateRender:false}, T.prosper);
+  swap("#lbWhich", "#lbEither", T.either);
+  K.show(tl, "#tag1", T.this, {x:-20}, .3);
+  tl.to("#sprout1 .sp", {y:"-=8", duration:.15, stagger:.03, yoyo:true, repeat:1}, T.this);
+  K.show(tl, "#tag2", T.that, {x:-20}, .3);
+  tl.to("#sprout2 .sp", {y:"-=8", duration:.15, stagger:.03, yoyo:true, repeat:1}, T.that);
+
+  // seed count fills with the seeds
+  const cel = document.getElementById("count"), drops = [];
+  for(let i=0;i<8;i++) drops.push(T.sow + i*.09 + .25);
+  for(let i=0;i<8;i++) drops.push(T.withhold + i*.09 + .25);
+  const cnt = {t:0};
+  tl.to(cnt, {t:P, duration:P, ease:"none", onUpdate:() => { cel.textContent = drops.filter(x => x <= cnt.t + 1e-3).length; }}, 0);
+  drops.forEach(t => tl.to("#count", {scale:1.1, duration:.06, yoyo:true, repeat:1, ease:"sine.inOut"}, t));
+});

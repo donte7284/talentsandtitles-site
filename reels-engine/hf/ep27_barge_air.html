@@ -1,0 +1,265 @@
+<!-- @config -->
+{"no":27,
+ "hook_html":"Barges tight<br>as a dish.<br>No way to breathe.",
+ "turn_at":"Finished isn't","turn_html":"Finished isn't the same as <em>ready.</em>","turn_size":92,"turn_hl":"ready",
+ "question_at":"What did you seal up","question":"What did you seal up before checking it could breathe?",
+ "ref":"ETHER 2 : 17–20","send":"Send this to someone about to launch.",
+ "theme":{"sky-a":"#3b2716","sky-b":"#2a1a0e","sky-c":"#1c1109","sky-d":"#100904","beam":"255,222,170"}}
+<!-- @css -->
+/* claymation set (as ep23): a lit warm-tan clay room between a dark studio band on top (hook, labels)
+   and a dark band below (captions at y 1330 stay cream on dark) */
+#bgWarm{opacity:1;inset:auto;left:26px;right:26px;top:574px;height:722px;border-radius:46px;
+  background:
+    radial-gradient(760px 300px at 50% 12%, rgba(255,242,214,.55), rgba(255,242,214,0) 70%),
+    linear-gradient(180deg,#f8d8a4 0%,#f2c98a 27%,#e7ad6c 31%,#dc9452 48%,#c47a3e 78%,#a45f2b 100%);
+  box-shadow:inset 0 -40px 70px rgba(70,30,6,.45), inset 0 18px 30px rgba(255,255,255,.18), 0 30px 90px rgba(0,0,0,.65)}
+.beam{opacity:.18}
+#hook{top:205px}
+#hook .big{font-size:84px}
+.lb{opacity:0;font-size:38px}
+.label{text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.label.warn{color:#d9735a}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="cCream" cx=".34" cy=".28" r=".9"><stop offset="0" stop-color="#fffdf2"/><stop offset=".5" stop-color="#efe6cf"/><stop offset="1" stop-color="#b5a582"/></radialGradient>
+          <radialGradient id="cHull" cx=".38" cy=".18" r=".95"><stop offset="0" stop-color="#e6a466"/><stop offset=".45" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2c10"/></radialGradient>
+          <radialGradient id="cInside" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#5a3216"/><stop offset="1" stop-color="#2a1406"/></radialGradient>
+          <radialGradient id="cRed" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#ff9a80"/><stop offset=".45" stop-color="#e94f37"/><stop offset="1" stop-color="#8a2313"/></radialGradient>
+          <radialGradient id="cGold" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#f6c90e"/><stop offset="1" stop-color="#8f6a04"/></radialGradient>
+          <radialGradient id="cGreen" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#b9f0a0"/><stop offset=".45" stop-color="#5bb153"/><stop offset="1" stop-color="#2c6a28"/></radialGradient>
+          <linearGradient id="cSea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fc0ea"/><stop offset=".4" stop-color="#3f88c5"/><stop offset="1" stop-color="#1b4572"/></linearGradient>
+          <linearGradient id="cSea2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5aa3d8"/><stop offset="1" stop-color="#173a66"/></linearGradient>
+          <linearGradient id="cPole" x1="0" x2="1"><stop offset="0" stop-color="#a8642a"/><stop offset=".5" stop-color="#8a4b16"/><stop offset="1" stop-color="#4f2a0b"/></linearGradient>
+          <linearGradient id="shaft" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></linearGradient>
+          <radialGradient id="softSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a1a06" stop-opacity=".5"/><stop offset=".6" stop-color="#3a1a06" stop-opacity=".22"/><stop offset="1" stop-color="#3a1a06" stop-opacity="0"/></radialGradient>
+          <pattern id="fp" width="90" height="70" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke-linecap="round">
+              <path d="M10 30 Q25 14 42 28" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+              <path d="M14 36 Q27 24 40 35" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+              <path d="M52 58 Q66 44 82 56" stroke="#5a2a0a" stroke-opacity=".12" stroke-width="2"/>
+              <path d="M56 64 Q67 54 78 62" stroke="#5a2a0a" stroke-opacity=".08" stroke-width="2"/>
+              <path d="M60 14 Q70 8 80 16" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+            </g>
+          </pattern>
+          <clipPath id="inClip"><path d="M-330 -78 Q0 -172 330 -78 Q0 52 -330 -78 Z"/></clipPath>
+        </defs>
+        <rect id="shaftR" x="400" y="574" width="280" height="420" fill="url(#shaft)" opacity="0"/>
+        <g id="tiles"></g>
+        <g id="meterG"></g>
+        <g id="seaBack"></g>
+        <g id="bargeW"></g>
+        <g id="seaFront"></g>
+        <g id="fx"></g>
+      </svg>
+      <div id="lbBottom" class="label c lb" style="top:470px">THE BOTTOM · TIGHT</div>
+      <div id="lbDish" class="label c lb" style="top:470px">LIKE UNTO A DISH</div>
+      <div id="lbSides" class="label c lb" style="top:470px">THE SIDES</div>
+      <div id="lbTop" class="label c lb" style="top:470px">THE TOP</div>
+      <div id="lbDoor" class="label c lb" style="top:470px">THE DOOR · SHUT</div>
+      <div id="lbCries" class="label c lb" style="top:470px">HE CRIES UNTO THE LORD</div>
+      <div id="lbNoAir" class="label c lb warn" style="top:470px">WE CANNOT BREATHE</div>
+      <div id="lbOnly" class="label c lb warn" style="top:470px">ONLY THE AIR IN THEM</div>
+      <div id="lbHoleTop" class="label c lb" style="top:470px">A HOLE IN THE TOP</div>
+      <div id="lbHoleBot" class="label c lb" style="top:470px">AND IN THE BOTTOM</div>
+      <div id="lbSuffer" class="label c lb warn" style="top:470px">WHEN YE SUFFER FOR AIR</div>
+      <div id="lbUnstop" class="label c lb" style="top:470px">UNSTOP · RECEIVE AIR</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  const BX = 540, BY = 1066;
+
+  // seal tiles across the top of the room: BOTTOM · SIDES · TOP · DOOR
+  const names = ["BOTTOM", "SIDES", "TOP", "DOOR"];
+  names.forEach((n, i) => {
+    const o = mk("g", {transform:`translate(${222 + i*212} 652)`}, $("tiles"));
+    const g = mk("g", {id:"tl"+i, opacity:0}, o);
+    mk("ellipse", {cx:6, cy:46, rx:92, ry:10, fill:"url(#softSh)"}, g);
+    mk("rect", {x:-90, y:-40, width:180, height:80, rx:26, fill:"url(#cCream)"}, g);
+    mk("rect", {x:-90, y:-40, width:180, height:80, rx:26, fill:"url(#fp)"}, g);
+    mk("rect", {id:"tlOk"+i, x:-90, y:-40, width:180, height:80, rx:26, fill:"url(#cGold)", opacity:0}, g);
+    const t = mk("text", {x:0, y:12, "text-anchor":"middle", "font-family":"Inter", "font-weight":800, "font-size":28, "letter-spacing":3, fill:"#5a2a0a"}, g);
+    t.textContent = n;
+  });
+
+  // the air meter: a clay tube, gold when full, red when low
+  const mo = mk("g", {transform:"translate(540 652)"}, $("meterG"));
+  const m = mk("g", {id:"meter", opacity:0}, mo);
+  mk("ellipse", {cx:6, cy:36, rx:330, ry:10, fill:"url(#softSh)"}, m);
+  mk("rect", {x:-330, y:-30, width:660, height:60, rx:30, fill:"url(#cCream)"}, m);
+  mk("rect", {x:-330, y:-30, width:660, height:60, rx:30, fill:"url(#fp)"}, m);
+  mk("rect", {id:"airFill", x:-318, y:-18, width:636, height:36, rx:18, fill:"url(#cGold)"}, m);
+  mk("rect", {id:"airLow", x:-318, y:-18, width:636, height:36, rx:18, fill:"url(#cRed)", opacity:0}, m);
+  const at = mk("text", {x:-380, y:12, "text-anchor":"end", "font-family":"Inter", "font-weight":800, "font-size":30, "letter-spacing":4, fill:"#5a2a0a"}, m);
+  at.textContent = "AIR";
+
+  // the sea: two clay wave bands
+  const wave = (y, amp, len) => { let d = `M-200 ${y}`; for(let x=-200;x<=1300;x+=len) d += ` q${len/4} ${-amp} ${len/2} 0 t${len/2} 0`; return d + ` L1300 1300 L-200 1300 Z`; };
+  mk("path", {id:"seaB", d:wave(1100, 22, 160), fill:"url(#cSea2)", opacity:0}, $("seaBack"));
+  const sf = mk("g", {id:"seaF", opacity:0}, $("seaFront"));
+  mk("path", {d:wave(1150, 26, 200), fill:"url(#cSea)"}, sf);
+  mk("path", {d:wave(1150, 26, 200), fill:"url(#fp)"}, sf);
+  mk("path", {d:wave(1150, 26, 200).split(" L1300")[0], fill:"none", stroke:"#d8f0ff", "stroke-width":7, "stroke-linecap":"round", opacity:.6}, sf);
+
+  // the barge: two dishes face to face, peaked ends
+  const bw = mk("g", {transform:`translate(${BX} ${BY})`}, $("bargeW"));
+  const b = mk("g", {id:"barge", opacity:0}, bw);
+  const HULL = "M-430 -86 Q-200 -230 0 -232 Q200 -230 430 -86 Q200 110 0 112 Q-200 110 -430 -86 Z";
+  mk("ellipse", {cx:10, cy:118, rx:420, ry:24, fill:"url(#softSh)"}, b);
+  mk("path", {d:HULL, fill:"#4a2410", transform:"translate(0 10)"}, b);
+  mk("path", {d:HULL, fill:"url(#cHull)"}, b);
+  mk("path", {d:HULL, fill:"url(#fp)"}, b);
+  // cutaway window into the barge (the air inside)
+  mk("path", {d:"M-330 -78 Q0 -172 330 -78 Q0 52 -330 -78 Z", fill:"url(#cInside)"}, b);
+  const air = mk("g", {"clip-path":"url(#inClip)"}, b);
+  const BUB = [[-240,-84,20],[-160,-110,26],[-80,-70,18],[0,-118,28],[70,-80,22],[150,-112,24],[230,-82,18],[-20,-50,16],[110,-46,14],[-120,-40,14]];
+  BUB.forEach(([x,y,r], i) => { const g = mk("g", {id:"bb"+i}, air); mk("circle", {cx:x, cy:y, r:r, fill:"url(#cCream)", opacity:.9}, g); mk("circle", {cx:x - r*.35, cy:y - r*.35, r:r*.28, fill:"#fff", opacity:.8}, g); });
+  // seams that seal: bottom, sides (two ends), top
+  mk("path", {id:"smBot", d:"M-400 -70 Q-200 86 0 90 Q200 86 400 -70", fill:"none", stroke:"url(#cGold)", "stroke-width":16, "stroke-linecap":"round", opacity:0}, b);
+  mk("path", {id:"smL", d:"M-372 -142 L-432 -86 L-372 -32", fill:"none", stroke:"url(#cGold)", "stroke-width":16, "stroke-linecap":"round", "stroke-linejoin":"round", opacity:0}, b);
+  mk("path", {id:"smR", d:"M372 -142 L432 -86 L372 -32", fill:"none", stroke:"url(#cGold)", "stroke-width":16, "stroke-linecap":"round", "stroke-linejoin":"round", opacity:0}, b);
+  mk("path", {id:"smTop", d:"M-400 -104 Q-200 -216 0 -218 Q200 -216 400 -104", fill:"none", stroke:"url(#cGold)", "stroke-width":16, "stroke-linecap":"round", opacity:0}, b);
+  // the door on top: a frame and a lid that swings shut
+  const dr = mk("g", {transform:"translate(0 -232)"}, b);
+  mk("ellipse", {cx:0, cy:0, rx:70, ry:22, fill:"#2a1406"}, dr);
+  const lidW = mk("g", {transform:"translate(-70 0)"}, dr);
+  const lid = mk("g", {id:"lid"}, lidW);
+  mk("ellipse", {cx:70, cy:-4, rx:74, ry:24, fill:"url(#cPole)"}, lid);
+  mk("ellipse", {cx:70, cy:-8, rx:74, ry:24, fill:"url(#cHull)"}, lid);
+  mk("circle", {cx:70, cy:-12, r:10, fill:"url(#cGold)"}, lid);
+  mk("ellipse", {id:"doorRing", cx:0, cy:-6, rx:96, ry:40, fill:"none", stroke:"url(#cGold)", "stroke-width":10, opacity:0}, dr);
+  // the holes: top (left of the door), bottom; each with a clay stopper
+  const hole = (id, x, y) => {
+    const g = mk("g", {transform:`translate(${x} ${y})`}, b);
+    mk("ellipse", {id:id+"H", cx:0, cy:0, rx:30, ry:16, fill:"#160a02", opacity:0}, g);
+    const sw = mk("g", {id:id+"S", opacity:0}, g);
+    mk("path", {d:"M-22 -4 L22 -4 L16 -46 Q0 -54 -16 -46 Z", fill:"url(#cGreen)"}, sw);
+    mk("path", {d:"M-22 -4 L22 -4 L16 -46 Q0 -54 -16 -46 Z", fill:"url(#fp)"}, sw);
+    mk("ellipse", {cx:0, cy:-48, rx:17, ry:7, fill:"#b9f0a0", opacity:.8}, sw);
+    mk("ellipse", {id:id+"R", cx:0, cy:0, rx:54, ry:32, fill:"none", stroke:"#f6c90e", "stroke-width":8, opacity:0}, g);
+  };
+  hole("hT", -230, -190);
+  hole("hB", 150, 96);
+  // inflowing air wisps above the top hole
+  for(let i=0;i<5;i++) mk("circle", {id:"wf"+i, cx:BX - 230, cy:BY - 330 - i*40, r:12 + (i%2)*6, fill:"url(#cCream)", opacity:0}, $("fx"));
+  // a clay dish for the hook (holds water)
+  const dw = mk("g", {transform:"translate(930 880)"}, $("fx"));
+  const dish = mk("g", {id:"dish", opacity:0}, dw);
+  mk("ellipse", {cx:6, cy:40, rx:100, ry:12, fill:"url(#softSh)"}, dish);
+  mk("path", {d:"M-96 -10 Q0 80 96 -10 Z", fill:"url(#cHull)"}, dish);
+  mk("ellipse", {cx:0, cy:-10, rx:96, ry:20, fill:"#7a4320"}, dish);
+  mk("ellipse", {cx:0, cy:-8, rx:82, ry:14, fill:"url(#cSea)"}, dish);
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper;
+  T.builds = at("builds"); T.barges = at("barges"); T.tight0 = at("tight"); T.dish0 = at("dish"); T.cannot0 = at("cannot"); T.breathe0 = at("breathe");
+  T.bottom = at("The bottom"); T.tight = at("tight", {from:T.bottom}); T.dish = at("dish", {from:T.bottom});
+  T.sides = at("sides"); T.top = at("The top"); T.door = at("door"); T.shut = at("shut");
+  T.cries = at("cries"); T.lord = at("Lord"); T.cannot = at("cannot breathe", {from:T.cries}); T.save = at("save"); T.air = at("air", {from:T.save}); T.them = at("them", {from:T.save});
+  T.make = at("Make a hole"); T.holeTop = at("top", {from:T.make}); T.also = at("also"); T.holeBot = at("bottom", {from:T.also});
+  T.suffer = at("suffer"); T.airS = at("air", {from:T.suffer}); T.unstop = at("unstop"); T.hole = at("hole", {from:T.unstop});
+  K.camera(tl, [[0, T.bottom, 1, 1.04, 0, -6], [T.bottom, T.cries, 1.0, 1.05, 0, -14], [T.cries, T.make, 1.02, 1.06, 0, -10], [T.make, P + .6, 1.0, 1.06, 0, -18]]);
+  const pop = (sel, t, st, d) => tl.fromTo(sel, {opacity:0, scaleX:1.35, scaleY:.25, transformOrigin:"50% 100%"},
+    {opacity:1, scaleX:1, scaleY:1, transformOrigin:"50% 100%", duration:d||.6, ease:"elastic.out(1,.5)", stagger:st||0, immediateRender:false}, t);
+  const sw = (lbl, t, prev) => { if(prev) K.hide(tl, prev, t - .12, {}, .14); K.show(tl, lbl, t, {y:14}, .3); };
+  const squash = (sel, t, k) => tl.to(sel, {scaleY:k||.85, scaleX:2-(k||.85), transformOrigin:"50% 100%", duration:.1, yoyo:true, repeat:1, ease:"power2.out"}, t);
+  const seal = (sel, t, i) => {
+    tl.set(sel, {opacity:1}, t);
+    tl.fromTo(sel, {strokeDasharray:1000, strokeDashoffset:1000}, {strokeDashoffset:0, duration:.45, ease:"power2.out", immediateRender:false}, t);
+    tl.to("#tlOk"+i, {opacity:1, duration:.2}, t + .2);
+    tl.fromTo("#tl"+i, {scale:1}, {scale:1.15, transformOrigin:"50% 50%", duration:.12, yoyo:true, repeat:1, immediateRender:false}, t + .2);
+  };
+  const bubbles = i => "#bb"+i;
+  const setAir = (frac, t, d) => tl.to("#airFill,#airLow", {attr:{width:Math.max(36, 636*frac)}, duration:d||.4, ease:"power2.inOut"}, t);
+
+  // the sea is always moving; the barge rides it
+  tl.to("#seaF", {x:-200, duration:P, ease:"none"}, 0);
+  tl.to("#seaB", {x:160, duration:P, ease:"none"}, 0);
+  tl.to("#barge", {rotation:1.6, y:-8, transformOrigin:"50% 70%", duration:1.1, yoyo:true, repeat:Math.ceil(P/1.1), ease:"sine.inOut"}, T.barges + .6);
+
+  // hook: sea, the barge built on it, tight as a dish, then the air runs out
+  tl.fromTo("#seaB,#seaF", {opacity:0, y:60}, {opacity:1, y:0, duration:.5, ease:"back.out(1.4)"}, .05);
+  pop("#barge", T.builds - .1, 0, .7);
+  squash("#barge", T.tight0, .8);
+  pop("#dish", T.dish0 - .1, 0, .55);
+  tl.to("#dish", {x:-30, duration:.3, yoyo:true, repeat:1, ease:"sine.inOut"}, T.dish0 + .4);
+  pop("#meter", T.cannot0 - .3, 0, .5);
+  setAir(.25, T.cannot0, .7);
+  tl.to("#airLow", {opacity:1, duration:.3}, T.cannot0 + .2);
+  tl.to([4,5,6,7,8,9].map(bubbles).join(","), {scale:0, transformOrigin:"50% 50%", duration:.3, stagger:.08}, T.breathe0 - .2);
+
+  // the bottom, the sides, the top, the door: each part seals, a tile goes gold
+  K.hide(tl, "#dish", T.bottom - .3, {y:30}, .3);
+  K.hide(tl, "#meter", T.bottom - .3, {y:-20}, .3);
+  setAir(1, T.bottom - .3, .1);
+  tl.to("#airLow", {opacity:0, duration:.1}, T.bottom - .3);
+  tl.to([4,5,6,7,8,9].map(bubbles).join(","), {scale:1, duration:.3, stagger:.04}, T.bottom - .4);
+  pop("#tl0,#tl1,#tl2,#tl3", T.bottom - .25, .07, .5);
+  sw("#lbBottom", T.bottom);
+  seal("#smBot", T.bottom + .1, 0);
+  sw("#lbDish", T.dish, "#lbBottom");
+  squash("#barge", T.dish + .1, .88);
+  sw("#lbSides", T.sides, "#lbDish");
+  seal("#smL", T.sides, 1); seal("#smR", T.sides + .15, 1);
+  sw("#lbTop", T.top, "#lbSides");
+  seal("#smTop", T.top, 2);
+  sw("#lbDoor", T.door, "#lbTop");
+  tl.fromTo("#lid", {rotation:-62, transformOrigin:"0% 50%"}, {rotation:-62, immediateRender:true}, 0);
+  tl.to("#lid", {rotation:0, transformOrigin:"0% 50%", duration:.35, ease:"bounce.out"}, T.shut - .25);
+  tl.to("#doorRing", {opacity:1, duration:.15}, T.shut);
+  tl.to("#doorRing", {opacity:0, scale:1.4, transformOrigin:"50% 50%", duration:.5}, T.shut + .5);
+  tl.to("#tlOk3", {opacity:1, duration:.2}, T.shut);
+  tl.fromTo("#tl3", {scale:1}, {scale:1.15, transformOrigin:"50% 50%", duration:.12, yoyo:true, repeat:1, immediateRender:false}, T.shut);
+  squash("#barge", T.shut + .1, .9);
+  tl.to("#tl0,#tl1,#tl2,#tl3", {y:-14, duration:.16, yoyo:true, repeat:1, stagger:.08, ease:"sine.out"}, T.shut + .6);
+
+  // he cries unto the Lord: a shaft of light from above; we cannot breathe, save the air in them
+  sw("#lbCries", T.cries, "#lbDoor");
+  tl.to("#shaftR", {opacity:1, duration:.6}, T.cries);
+  K.hide(tl, "#tl0,#tl1,#tl2,#tl3", T.cries + .2, {y:-16}, .3);
+  pop("#meter", T.lord, 0, .5);
+  sw("#lbNoAir", T.cannot, "#lbCries");
+  tl.to("#shaftR", {opacity:.3, duration:.6}, T.cannot);
+  tl.to("#airLow", {opacity:1, duration:.6}, T.cannot + .3);
+  const gone = [9,8,7,6,5,4,3,2];
+  const step = (T.them - T.cannot)/gone.length;
+  gone.forEach((i, k) => {
+    tl.to(bubbles(i), {scale:0, transformOrigin:"50% 50%", duration:.25, ease:"power2.in"}, T.cannot + k*step);
+    setAir(1 - (k+1)/10, T.cannot + k*step, .3);
+  });
+  sw("#lbOnly", T.save, "#lbNoAir");
+  tl.to("#bb0,#bb1", {scale:.8, transformOrigin:"50% 50%", duration:.3, yoyo:true, repeat:3, ease:"sine.inOut"}, T.air);
+  tl.to("#meter", {x:5, duration:.05, yoyo:true, repeat:5}, T.them);
+
+  // make a hole in the top, and also in the bottom: punched, then stopped
+  sw("#lbHoleTop", T.make, "#lbOnly");
+  tl.to("#shaftR", {opacity:0, duration:.4}, T.make);
+  tl.fromTo("#hTH", {opacity:0, scale:.2, transformOrigin:"50% 50%"}, {opacity:1, scale:1, duration:.25, ease:"back.out(2)", immediateRender:false}, T.make + .3);
+  tl.fromTo("#hTR", {opacity:1, scale:.6, transformOrigin:"50% 50%"}, {opacity:0, scale:1.4, duration:.5, immediateRender:false}, T.holeTop);
+  tl.set("#hTR", {opacity:0}, 0);
+  tl.fromTo("#hTS", {opacity:0, y:-90}, {opacity:1, y:0, duration:.35, ease:"bounce.out", immediateRender:false}, T.holeTop + .3);
+  sw("#lbHoleBot", T.also, "#lbHoleTop");
+  tl.fromTo("#hBH", {opacity:0, scale:.2, transformOrigin:"50% 50%"}, {opacity:1, scale:1, duration:.25, ease:"back.out(2)", immediateRender:false}, T.also + .1);
+  tl.set("#hBR", {opacity:0}, 0);
+  tl.fromTo("#hBR", {opacity:1, scale:.6, transformOrigin:"50% 50%"}, {opacity:0, scale:1.4, duration:.5, immediateRender:false}, T.holeBot);
+  tl.fromTo("#hBS", {opacity:0, y:60, rotation:180, transformOrigin:"50% 0%"}, {opacity:1, y:44, rotation:180, duration:.35, ease:"back.out(2)", immediateRender:false}, T.holeBot + .3);
+
+  // when ye suffer for air: the meter flashes; unstop the hole: the stopper pops, air flows in
+  sw("#lbSuffer", T.suffer, "#lbHoleBot");
+  tl.to("#meter", {scale:1.06, transformOrigin:"50% 50%", duration:.15, yoyo:true, repeat:5, ease:"sine.inOut"}, T.suffer);
+  tl.to("#bb0,#bb1", {scale:.5, duration:.4}, T.airS);
+  sw("#lbUnstop", T.unstop, "#lbSuffer");
+  tl.to("#hTS", {y:-150, x:-70, rotation:-200, transformOrigin:"50% 50%", duration:.5, ease:"power2.out"}, T.unstop);
+  tl.to("#hTS", {y:-60, x:-140, rotation:-270, duration:.4, ease:"bounce.out"}, T.unstop + .5);
+  tl.to("#hTR", {opacity:1, scale:1, duration:.2}, T.unstop + .1);
+  tl.to("#hTR", {opacity:0, scale:1.5, duration:.5}, T.unstop + .35);
+  for(let i=0;i<5;i++){
+    tl.fromTo("#wf"+i, {opacity:0, y:0, scale:1, transformOrigin:"50% 50%"}, {opacity:.9, y:40, duration:.2, immediateRender:false}, T.unstop + .1 + i*.1);
+    tl.to("#wf"+i, {y:150 + i*40, scale:.3, opacity:0, duration:.45, ease:"power2.in"}, T.unstop + .3 + i*.1);
+  }
+  tl.to([0,1,2,3,4,5,6,7,8,9].map(bubbles).join(","), {scale:1, transformOrigin:"50% 50%", duration:.3, stagger:.07, ease:"back.out(2)"}, T.hole);
+  setAir(1, T.hole, .8);
+  tl.to("#airLow", {opacity:0, duration:.6}, T.hole);
+});
