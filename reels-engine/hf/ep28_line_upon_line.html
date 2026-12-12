@@ -1,0 +1,213 @@
+<!-- @config -->
+{"no":28,
+ "hook_html":"Say you know enough,<br>lose what<br>you had",
+ "turn_at":"Skills stack","turn_html":"Skills stack <em>one small piece at a time.</em>","turn_size":96,"turn_hl":"one small piece",
+ "question_at":"Comment","question":"",
+ "ref":"2 NEPHI 28 : 30","send":"Comment LINE if you're still learning.","send_at":"Comment"}
+<!-- @css -->
+/* ink wash (styles/build_fix.py ink_wash): rice paper #efe8d8, sumi ink, one red accent (the loss) */
+#inkbg,#capband{position:absolute;inset:0;pointer-events:none}
+#inkbg{clip-path:circle(0px at 540px 1000px)}
+#inkbg canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+#capband{opacity:0}
+#hook{z-index:3}
+#hook .big{font-size:96px}
+.label{color:#1b1b1d}
+.label.warn{color:#c4583f}
+.lb,#count,#countSub{opacity:0}
+#hookArt,#ground,#stack,#more,#jar,#jarLid,#jarLines,#strikeJ,#rackL,#rackR{opacity:0}
+#count{position:absolute;left:830px;width:220px;top:572px;text-align:center;font:700 96px/1 Lora;color:#1b1b1d}
+#countSub{position:absolute;left:830px;width:220px;top:676px;text-align:center;font:800 22px/1.2 Inter;letter-spacing:.3em;color:#5a5650}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.4"/></filter>
+        </defs>
+        <!-- hook (on navy): a stack of gold brush lines; the top ones slide away on "lose" -->
+        <g id="hookArt"></g>
+        <g id="ground"></g>
+        <g id="rackL"></g><g id="rackR"></g>
+        <g id="stack"></g>
+        <g id="jar"></g>
+        <g id="jarLines"></g>
+        <g id="jarLid"></g>
+        <path id="strikeJ" d="M640 930 Q800 1080 960 1240" fill="none" stroke="#c4583f" stroke-width="18" stroke-linecap="round" filter="url(#rough)"/>
+      </svg>
+      <div id="lbPiece" class="label c lb" style="top:470px">A PIECE AT A TIME</div>
+      <div id="lbLine" class="label c lb" style="top:470px">LINE UPON LINE</div>
+      <div id="lbHere" class="label c lb" style="top:470px">HERE A LITTLE</div>
+      <div id="lbThere" class="label c lb" style="top:470px">HERE A LITTLE · THERE A LITTLE</div>
+      <div id="lbTakes" class="label c lb" style="top:470px">TAKES IT IN</div>
+      <div id="lbMore" class="label c lb" style="top:470px">GETS MORE</div>
+      <div id="lbEnough" class="label c lb" style="top:470px">SAYS “ENOUGH”</div>
+      <div id="lbLoses" class="label c lb warn" style="top:470px">LOSES WHAT THEY HAVE</div>
+      <div id="count">0</div>
+      <div id="countSub">LINES</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg", INK = "#141416", RED = "#c4583f";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  let seed = 28; const rng = () => (seed = (seed*16807) % 2147483647, (seed-1)/2147483646);
+  /* --- ink-wash paper: port of the ink_wash shader (value-noise fbm ridges, wet wash, dry brush, mist), drawn once --- */
+  const h = (x,y) => { const s = Math.sin(x*127.1 + y*311.7)*43758.5453; return s - Math.floor(s); };
+  const n2 = (x,y) => { const ix=Math.floor(x), iy=Math.floor(y); let fx=x-ix, fy=y-iy; fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy);
+    const a=h(ix,iy), b=h(ix+1,iy), c=h(ix,iy+1), d=h(ix+1,iy+1); return a+(b-a)*fx + (c-a)*fy + (a-b-c+d)*fx*fy; };
+  const fbm = (x,y,o) => { let s=0, a=.5; for(let i=0;i<(o||5);i++){ s+=a*n2(x,y); x=x*2.03+1.7; y=y*2.03+9.2; a*=.5; } return s; };
+  const ridge = (x,sd,sh) => Math.pow(Math.abs(Math.sin(x*1.3+sd)),sh)*.55 + fbm(x*2.2,sd,4)*.55 + Math.pow(Math.abs(Math.sin(x*3.1+sd*2)),sh*1.4)*.18;
+  const W = 270, H = 480, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const X = cv.getContext("2d"), img = X.createImageData(W, H), px = img.data;
+  const tops = [0,1,2].map(L => { const r = []; for(let i=0;i<W;i++){ const x = (i/W)*.5625*(1.1+L*.4) + L*3.7; r.push(.468 + ridge(x, L*5.3+1, 2+L)*(.07+L*.018) - L*.012); } return r; });
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){
+    const u = i/W*.5625, y = 1 - j/H;
+    let pr = .965 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pg = .925 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pb = .845 - fbm(u*14+3, y*14, 3)*.05;
+    let ink = 0;
+    for(let L=0;L<3;L++){
+      const x = u*(1.1+L*.4) + L*3.7, top = tops[L][i], d = top - y;
+      if(d <= -.004) continue;
+      const edge = Math.min(1, (d+.004)/.008);
+      const wet = fbm(x*4, y*3+L, 4);
+      const body = Math.exp(-d*(34-L*7))*(.75+.4*wet);
+      let dens = (.10+L*.08)*edge*Math.min(1, body);
+      dens *= 1 - .4 + .4*(.55+.9*fbm(x*30, y*90, 3));
+      const m = .474 - y; dens *= 1 - .85*Math.max(0, Math.min(1, 1 - Math.abs(m - .02)/.03));
+      ink = ink + (1-ink)*dens;
+    }
+    const k = (j*W+i)*4;
+    px[k] = 255*(pr*(1-ink) + .07*ink); px[k+1] = 255*(pg*(1-ink) + .07*ink); px[k+2] = 255*(pb*(1-ink) + .08*ink); px[k+3] = 255;
+  }
+  X.putImageData(img, 0, 0);
+  const big = document.createElement("canvas"); big.width = 1080; big.height = 1920; const B = big.getContext("2d");
+  B.imageSmoothingEnabled = true; B.drawImage(cv, 0, 0, 1080, 1920);
+  for(let i=0;i<5200;i++){ B.fillStyle = `rgba(110,88,56,${(rng()*.06).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 2+rng()*34, 1); }
+  for(let i=0;i<1600;i++){ B.fillStyle = `rgba(255,255,255,${(rng()*.18).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 1, 1+rng()*3); }
+  const vg = B.createRadialGradient(540, 860, 520, 540, 860, 1250); vg.addColorStop(0, "rgba(90,70,40,0)"); vg.addColorStop(1, "rgba(90,70,40,.20)");
+  B.fillStyle = vg; B.fillRect(0, 0, 1080, 1920);
+  const bgWrap = document.createElement("div"); bgWrap.id = "inkbg"; bgWrap.appendChild(big);
+  const stage = $("stage"); stage.parentNode.insertBefore(bgWrap, stage);
+
+  /* --- sumi band behind the captions (keeps cream captions readable on paper) --- */
+  const band = document.createElement("canvas"); band.width = 1080; band.height = 1920; const C = band.getContext("2d");
+  C.fillStyle = "rgba(20,20,22,.86)"; C.beginPath();
+  for(let x=-20;x<=1100;x+=20) C.lineTo(x, 1300 + Math.sin(x*.013)*7 + Math.sin(x*.047+1)*4);
+  for(let x=1100;x>=-20;x-=20) C.lineTo(x, 1508 + Math.sin(x*.011+2)*8 + Math.sin(x*.053)*4);
+  C.closePath(); C.fill();
+  for(let i=0;i<220;i++){ const y = 1290 + rng()*228, x0 = -40 + rng()*300, len = 700 + rng()*500; C.strokeStyle = `rgba(20,20,22,${(.10+rng()*.22).toFixed(3)})`; C.lineWidth = 1 + rng()*3.5; C.beginPath(); C.moveTo(x0, y); C.lineTo(x0+len, y + (rng()-.5)*6); C.stroke(); }
+  const bw = document.createElement("div"); bw.id = "capband"; bw.appendChild(band); stage.parentNode.insertBefore(bw, stage.nextSibling);
+
+  /* --- brush helpers --- */
+  function taper(pts, w){ // filled stroke that swells in the middle, like the style's brush helper
+    const L = [], R = [];
+    for(let i=0;i<pts.length;i++){
+      const a = pts[Math.max(0,i-1)], b = pts[Math.min(pts.length-1,i+1)], dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx,dy)||1;
+      const u = i/(pts.length-1), ww = w*(.15 + .85*Math.sin(u*Math.PI)) * (.85 + .3*h(i, w));
+      L.push([pts[i][0] - dy/l*ww/2, pts[i][1] + dx/l*ww/2]); R.push([pts[i][0] + dy/l*ww/2, pts[i][1] - dx/l*ww/2]);
+    }
+    return "M" + L.map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " L" + R.reverse().map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " Z";
+  }
+
+  /* --- objects --- */
+  const SX = 380, BASE = 1236, STEP = 50, N = 9;
+  // one brushed line: a tapered sumi bar with a dry-brush lighter stroke on top
+  function bar(parent, cx, y, len, w, col, hi, k){
+    const g = mk("g", {}, parent), p = [], q = [];
+    for(let i=0;i<=10;i++){ const x = cx - len/2 + len*i/10; p.push([x, y + Math.sin(i*.9 + k)*2.5]); }
+    for(let i=0;i<=8;i++){ const x = cx - len*.42 + len*.84*i/8; q.push([x, y - w*.18 + Math.sin(i*1.3 + k)*1.5]); }
+    mk("path", {d:taper(p, w), fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:taper(q, w*.28), fill:hi, opacity:.35}, g);
+    return g;
+  }
+  // hook art: five gold lines stacked
+  for(let i=0;i<5;i++){ const g = mk("g", {class:"hb"}, $("hookArt")); bar(g, 540, 1240 - i*50, 420 - i*14, 36, "#e3bb5c", "#fff3c9", i); }
+  // ground wash and line
+  mk("path", {d:"M110 1180 Q540 1160 990 1186 L1000 1270 Q540 1282 100 1266 Z", fill:INK, opacity:.14, filter:"url(#wash)"}, $("ground"));
+  const gp = []; for(let x=-60;x<=1140;x+=30) gp.push([x, 1262 + Math.sin(x*.009)*4]);
+  mk("path", {d:taper(gp, 14), fill:INK, opacity:.9, filter:"url(#rough)"}, $("ground"));
+  // rack posts either side of the stack
+  mk("path", {d:taper([[160,1262],[158,1000],[162,740]], 14), fill:INK, opacity:.8, filter:"url(#rough)"}, $("rackL"));
+  mk("path", {d:taper([[600,1262],[602,1000],[598,740]], 14), fill:INK, opacity:.8, filter:"url(#rough)"}, $("rackR"));
+  // the stack: nine lines, laid from the bottom up
+  for(let i=0;i<N;i++){ const g = mk("g", {class:"ln", id:"st"+i}, $("stack")); bar(g, SX + ((i*37)%17) - 8, BASE - i*STEP, 380 - ((i*53)%30), 36, INK, "#efe8d8", i+3); }
+  // the jar: a closed ink vessel on the right, with four short lines inside
+  const J = $("jar"); ["jar","jarLines","jarLid"].forEach(id => $(id).setAttribute("transform", "translate(800 1262) scale(1.25) translate(-800 -1262)"));
+  mk("path", {d:"M700 1262 Q680 1150 700 1060 Q712 1010 740 990 L860 990 Q888 1010 900 1060 Q920 1150 900 1262 Z", fill:INK, opacity:.18, filter:"url(#wash)"}, J);
+  mk("path", {d:"M700 1262 Q680 1150 700 1060 Q712 1010 740 990 L860 990 Q888 1010 900 1060 Q920 1150 900 1262 Z", fill:"none", stroke:INK, "stroke-width":12, filter:"url(#rough)"}, J);
+  mk("path", {d:taper([[730,990],[800,984],[870,990]], 16), fill:INK, filter:"url(#rough)"}, J);
+  for(let i=0;i<4;i++){ const g = mk("g", {class:"jl"}, $("jarLines")); bar(g, 800, 1226 - i*38, 140, 24, INK, "#efe8d8", i+11); }
+  const lid = $("jarLid");
+  mk("path", {d:"M720 978 Q800 950 880 978 L884 962 Q800 934 716 962 Z", fill:INK, filter:"url(#rough)"}, lid);
+  mk("path", {d:taper([[786,944],[800,922],[814,944]], 18), fill:INK}, lid);
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper;
+  T.lose = at("lose"); T.god = at("God"); T.teaches = at("teaches"); T.piece = at("piece"); T.time = at("time");
+  T.line1 = at("Line upon"); T.upon = at("upon"); T.line2 = at("line", {from:T.upon});
+  T.here = at("here"); T.little1 = at("little", {from:T.here}); T.there = at("there"); T.little2 = at("little", {from:T.there});
+  T.who1 = at("Whoever takes"); T.takes = at("takes"); T.gets = at("gets"); T.more = at("more");
+  T.who2 = at("Whoever says"); T.says = at("says"); T.enough = at("enough", {from:T.says}); T.loses = at("loses"); T.even = at("even"); T.have = at("have", {from:T.even});
+  K.camera(tl, [[0, T.god, 1, 1.04], [T.god, T.who1, 1.0, 1.06, 0, -10], [T.who1, T.who2, 1.0, 1.05, 0, 8], [T.who2, P + .6, 1.0, 1.07, 0, -14]]);
+  const swap = (a, b, t) => { if(a) K.hide(tl, a, t - .2, {}, .2); K.show(tl, b, t, {y:14}, .35); };
+  const drop = (i, t) => tl.fromTo("#st"+i, {y:-150, opacity:0}, {y:0, opacity:1, duration:.3, ease:"power2.in", immediateRender:false}, t);
+
+  // 1. hook on navy: gold lines stack up, then the top three slide away on "lose"
+  tl.set("#hookArt", {opacity:1}, 0);
+  tl.fromTo("#hookArt .hb", {y:-80, opacity:0}, {y:0, opacity:1, duration:.3, stagger:.12, ease:"power2.out", immediateRender:false}, .15);
+  tl.to("#hookArt .hb:nth-child(n+3)", {x:520, rotation:8, opacity:0, duration:.5, stagger:{each:.1, from:"end"}, ease:"power2.in"}, T.lose);
+  tl.to("#hookArt .hb", {opacity:.45, duration:.4}, T.lose + .6);
+
+  // 2. the paper bleeds in; a piece at a time: the first line
+  tl.to("#inkbg", {clipPath:"circle(1500px at 540px 1000px)", duration:.9, ease:"power2.in"}, T.god - .45);
+  tl.fromTo("#inkbg canvas", {scale:1}, {scale:1.05, duration:P - T.god, ease:"none"}, T.god);
+  tl.to("#capband", {opacity:1, duration:.5}, T.god);
+  tl.to("#vignette", {opacity:0, duration:.8}, T.god - .3);
+  tl.to("#header", {color:"#8a6a26", duration:.6}, T.god);
+  tl.to("#mark", {color:"rgba(30,28,24,.6)", duration:.6}, T.god);
+  K.hide(tl, "#hookArt", T.god - .2, {y:-30}, .35);
+  K.show(tl, "#ground", T.god, {y:16}, .4);
+  K.show(tl, "#rackL,#rackR", T.teaches, {y:30}, .45);
+  K.show(tl, "#count,#countSub", T.teaches + .2, {y:14}, .35);
+  tl.set("#stack", {opacity:1}, 0);
+  tl.set("#stack .ln", {opacity:0}, 0);
+  swap(null, "#lbPiece", T.piece - .2);
+  drop(0, T.piece);
+  tl.to("#st0", {scaleX:1.04, svgOrigin:"380 1236", duration:.2, yoyo:true, repeat:1}, T.time);
+
+  // 3. line upon line
+  swap("#lbPiece", "#lbLine", T.line1);
+  drop(1, T.line1); drop(2, T.upon + .1); drop(3, T.line2);
+  // 4. here a little, there a little
+  swap("#lbLine", "#lbHere", T.here);
+  drop(4, T.little1);
+  swap("#lbHere", "#lbThere", T.there);
+  drop(5, T.little2);
+
+  // 5. whoever takes it in gets more: three more lines, quickly
+  swap("#lbThere", "#lbTakes", T.who1);
+  tl.to("#rackL,#rackR", {scaleY:1.06, svgOrigin:"380 1262", duration:.4, ease:"power2.out"}, T.takes);
+  swap("#lbTakes", "#lbMore", T.gets);
+  drop(6, T.more - .1); drop(7, T.more + .15); drop(8, T.more + .4);
+  tl.to("#stack", {y:-6, duration:.2, yoyo:true, repeat:1}, T.more + .75);
+
+  // 6. whoever says "enough": a jar with its few lines, the lid slams shut
+  swap("#lbMore", "#lbEnough", T.who2);
+  K.show(tl, "#jar", T.who2, {y:30}, .4);
+  tl.set("#jarLines", {opacity:1}, T.who2);
+  tl.fromTo("#jarLines .jl", {y:-60, opacity:0}, {y:0, opacity:1, duration:.25, stagger:.08, ease:"power2.in", immediateRender:false}, T.who2 + .2);
+  tl.set("#jarLid", {opacity:1}, T.enough - .3);
+  tl.fromTo("#jarLid", {y:-220}, {y:0, duration:.3, ease:"power3.in", immediateRender:false}, T.enough - .3);
+  tl.to("#jar,#jarLines,#jarLid", {y:4, duration:.08, yoyo:true, repeat:1}, T.enough);
+  // 7. loses even what they have: red strike, the jar's lines drain away
+  swap("#lbEnough", "#lbLoses", T.loses);
+  tl.set("#strikeJ", {opacity:1}, T.loses);
+  K.draw(tl, "#strikeJ", T.loses, .35, 360);
+  tl.to("#jarLines .jl", {opacity:0, y:30, duration:.35, stagger:{each:.15, from:"end"}, ease:"power2.in"}, T.loses + .2);
+  tl.to("#jar,#jarLid", {opacity:.35, duration:.5}, T.have);
+  tl.to("#stack .ln", {y:"-=6", duration:.15, stagger:.04, yoyo:true, repeat:1}, T.have + .1);
+
+  // line count fills with the stack
+  const cel = document.getElementById("count"), drops = [T.piece, T.line1, T.upon + .1, T.line2, T.little1, T.little2, T.more - .1, T.more + .15, T.more + .4].map(t => t + .3);
+  const cnt = {t:0};
+  tl.to(cnt, {t:P, duration:P, ease:"none", onUpdate:() => { cel.textContent = drops.filter(x => x <= cnt.t + 1e-3).length; }}, 0);
+  drops.forEach(t => tl.to("#count", {scale:1.1, duration:.06, yoyo:true, repeat:1, ease:"sine.inOut"}, t));
+});
