@@ -1,0 +1,207 @@
+<!-- @config -->
+{"no":31,
+ "hook_html":"The small job<br>decides if you get<br><em>the big one</em>",
+ "turn_at":"Small jobs done right","turn_html":"Small jobs done right <em>earn the big ones.</em>","turn_size":96,"turn_hl":"earn the big",
+ "question_at":"Comment","question":"",
+ "ref":"LUKE 16 : 10–12","send_at":"Comment","send":"Comment LEAST if you're on a small job now.",
+ "theme":{"sky-a":"#3b2716","sky-b":"#2a1a0e","sky-c":"#1c1109","sky-d":"#100904","beam":"255,222,170"}}
+<!-- @css -->
+/* claymation set (as ep23/ep27): a lit warm-tan clay room between a dark studio band on top (hook, labels)
+   and a dark band below (captions at y 1330 stay cream on dark) */
+#bgWarm{opacity:1;inset:auto;left:26px;right:26px;top:574px;height:722px;border-radius:46px;
+  background:
+    radial-gradient(760px 300px at 50% 12%, rgba(255,242,214,.55), rgba(255,242,214,0) 70%),
+    linear-gradient(180deg,#f8d8a4 0%,#f2c98a 27%,#e7ad6c 31%,#dc9452 48%,#c47a3e 78%,#a45f2b 100%);
+  box-shadow:inset 0 -40px 70px rgba(70,30,6,.45), inset 0 18px 30px rgba(255,255,255,.18), 0 30px 90px rgba(0,0,0,.65)}
+.beam{opacity:.18}
+#hook{top:205px}
+#hook .big{font-size:84px}
+.lb{opacity:0;font-size:38px}
+.label{text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.label.warn{color:#d9735a}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="cCream" cx=".34" cy=".28" r=".9"><stop offset="0" stop-color="#fffdf2"/><stop offset=".5" stop-color="#efe6cf"/><stop offset="1" stop-color="#b5a582"/></radialGradient>
+          <radialGradient id="cHull" cx=".38" cy=".18" r=".95"><stop offset="0" stop-color="#e6a466"/><stop offset=".45" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2c10"/></radialGradient>
+          <radialGradient id="cRed" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#ff9a80"/><stop offset=".45" stop-color="#e94f37"/><stop offset="1" stop-color="#8a2313"/></radialGradient>
+          <radialGradient id="cGold" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#f6c90e"/><stop offset="1" stop-color="#8f6a04"/></radialGradient>
+          <radialGradient id="cGreen" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#b9f0a0"/><stop offset=".45" stop-color="#5bb153"/><stop offset="1" stop-color="#2c6a28"/></radialGradient>
+          <radialGradient id="cSteel" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#eef2f6"/><stop offset=".45" stop-color="#9aa6b2"/><stop offset="1" stop-color="#46505a"/></radialGradient>
+          <linearGradient id="cShelf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b8763a"/><stop offset=".5" stop-color="#8a4b16"/><stop offset="1" stop-color="#4f2a0b"/></linearGradient>
+          <radialGradient id="softSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a1a06" stop-opacity=".5"/><stop offset=".6" stop-color="#3a1a06" stop-opacity=".22"/><stop offset="1" stop-color="#3a1a06" stop-opacity="0"/></radialGradient>
+          <pattern id="fp" width="90" height="70" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke-linecap="round">
+              <path d="M10 30 Q25 14 42 28" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+              <path d="M14 36 Q27 24 40 35" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+              <path d="M52 58 Q66 44 82 56" stroke="#5a2a0a" stroke-opacity=".12" stroke-width="2"/>
+              <path d="M56 64 Q67 54 78 62" stroke="#5a2a0a" stroke-opacity=".08" stroke-width="2"/>
+              <path d="M60 14 Q70 8 80 16" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+            </g>
+          </pattern>
+        </defs>
+        <g id="shelf"></g>
+        <g id="meterG"></g>
+        <g id="arrowW"><path id="arrow" d="M330 960 Q540 820 720 940" fill="none" stroke="url(#cGold)" stroke-width="18" stroke-linecap="round" opacity="0"/><path id="arrowHead" d="M690 912 L742 954 L676 966 Z" fill="url(#cGold)" opacity="0"/></g>
+        <g id="blocks"></g>
+        <g id="boxes"></g>
+        <g id="fx"></g>
+      </svg>
+      <div id="lbPlain" class="label c lb" style="top:470px">PUT PLAINLY</div>
+      <div id="lbLeast" class="label c lb" style="top:470px">FAITHFUL IN LEAST</div>
+      <div id="lbMuch" class="label c lb" style="top:470px">FAITHFUL IN MUCH</div>
+      <div id="lbAnother" class="label c lb warn" style="top:470px">NOT FAITHFUL · ANOTHER'S</div>
+      <div id="lbOwn" class="label c lb warn" style="top:470px">WHO GIVES YOUR OWN?</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  const FLOOR = 1190;
+  const txt = (parent, s, attrs) => { const t = mk("text", Object.assign({x:0, "text-anchor":"middle", "font-family":"Inter", "font-weight":800, fill:"#5a2a0a"}, attrs), parent); t.textContent = s; return t; };
+
+  // a clay shelf (floor) along the bottom of the room
+  const sh = mk("g", {id:"shelfG", opacity:0}, $("shelf"));
+  mk("rect", {x:60, y:FLOOR, width:960, height:40, rx:18, fill:"url(#cShelf)"}, sh);
+  mk("rect", {x:60, y:FLOOR, width:960, height:40, rx:18, fill:"url(#fp)"}, sh);
+  mk("path", {d:`M80 ${FLOOR+6} L1000 ${FLOOR+6}`, stroke:"#e6a466", "stroke-width":5, "stroke-linecap":"round", opacity:.7}, sh);
+
+  // the FAITHFUL meter: a clay tube, gold as it fills, red when it drains
+  const mo = mk("g", {transform:"translate(560 660)"}, $("meterG"));
+  const m = mk("g", {id:"meter", opacity:0}, mo);
+  mk("ellipse", {cx:6, cy:36, rx:300, ry:10, fill:"url(#softSh)"}, m);
+  mk("rect", {x:-300, y:-30, width:600, height:60, rx:30, fill:"url(#cCream)"}, m);
+  mk("rect", {x:-300, y:-30, width:600, height:60, rx:30, fill:"url(#fp)"}, m);
+  mk("rect", {id:"mFill", x:-288, y:-18, width:36, height:36, rx:18, fill:"url(#cGold)"}, m);
+  mk("rect", {id:"mLow", x:-288, y:-18, width:36, height:36, rx:18, fill:"url(#cRed)", opacity:0}, m);
+  [1,2,3].forEach(i => mk("path", {d:`M${-300 + i*150} -24 L${-300 + i*150} 24`, stroke:"#5a2a0a", "stroke-width":4, opacity:.25, "stroke-linecap":"round"}, m));
+  txt(m, "FAITHFUL", {x:-320, y:11, "text-anchor":"end", "font-size":26, "letter-spacing":3, fill:"#5a2a0a"});
+
+  // four clay blocks, least to much; each wrapped in a positioning group so tweens stay relative
+  const B = [{id:"bk0", x:150, w:110}, {id:"bk1", x:335, w:150}, {id:"bk2", x:555, w:190}, {id:"bk3", x:820, w:250}];
+  B.forEach((b, i) => {
+    const o = mk("g", {id:b.id + "P", transform:`translate(${b.x} ${FLOOR})`}, $("blocks"));
+    const g = mk("g", {id:b.id, opacity:0}, o);
+    const w = b.w;
+    mk("ellipse", {cx:8, cy:2, rx:w*.58, ry:10, fill:"url(#softSh)"}, g);
+    mk("rect", {x:-w/2, y:-w + 8, width:w, height:w, rx:w*.18, fill:"#4a2410"}, g);
+    mk("rect", {x:-w/2, y:-w, width:w, height:w, rx:w*.18, fill:"url(#cCream)"}, g);
+    mk("rect", {id:b.id + "G", x:-w/2, y:-w, width:w, height:w, rx:w*.18, fill:"url(#cGold)", opacity:0}, g);
+    mk("rect", {x:-w/2, y:-w, width:w, height:w, rx:w*.18, fill:"url(#fp)"}, g);
+    mk("path", {d:`M${-w*.32} ${-w*.86} Q${-w*.1} ${-w*.94} ${w*.1} ${-w*.88}`, stroke:"#fff", "stroke-width":w*.05, "stroke-linecap":"round", fill:"none", opacity:.55}, g);
+  });
+  // texts on the first and last block: hook words, then the verse words
+  txt($("bk0"), "SMALL", {id:"t0a", y:-46, "font-size":24, "letter-spacing":1});
+  txt($("bk0"), "LEAST", {id:"t0b", y:-46, "font-size":24, "letter-spacing":1, opacity:0});
+  txt($("bk3"), "BIG", {id:"t3a", y:-108, "font-size":54, "letter-spacing":4});
+  txt($("bk3"), "MUCH", {id:"t3b", y:-108, "font-size":50, "letter-spacing":4, opacity:0});
+  // a check mark on the least block (done right)
+  mk("path", {id:"chk", d:"M-26 -20 L-8 -4 L28 -40", fill:"none", stroke:"url(#cGreen)", "stroke-width":12, "stroke-linecap":"round", "stroke-linejoin":"round", opacity:0, transform:"translate(0 -78)"}, $("bk0"));
+  // the ghost of the big block (not yet earned)
+  const gh = mk("g", {id:"ghost", opacity:0}, mk("g", {transform:`translate(820 ${FLOOR})`}, $("blocks")));
+  mk("rect", {x:-125, y:-250, width:250, height:250, rx:45, fill:"#fff4d6", "fill-opacity":.18, stroke:"#fff4d6", "stroke-width":7, "stroke-dasharray":"26 18"}, gh);
+  txt(gh, "BIG", {y:-108, "font-size":54, "letter-spacing":4, fill:"#fff4d6", "fill-opacity":.75});
+
+  // ANOTHER'S: a borrowed brown clay box with a tag
+  const ao = mk("g", {transform:`translate(300 ${FLOOR})`}, $("boxes"));
+  const a = mk("g", {id:"anoth", opacity:0}, ao);
+  mk("ellipse", {cx:8, cy:2, rx:150, ry:12, fill:"url(#softSh)"}, a);
+  mk("rect", {x:-130, y:-212, width:260, height:212, rx:30, fill:"url(#cHull)"}, a);
+  mk("rect", {x:-130, y:-212, width:260, height:212, rx:30, fill:"url(#fp)"}, a);
+  mk("rect", {x:-140, y:-246, width:280, height:52, rx:22, fill:"url(#cHull)"}, a);
+  mk("path", {id:"xA", d:"M-150 -250 L150 20", fill:"none", stroke:"url(#cRed)", "stroke-width":22, "stroke-linecap":"round", opacity:0}, a);
+  mk("path", {id:"xB", d:"M150 -250 L-150 20", fill:"none", stroke:"url(#cRed)", "stroke-width":22, "stroke-linecap":"round", opacity:0}, a);
+  mk("rect", {x:-108, y:-140, width:216, height:56, rx:16, fill:"url(#cCream)"}, a);
+  txt(a, "ANOTHER'S", {y:-102, "font-size":30, "letter-spacing":2});
+
+  // YOUR OWN: a gold box with a steel padlock that stays shut
+  const yo = mk("g", {transform:`translate(770 ${FLOOR})`}, $("boxes"));
+  const y = mk("g", {id:"own", opacity:0}, yo);
+  mk("ellipse", {cx:8, cy:2, rx:160, ry:12, fill:"url(#softSh)"}, y);
+  mk("rect", {x:-140, y:-230, width:280, height:230, rx:30, fill:"url(#cGold)"}, y);
+  mk("rect", {x:-140, y:-230, width:280, height:230, rx:30, fill:"url(#fp)"}, y);
+  const lid = mk("g", {id:"ownLid"}, y);
+  mk("rect", {x:-152, y:-266, width:304, height:56, rx:22, fill:"#c99a0a"}, lid);
+  mk("rect", {x:-152, y:-270, width:304, height:52, rx:22, fill:"url(#cGold)"}, lid);
+  mk("rect", {x:-118, y:-110, width:236, height:56, rx:16, fill:"url(#cCream)"}, y);
+  txt(y, "YOUR OWN", {y:-72, "font-size":32, "letter-spacing":3});
+  const lk = mk("g", {id:"lock", transform:"translate(0 -214)"}, y);
+  mk("path", {d:"M-26 0 L-26 -30 Q-26 -58 0 -58 Q26 -58 26 -30 L26 0", fill:"none", stroke:"url(#cSteel)", "stroke-width":14, "stroke-linecap":"round"}, lk);
+  mk("rect", {x:-42, y:-6, width:84, height:70, rx:16, fill:"url(#cSteel)"}, lk);
+  mk("circle", {cx:0, cy:24, r:9, fill:"#2a2f36"}, lk);
+  mk("path", {d:"M0 28 L0 46", stroke:"#2a2f36", "stroke-width":7, "stroke-linecap":"round"}, lk);
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper;
+  T.small = at("small"); T.job = at("job"); T.decides = at("decides"); T.big = at("big"); T.one = at("one");
+  T.jesus = at("Jesus"); T.plainly = at("plainly");
+  T.he = at("He that"); T.faith1 = at("faithful", {from:T.he}); T.least = at("least"); T.faith2 = at("faithful", {from:T.least}); T.also = at("also"); T.much = at("much");
+  T.not = at("Not faithful"); T.faith3 = at("faithful", {from:T.not}); T.someone = at("someone");
+  T.then = at("Then who"); T.gives = at("gives"); T.own = at("own", {from:T.gives});
+  K.camera(tl, [[0, T.jesus, 1, 1.04, 0, -6], [T.jesus, T.not, 1.0, 1.05, 0, -14], [T.not, P + .6, 1.02, 1.07, 0, -16]]);
+  const pop = (sel, t, st, d) => tl.fromTo(sel, {opacity:0, scaleX:1.35, scaleY:.25, transformOrigin:"50% 100%"},
+    {opacity:1, scaleX:1, scaleY:1, transformOrigin:"50% 100%", duration:d||.6, ease:"elastic.out(1,.5)", stagger:st||0, immediateRender:false}, t);
+  const sw = (lbl, t, prev) => { if(prev) K.hide(tl, prev, t - .12, {}, .14); K.show(tl, lbl, t, {y:14}, .3); };
+  const squash = (sel, t, k) => tl.to(sel, {scaleY:k||.85, scaleX:2-(k||.85), transformOrigin:"50% 100%", duration:.1, yoyo:true, repeat:1, ease:"power2.out"}, t);
+  const setM = (frac, t, d) => tl.to("#mFill,#mLow", {attr:{width:Math.max(36, 576*frac)}, duration:d||.4, ease:"power2.inOut"}, t);
+
+  // hook: a small block, a ghost of the big one, an arrow between them
+  tl.fromTo("#shelfG", {opacity:0, y:40}, {opacity:1, y:0, duration:.45, ease:"back.out(1.4)"}, .05);
+  pop("#bk0", T.small - .1, 0, .6);
+  squash("#bk0", T.job, .8);
+  tl.set("#arrow,#arrowHead", {opacity:1}, T.decides);
+  tl.fromTo("#arrow", {strokeDasharray:520, strokeDashoffset:520}, {strokeDashoffset:0, duration:.55, ease:"power2.out", immediateRender:false}, T.decides);
+  tl.fromTo("#arrowHead", {scale:0, transformOrigin:"50% 50%"}, {scale:1, duration:.25, ease:"back.out(2)", immediateRender:false}, T.decides + .45);
+  tl.fromTo("#ghost", {opacity:0, y:30}, {opacity:1, y:0, duration:.4, ease:"back.out(1.6)", immediateRender:false}, T.big - .15);
+  tl.to("#ghost", {opacity:.55, duration:.35, yoyo:true, repeat:3, ease:"sine.inOut"}, T.one + .1);
+
+  // put plainly: the meter appears; the arrow goes; the small block settles at the start of the row
+  sw("#lbPlain", T.jesus);
+  tl.to("#arrow,#arrowHead", {opacity:0, duration:.3}, T.jesus);
+  pop("#meter", T.jesus + .2, 0, .5);
+  tl.to("#bk0", {y:-30, duration:.18, yoyo:true, repeat:1, ease:"sine.out"}, T.plainly);
+  tl.to("#ghost", {scale:1.04, transformOrigin:"50% 100%", duration:.3, yoyo:true, repeat:1}, T.plainly + .5);
+
+  // faithful in that which is least: the small block goes gold, a check, the meter starts
+  sw("#lbLeast", T.he, "#lbPlain");
+  tl.to("#t0a", {opacity:0, duration:.2}, T.he);
+  tl.to("#t0b", {opacity:1, duration:.2}, T.he + .1);
+  tl.to("#bk0G", {opacity:1, duration:.3}, T.faith1);
+  squash("#bk0", T.faith1, .85);
+  setM(.25, T.faith1);
+  tl.set("#chk", {opacity:1}, T.least);
+  tl.fromTo("#chk", {strokeDasharray:120, strokeDashoffset:120}, {strokeDashoffset:0, duration:.3, ease:"power2.out", immediateRender:false}, T.least);
+
+  // faithful also in much: the row of blocks grows, each one done right, up to MUCH
+  sw("#lbMuch", T.faith2 - .2, "#lbLeast");
+  pop("#bk1", T.faith2, 0, .55); tl.to("#bk1G", {opacity:1, duration:.3}, T.faith2 + .25); setM(.5, T.faith2 + .1);
+  pop("#bk2", T.also, 0, .55); tl.to("#bk2G", {opacity:1, duration:.3}, T.also + .25); setM(.75, T.also + .1);
+  tl.to("#ghost", {opacity:0, duration:.2}, T.much - .3);
+  pop("#bk3", T.much - .3, 0, .65);
+  tl.to("#t3a", {opacity:0, duration:.01}, 0);
+  tl.to("#t3b", {opacity:1, duration:.01}, 0);
+  tl.to("#bk3G", {opacity:1, duration:.3}, T.much + .1);
+  setM(1, T.much);
+  tl.to("#bk0,#bk1,#bk2,#bk3", {y:-16, duration:.16, yoyo:true, repeat:1, stagger:.08, ease:"sine.out"}, T.much + .5);
+  tl.to("#meter", {scale:1.05, transformOrigin:"50% 50%", duration:.15, yoyo:true, repeat:1}, T.much + .2);
+
+  // not faithful with another's: the row clears, a borrowed box wobbles and is struck out
+  K.hide(tl, "#bk0,#bk1,#bk2,#bk3", T.not - .35, {y:40}, .3);
+  sw("#lbAnother", T.not, "#lbMuch");
+  pop("#anoth", T.not - .1, 0, .55);
+  tl.to("#anoth", {rotation:-6, transformOrigin:"50% 100%", duration:.14, yoyo:true, repeat:3, ease:"sine.inOut"}, T.faith3);
+  tl.set("#xA,#xB", {opacity:1}, T.someone);
+  tl.fromTo("#xA", {strokeDasharray:420, strokeDashoffset:420}, {strokeDashoffset:0, duration:.25, ease:"power2.out", immediateRender:false}, T.someone);
+  tl.fromTo("#xB", {strokeDasharray:420, strokeDashoffset:420}, {strokeDashoffset:0, duration:.25, ease:"power2.out", immediateRender:false}, T.someone + .25);
+  tl.to("#mLow", {opacity:1, duration:.3}, T.faith3);
+  setM(.12, T.faith3 + .1, .8);
+
+  // who gives you your own: a gold box, padlocked, the lid strains and stays shut
+  sw("#lbOwn", T.then, "#lbAnother");
+  tl.to("#anoth", {opacity:.45, duration:.3}, T.then);
+  pop("#own", T.then, 0, .6);
+  tl.to("#ownLid", {y:-16, duration:.12, yoyo:true, repeat:1, ease:"power2.out"}, T.gives);
+  tl.to("#lock", {rotation:10, transformOrigin:"50% 0%", duration:.07, yoyo:true, repeat:5}, T.gives + .05);
+  tl.to("#ownLid", {y:-12, duration:.1, yoyo:true, repeat:1}, T.own);
+  tl.to("#lock", {scale:1.2, transformOrigin:"50% 50%", duration:.12, yoyo:true, repeat:1}, T.own + .05);
+});
