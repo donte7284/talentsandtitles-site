@@ -138,6 +138,9 @@ Added by each weekly run (step a2). Skip = % who swiped away in the first 3 s; w
 | 18 | Nov 30 | 35.2 s | 102 | 8.8 s | 58% | 0 | 0 |
 | 19 | Dec 2 | 36.8 s | 182 | 13.1 s | 43% | 0 | 2 |
 | 20 | Dec 4 | 32.6 s | 140 | 7.6 s | 56% | 0 | 0 |
+| 21 | Dec 6 | 41.0 s | 280 | 9.2 s | 47% | 0 | 0 |
+| 22 | Dec 7 | 37.5 s | 105 | 8.3 s | 65% | 0 | 2 |
+| 23 | Dec 9 | 37.5 s | 186 | 10.4 s | 41% | 0 | 0 |
 
 No. 24-27 (Dec 11-16) were made before the growth rules; they are the "before" batch to compare No. 28 onward against.
 
@@ -146,15 +149,15 @@ Roughly one Book of Mormon story in every four. References checked against `scri
 
 | Story | Reference | The builder's turn (draft angle) |
 |---|---|---|
-| **Line upon line** (BoM) | 2 Nephi 28:30 | "Here a little and there a little." Skills compound in small pieces. |
-| Bezaleel's skill | Exodus 35:30-35 | Filled "in all manner of workmanship", and put in his heart "that he may teach". Master the craft, then teach it. |
-| **Nephi's temple** (BoM) | 2 Nephi 5:15-17 | Not built "of so many precious things" because they weren't in the land, but the workmanship "exceedingly fine". Build with what you have. |
-| Faithful in the least | Luke 16:10 | "He that is faithful in that which is least is faithful also in much." Small jobs done right earn big ones. |
 | The borrowed axe head | 2 Kings 6:1-7 | Room too strait, every man a beam; the axe head "was borrowed" and fell in the water. Guard what's entrusted to you. |
 | The day of small things | Zechariah 4:9-10 | Zerubbabel's hands laid the foundation and "shall also finish it"; "who hath despised the day of small things?" Respect the small start. |
 | The field of the slothful | Proverbs 24:30-34 | Thorns, nettles, "the stone wall thereof was broken down"; "a little sleep, a little slumber". Neglect compounds too. |
 | Know the state of thy flocks | Proverbs 27:23-24 | "Be thou diligent to know the state of thy flocks... for riches are not for ever." Know your numbers. |
 | **Ammon the servant** (BoM) | Alma 17:25-32 | "Nay, but I will be thy servant"; when the flocks scatter he says "let us go in search of the flocks" and gathers them. Serve first; solve the crisis others weep over. (Keep the fight at 17:36-39 off screen.) |
+| Diligent in his business | Proverbs 22:29 | "Seest thou a man diligent in his business? he shall stand before kings." Craft done well opens doors. |
+| Launch into the deep | Luke 5:4-7 | "We have toiled all the night, and have taken nothing: nevertheless at thy word I will let down the net." The net breaks; they call partners to help. Try once more, and bring partners for the overflow. |
+| **The Jaredite toolmakers** (BoM) | Ether 10:22-27 | "Exceedingly industrious"; they "did make all manner of tools to till the earth, both to plow and to sow, to reap and to hoe." Build the tools before the harvest. |
+| In all labour there is profit | Proverbs 14:23 | "In all labour there is profit: but the talk of the lips tendeth only to penury." Do the work, not the talk. |
 Add new ideas at the bottom; mark a story done by moving it to the episode log.
 
 **Keep the backlog stocked (every weekly run):** before writing narrations, if fewer than eight stories would remain after this run's four, add new ones to the bottom until at least eight remain: stories that fit the series (a concrete action a builder can learn from), every reference checked with `verse.py`, about one in four from the Book of Mormon, no story already in the episode log. Name the added stories in the report.

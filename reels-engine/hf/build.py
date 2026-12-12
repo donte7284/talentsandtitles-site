@@ -7,7 +7,8 @@ usage: python hf/build.py <episode> <voice.wav> <stt.json> <out.mp4> [--snap 1,5
 
 The scene file has four parts, each after a marker comment:
   <!-- @config --> JSON: no, hook_kick, hook_html, turn_at, turn_html, turn_size, turn_hl,
-                   question_at, question, ref, send, theme (optional CSS colour overrides)
+                   question_at, question, ref, send, send_at (spoken words that start the send line; default "Send this"),
+                   theme (optional CSS colour overrides)
   <!-- @css -->    the episode's own styles
   <!-- @html -->   the episode's objects (inside #stage)
   <!-- @js -->     K.run(function(tl, K){ ...beats cued with K.at("spoken words")... })
@@ -31,7 +32,7 @@ dur=round(v.dur,2)
 first_stop=next(w for w in words if re.search(r'[.?!]["”]?$',w['t']))
 paper=round(v.at(cfg['turn_at'])-0.45,3)
 ep={'words':words,'dur':dur,'paper':paper,'hookOff':round(first_stop['e']+0.6,3),
-    'cues':{'turnHl':v.at(cfg['turn_hl']),'q':v.at(cfg['question_at'])-0.1,'send':v.at('Send this')-0.1},
+    'cues':{'turnHl':v.at(cfg['turn_hl']),'q':v.at(cfg['question_at'])-0.1,'send':v.at(cfg.get('send_at','Send this'))-0.1},
     'theme':cfg.get('theme')}
 
 work=os.path.join(ENG,'work','hf',name); shutil.rmtree(work,ignore_errors=True)
