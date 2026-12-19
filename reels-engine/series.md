@@ -117,6 +117,10 @@ Only an approval of the posted batch counts; a change request means revise, re-p
 | 29 | Bezaleel's skill (stained_glass) | EXODUS 35 : 30–35 | `public/reels/parable-29-bezaleel.mp4` | 24.6 s | Sun 20 Dec 2026, 10:00 PT |
 | 30 | Nephi's temple (paper_cutout) | 2 NEPHI 5 : 15–17 | `public/reels/parable-30-nephi-temple.mp4` | 24.2 s | Mon 21 Dec 2026, 10:00 PT |
 | 31 | Faithful in the least (claymation) | LUKE 16 : 10–12 | `public/reels/parable-31-faithful-least.mp4` | 20.6 s | Wed 23 Dec 2026, 10:00 PT |
+| 32 | The borrowed axe head (ink_wash) | 2 KINGS 6 : 1–7 | `public/reels/parable-32-axe-head.mp4` | 20.4 s | Fri 25 Dec 2026, 10:00 PT |
+| 33 | The day of small things (stained_glass) | ZECHARIAH 4 : 9–10 | `public/reels/parable-33-small-things.mp4` | 22.2 s | Sun 27 Dec 2026, 10:00 PT |
+| 34 | The field of the slothful (paper_cutout) | PROVERBS 24 : 30–34 | `public/reels/parable-34-slothful-field.mp4` | 23.4 s | Mon 28 Dec 2026, 10:00 PT |
+| 35 | Ammon the servant (claymation) | ALMA 17 : 25–32 | `public/reels/parable-35-ammon-servant.mp4` | 24.9 s | Wed 30 Dec 2026, 10:00 PT |
 
 Notes:
 - No. 1 originally said Elisha "asks just one question"; 2 Kings 4:2 has him ask "What shall I do for thee? tell me, what hast thou in the house?" Changed to "The prophet asks her: what do you have in your house?" before it posted: re-voiced at speed 0.92 with pauses before "Nothing" and the punchline, `public/reels/parable-01-widows-oil.mp4` replaced, and both Oct 12 Metricool posts updated to the new video (media link `...parable-01-widows-oil.mp4?v=2`).
@@ -128,6 +132,7 @@ Notes:
 - No. 20-23 are the Nov 28 scheduled weekly run (branch `claude/stoic-rubin-xzs2b3`), published without Donte's review; rotation ink_wash, stained_glass, paper_cutout, claymation. The last parable was Wed Dec 2, so they go out Fri/Sun/Mon/Wed Dec 4-9. No. 22 uses Mosiah 4:26-27 (4:26 gives what is to be done in wisdom and order). No. 21 runs 41 s (104 spoken words). No. 22 rendered at 128 MB and No. 20 at 28 MB; both re-encoded (crf 23).
 - No. 24-27 are the Dec 5 scheduled weekly run (branch `claude/stoic-rubin-j10vmo`), published without Donte's review; rotation ink_wash, stained_glass, paper_cutout, claymation. The last parable was Wed Dec 9, so they go out Fri/Sun/Mon/Wed Dec 11-16. The next four in the backlog held two Book of Mormon stories (No. 26, 27); taken in order. No. 26 rendered at 132 MB and was re-encoded (crf 23) to 16.6 MB. Metricool again returned "not found" for the first media link right after the Vercel deploy; a retry a minute later worked.
 - No. 28-31 are the Dec 12 scheduled weekly run (branch `claude/stoic-rubin-a2hzpp`), the first under the growth rules (55-59 spoken words, 20.6-24.6 s, outcome-first hooks, "Comment [WORD] if..." ending), published without Donte's review; rotation ink_wash, stained_glass, paper_cutout, claymation. The last parable was Wed Dec 16, so they go out Fri/Sun/Mon/Wed Dec 18-23. The next four in the backlog held two Book of Mormon stories (No. 28, 30); taken in order. `hf/build.py` now takes `send_at` in `@config` (spoken words that start the send line; "Comment" for the new ending, with `question` "" and `question_at` "Comment"). No. 31 was re-voiced with a pause after "Jesus puts it plainly." so the KJV quote starts after second 5. No. 30 rendered at 77 MB and was re-encoded (crf 23) to 9.6 MB. Don't give episode elements ids `ln0`, `ln1`...: the kit uses them for caption lines. The loop rule (5) isn't met yet: every episode still opens on navy and ends on cream.
+- No. 32-35 are the Dec 19 scheduled weekly run (branch `claude/stoic-rubin-e6oqyp`), published without Donte's review; rotation ink_wash, stained_glass, paper_cutout, claymation. The last parable was Wed Dec 23, so they go out Fri/Sun/Mon/Wed Dec 25-30. The next four in the backlog had no Book of Mormon story, so the fourth (Know the state of thy flocks) was swapped for Ammon the servant. No. 33 first voiced at 25.7 s; "Just a foundation." was cut and it was re-voiced (21.3 s). No. 35 rendered at 25.07 s (trailing silence) and was trimmed to 24.9 s. No. 34 rendered at 22.8 MB and was re-encoded (crf 23) to 4.2 MB. Hooks follow No. 27's pattern (the strange outcome first, no source name).
 
 ## Numbers
 Added by each weekly run (step a2). Skip = % who swiped away in the first 3 s; watch = average seconds watched.
@@ -160,11 +165,7 @@ Roughly one Book of Mormon story in every four. References checked against `scri
 
 | Story | Reference | The builder's turn (draft angle) |
 |---|---|---|
-| The borrowed axe head | 2 Kings 6:1-7 | Room too strait, every man a beam; the axe head "was borrowed" and fell in the water. Guard what's entrusted to you. |
-| The day of small things | Zechariah 4:9-10 | Zerubbabel's hands laid the foundation and "shall also finish it"; "who hath despised the day of small things?" Respect the small start. |
-| The field of the slothful | Proverbs 24:30-34 | Thorns, nettles, "the stone wall thereof was broken down"; "a little sleep, a little slumber". Neglect compounds too. |
 | Know the state of thy flocks | Proverbs 27:23-24 | "Be thou diligent to know the state of thy flocks... for riches are not for ever." Know your numbers. |
-| **Ammon the servant** (BoM) | Alma 17:25-32 | "Nay, but I will be thy servant"; when the flocks scatter he says "let us go in search of the flocks" and gathers them. Serve first; solve the crisis others weep over. (Keep the fight at 17:36-39 off screen.) |
 | Diligent in his business | Proverbs 22:29 | "Seest thou a man diligent in his business? he shall stand before kings." Craft done well opens doors. |
 | Launch into the deep | Luke 5:4-7 | "We have toiled all the night, and have taken nothing: nevertheless at thy word I will let down the net." The net breaks; they call partners to help. Try once more, and bring partners for the overflow. |
 | **The Jaredite toolmakers** (BoM) | Ether 10:22-27 | "Exceedingly industrious"; they "did make all manner of tools to till the earth, both to plow and to sow, to reap and to hoe." Build the tools before the harvest. |
