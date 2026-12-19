@@ -146,8 +146,14 @@ Added by each weekly run (step a2). Skip = % who swiped away in the first 3 s; w
 | 21 | Dec 6 | 41.0 s | 280 | 9.2 s | 47% | 0 | 0 |
 | 22 | Dec 7 | 37.5 s | 105 | 8.3 s | 65% | 0 | 2 |
 | 23 | Dec 9 | 37.5 s | 186 | 10.4 s | 41% | 0 | 0 |
+| 24 | Dec 11 | 34.0 s | 6 | 15.6 s | n/a | 0 | 0 |
+| 25 | Dec 13 | 31.2 s | 406 | 6.5 s | 61% | 0 | 0 |
+| 26 | Dec 14 | 37.5 s | 24 | 6.9 s | 64% | 0 | 0 |
+| 27 | Dec 16 | 32.9 s | 47 | 4.2 s | 57% | 0 | 0 |
+| 28 | Dec 18 | 22.7 s | 66 | 5.1 s | 58% | 0 | 0 |
 
 No. 24-27 (Dec 11-16) were made before the growth rules; they are the "before" batch to compare No. 28 onward against.
+No. 24 shows only 6 views and no skip rate (Metricool, Dec 19); likely a delivery or data problem, so leave it out of comparisons. No. 28 had one day of data when measured (Dec 19 run); re-read it next week.
 
 ## Story backlog
 Roughly one Book of Mormon story in every four. References checked against `scripture/`.
@@ -163,6 +169,10 @@ Roughly one Book of Mormon story in every four. References checked against `scri
 | Launch into the deep | Luke 5:4-7 | "We have toiled all the night, and have taken nothing: nevertheless at thy word I will let down the net." The net breaks; they call partners to help. Try once more, and bring partners for the overflow. |
 | **The Jaredite toolmakers** (BoM) | Ether 10:22-27 | "Exceedingly industrious"; they "did make all manner of tools to till the earth, both to plow and to sow, to reap and to hoe." Build the tools before the harvest. |
 | In all labour there is profit | Proverbs 14:23 | "In all labour there is profit: but the talk of the lips tendeth only to penury." Do the work, not the talk. |
+| The wise builder of the house | Proverbs 14:1 | "Every wise woman buildeth her house: but the foolish plucketh it down with her hands." The same hands build or tear down. |
+| A multitude of counsellors | Proverbs 15:22 | "Without counsel purposes are disappointed: but in the multitude of counsellors they are established." Get advisers before you launch. |
+| **King Benjamin's own hands** (BoM) | Mosiah 2:14 | "I, myself, have labored with mine own hands that I might serve you," so the people "should not be laden with taxes." Lead by doing the work. |
+| Iron sharpeneth iron | Proverbs 27:17 | "Iron sharpeneth iron; so a man sharpeneth the countenance of his friend." Keep people around who sharpen you. |
 Add new ideas at the bottom; mark a story done by moving it to the episode log.
 
 **Keep the backlog stocked (every weekly run):** before writing narrations, if fewer than eight stories would remain after this run's four, add new ones to the bottom until at least eight remain: stories that fit the series (a concrete action a builder can learn from), every reference checked with `verse.py`, about one in four from the Book of Mormon, no story already in the episode log. Name the added stories in the report.

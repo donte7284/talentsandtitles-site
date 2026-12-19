@@ -1,0 +1,280 @@
+<!-- @config -->
+{"no":32,
+ "hook_html":"One swing.<br>A tool that<br>isn't his sinks",
+ "turn_at":"Guard","turn_html":"Guard <em>what you're trusted with.</em>","turn_size":96,"turn_hl":"what you're trusted with",
+ "question_at":"Comment","question":"",
+ "ref":"2 KINGS 6 : 1–7","send":"Comment AXE if you're holding someone else's.","send_at":"Comment"}
+<!-- @css -->
+/* ink wash (styles/build_fix.py ink_wash): rice paper #efe8d8, sumi ink, one red accent (the borrowed loss) */
+#inkbg,#capband{position:absolute;inset:0;pointer-events:none}
+#inkbg{clip-path:circle(0px at 540px 1000px)}
+#inkbg canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+#capband{opacity:0}
+#hook{z-index:3}
+#hook .big{font-size:96px}
+.label{color:#1b1b1d}
+.label.warn{color:#c4583f}
+.lb,#count,#countSub{opacity:0}
+#hkAxe,#hkHandle,#hkHead,#hkRiver,#hkRip,#rvr,#hut,#logs,#ax,#axHd,#ghost,#tag,#ringR,#stk,#ripA,#ripB,#ripC{opacity:0}
+#count{position:absolute;left:830px;width:220px;top:572px;text-align:center;font:700 96px/1 Lora;color:#1b1b1d}
+#countSub{position:absolute;left:830px;width:220px;top:676px;text-align:center;font:800 22px/1.2 Inter;letter-spacing:.3em;color:#5a5650}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.4"/></filter>
+        </defs>
+        <!-- hook (on navy): a gold axe swings, its head flies off and sinks in a gold river -->
+        <g id="hkRiver"></g>
+        <g id="hkRip"></g>
+        <g id="hkAxe"><g id="hkHandle"></g><g id="hkHead"></g></g>
+        <!-- story (ink on paper) -->
+        <g id="rvr"></g>
+        <g id="hut"></g>
+        <g id="logs"></g>
+        <g id="axHd"></g>
+        <g id="ringR"></g>
+        <g id="ax"></g>
+        <g id="ghost"></g>
+        <g id="tag"></g>
+        <g id="stk"></g>
+        <g id="ripA"></g><g id="ripB"></g><g id="ripC"></g>
+      </svg>
+      <div id="lbRoom" class="label c lb" style="top:470px">ROOM TOO SMALL</div>
+      <div id="lbBeam" class="label c lb" style="top:470px">EVERY MAN A BEAM</div>
+      <div id="lbInto" class="label c lb" style="top:470px">INTO THE WATER</div>
+      <div id="lbGone" class="label c lb" style="top:470px">GONE UNDER</div>
+      <div id="lbBorrow" class="label c lb warn" style="top:470px">BORROWED</div>
+      <div id="lbStick" class="label c lb" style="top:470px">A STICK</div>
+      <div id="lbSwims" class="label c lb" style="top:470px">THE IRON SWIMS</div>
+      <div id="count">0</div>
+      <div id="countSub">BEAMS</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg", INK = "#141416", RED = "#c4583f", GOLD = "#e3bb5c", GHI = "#fff3c9";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  let seed = 32; const rng = () => (seed = (seed*16807) % 2147483647, (seed-1)/2147483646);
+  /* --- ink-wash paper: port of the ink_wash shader (value-noise fbm ridges, wet wash, dry brush, mist), drawn once --- */
+  const h = (x,y) => { const s = Math.sin(x*127.1 + y*311.7)*43758.5453; return s - Math.floor(s); };
+  const n2 = (x,y) => { const ix=Math.floor(x), iy=Math.floor(y); let fx=x-ix, fy=y-iy; fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy);
+    const a=h(ix,iy), b=h(ix+1,iy), c=h(ix,iy+1), d=h(ix+1,iy+1); return a+(b-a)*fx + (c-a)*fy + (a-b-c+d)*fx*fy; };
+  const fbm = (x,y,o) => { let s=0, a=.5; for(let i=0;i<(o||5);i++){ s+=a*n2(x,y); x=x*2.03+1.7; y=y*2.03+9.2; a*=.5; } return s; };
+  const ridge = (x,sd,sh) => Math.pow(Math.abs(Math.sin(x*1.3+sd)),sh)*.55 + fbm(x*2.2,sd,4)*.55 + Math.pow(Math.abs(Math.sin(x*3.1+sd*2)),sh*1.4)*.18;
+  const W = 270, H = 480, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const X = cv.getContext("2d"), img = X.createImageData(W, H), px = img.data;
+  const tops = [0,1,2].map(L => { const r = []; for(let i=0;i<W;i++){ const x = (i/W)*.5625*(1.1+L*.4) + L*3.7; r.push(.468 + ridge(x, L*5.3+1, 2+L)*(.07+L*.018) - L*.012); } return r; });
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){
+    const u = i/W*.5625, y = 1 - j/H;
+    let pr = .965 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pg = .925 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pb = .845 - fbm(u*14+3, y*14, 3)*.05;
+    let ink = 0;
+    for(let L=0;L<3;L++){
+      const x = u*(1.1+L*.4) + L*3.7, top = tops[L][i], d = top - y;
+      if(d <= -.004) continue;
+      const edge = Math.min(1, (d+.004)/.008);
+      const wet = fbm(x*4, y*3+L, 4);
+      const body = Math.exp(-d*(34-L*7))*(.75+.4*wet);
+      let dens = (.10+L*.08)*edge*Math.min(1, body);
+      dens *= 1 - .4 + .4*(.55+.9*fbm(x*30, y*90, 3));
+      const m = .474 - y; dens *= 1 - .85*Math.max(0, Math.min(1, 1 - Math.abs(m - .02)/.03));
+      ink = ink + (1-ink)*dens;
+    }
+    const k = (j*W+i)*4;
+    px[k] = 255*(pr*(1-ink) + .07*ink); px[k+1] = 255*(pg*(1-ink) + .07*ink); px[k+2] = 255*(pb*(1-ink) + .08*ink); px[k+3] = 255;
+  }
+  X.putImageData(img, 0, 0);
+  const big = document.createElement("canvas"); big.width = 1080; big.height = 1920; const B = big.getContext("2d");
+  B.imageSmoothingEnabled = true; B.drawImage(cv, 0, 0, 1080, 1920);
+  for(let i=0;i<5200;i++){ B.fillStyle = `rgba(110,88,56,${(rng()*.06).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 2+rng()*34, 1); }
+  for(let i=0;i<1600;i++){ B.fillStyle = `rgba(255,255,255,${(rng()*.18).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 1, 1+rng()*3); }
+  const vg = B.createRadialGradient(540, 860, 520, 540, 860, 1250); vg.addColorStop(0, "rgba(90,70,40,0)"); vg.addColorStop(1, "rgba(90,70,40,.20)");
+  B.fillStyle = vg; B.fillRect(0, 0, 1080, 1920);
+  const bgWrap = document.createElement("div"); bgWrap.id = "inkbg"; bgWrap.appendChild(big);
+  const stage = $("stage"); stage.parentNode.insertBefore(bgWrap, stage);
+
+  /* --- sumi band behind the captions (keeps cream captions readable on paper) --- */
+  const band = document.createElement("canvas"); band.width = 1080; band.height = 1920; const C = band.getContext("2d");
+  C.fillStyle = "rgba(20,20,22,.86)"; C.beginPath();
+  for(let x=-20;x<=1100;x+=20) C.lineTo(x, 1300 + Math.sin(x*.013)*7 + Math.sin(x*.047+1)*4);
+  for(let x=1100;x>=-20;x-=20) C.lineTo(x, 1508 + Math.sin(x*.011+2)*8 + Math.sin(x*.053)*4);
+  C.closePath(); C.fill();
+  for(let i=0;i<220;i++){ const y = 1290 + rng()*228, x0 = -40 + rng()*300, len = 700 + rng()*500; C.strokeStyle = `rgba(20,20,22,${(.10+rng()*.22).toFixed(3)})`; C.lineWidth = 1 + rng()*3.5; C.beginPath(); C.moveTo(x0, y); C.lineTo(x0+len, y + (rng()-.5)*6); C.stroke(); }
+  const bw = document.createElement("div"); bw.id = "capband"; bw.appendChild(band); stage.parentNode.insertBefore(bw, stage.nextSibling);
+
+  /* --- brush helpers --- */
+  function taper(pts, w){ // filled stroke that swells in the middle, like the style's brush helper
+    const L = [], R = [];
+    for(let i=0;i<pts.length;i++){
+      const a = pts[Math.max(0,i-1)], b = pts[Math.min(pts.length-1,i+1)], dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx,dy)||1;
+      const u = i/(pts.length-1), ww = w*(.15 + .85*Math.sin(u*Math.PI)) * (.85 + .3*h(i, w));
+      L.push([pts[i][0] - dy/l*ww/2, pts[i][1] + dx/l*ww/2]); R.push([pts[i][0] + dy/l*ww/2, pts[i][1] - dx/l*ww/2]);
+    }
+    return "M" + L.map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " L" + R.reverse().map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " Z";
+  }
+
+  /* --- objects --- */
+  function bar(parent, cx, y, len, w, col, hi, k){
+    const g = mk("g", {}, parent), p = [], q = [];
+    for(let i=0;i<=10;i++){ const x = cx - len/2 + len*i/10; p.push([x, y + Math.sin(i*.9 + k)*2.5]); }
+    for(let i=0;i<=8;i++){ const x = cx - len*.42 + len*.84*i/8; q.push([x, y - w*.18 + Math.sin(i*1.3 + k)*1.5]); }
+    mk("path", {d:taper(p, w), fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:taper(q, w*.28), fill:hi, opacity:.35}, g);
+    return g;
+  }
+  // an axe: handle from grip (gx,gy) up `len`, head wedge at the top pointing right
+  function handle(parent, gx, gy, len, col, hi){
+    const p = []; for(let i=0;i<=8;i++) p.push([gx + Math.sin(i*.5)*4, gy - len*i/8]);
+    mk("path", {d:taper(p, 34), fill:col, filter:"url(#rough)"}, parent);
+    const q = []; for(let i=0;i<=6;i++) q.push([gx - 4, gy - len*.15 - len*.7*i/6]);
+    mk("path", {d:taper(q, 7), fill:hi, opacity:.4}, parent);
+  }
+  function head(parent, x, y, col, hi, dark){ // x,y = eye of the head (on the handle line)
+    const d = `M${x-26} ${y-30} L${x+40} ${y-28} Q${x+92} ${y-62} ${x+118} ${y-74} Q${x+132} ${y} ${x+118} ${y+74} Q${x+92} ${y+62} ${x+40} ${y+28} L${x-26} ${y+30} Z`;
+    mk("path", {d, fill:col, filter:"url(#rough)"}, parent);
+    mk("path", {d:`M${x+70} ${y-40} Q${x+110} ${y-50} ${x+118} ${y-74} Q${x+128} ${y} ${x+118} ${y+74} Q${x+110} ${y+50} ${x+70} ${y+40} Z`, fill:hi, opacity:.35}, parent);
+    mk("ellipse", {cx:x, cy:y, rx:14, ry:20, fill:dark, opacity:.8}, parent);
+  }
+  function ripples(parent, cx, cy, col, n){
+    for(let i=0;i<n;i++) mk("ellipse", {class:"rp", cx, cy, rx:60, ry:12, fill:"none", stroke:col, "stroke-width":7 - i*1.5, filter:"url(#rough)"}, parent);
+  }
+
+  // hook: gold river line, gold axe
+  for(let r=0;r<3;r++){ const p = []; for(let x=60;x<=1020;x+=40) p.push([x, 1150 + r*26 + Math.sin(x*.02 + r)*6]); mk("path", {d:taper(p, 14 - r*4), fill:GOLD, opacity:.9 - r*.28}, $("hkRiver")); }
+  handle($("hkHandle"), 540, 1190, 330, "#b98a3a", GHI);
+  head($("hkHead"), 540, 880, GOLD, GHI, "#0f1f3a");
+  ripples($("hkRip"), 760, 1150, GOLD, 3);
+
+  // river: an ink wash band with brushed wave strokes; the bank line above it
+  const R = $("rvr");
+  mk("path", {d:"M-40 1112 Q540 1100 1120 1116 L1120 1300 L-40 1300 Z", fill:INK, opacity:.20, filter:"url(#wash)"}, R);
+  mk("path", {d:"M-40 1180 Q540 1170 1120 1186 L1120 1300 L-40 1300 Z", fill:INK, opacity:.14, filter:"url(#wash)"}, R);
+  for(let r=0;r<5;r++){ const p = [], y0 = 1150 + r*30, x0 = 40 + ((r*173)%260), len = 420 + ((r*97)%300);
+    for(let i=0;i<=10;i++) p.push([x0 + len*i/10, y0 + Math.sin(i*1.1 + r)*4]); mk("path", {class:"wv", d:taper(p, 9 - r), fill:INK, opacity:.55 - r*.07, filter:"url(#rough)"}, R);
+    const p2 = []; const x1 = x0 + len + 120; for(let i=0;i<=8;i++) p2.push([x1 + 300*i/8, y0 + 14 + Math.sin(i*1.3 + r)*3]); mk("path", {class:"wv", d:taper(p2, 7 - r*.8), fill:INK, opacity:.45 - r*.06, filter:"url(#rough)"}, R);
+  }
+  const bp = []; for(let x=-60;x<=1140;x+=30) bp.push([x, 1104 + Math.sin(x*.009)*4]);
+  mk("path", {d:taper(bp, 14), fill:INK, opacity:.9, filter:"url(#rough)"}, R);
+
+  // the prophets' house: too small (walls, roof, a crowded doorway)
+  const Hh = $("hut");
+  mk("path", {d:"M650 1098 L650 930 L880 930 L880 1098 Z", fill:INK, opacity:.16, filter:"url(#wash)"}, Hh);
+  mk("path", {d:taper([[650,1100],[648,1010],[652,930]], 16), fill:INK, filter:"url(#rough)"}, Hh);
+  mk("path", {d:taper([[880,1100],[882,1010],[878,930]], 16), fill:INK, filter:"url(#rough)"}, Hh);
+  mk("path", {d:taper([[620,948],[700,880],[765,826],[830,880],[910,948]], 26), fill:INK, filter:"url(#rough)"}, Hh);
+  mk("path", {d:"M740 1098 L740 1010 Q765 990 790 1010 L790 1098 Z", fill:INK, opacity:.75, filter:"url(#rough)"}, Hh);
+
+  // the beams: six logs stacked on the bank, end rings showing
+  const LX = 330, LB = 1072, LS = 46;
+  for(let i=0;i<6;i++){
+    const g = mk("g", {class:"lg", id:"lg"+i}, $("logs")), cx = LX + ((i*41)%23) - 11, y = LB - i*LS, len = 400 - ((i*53)%40);
+    bar(g, cx, y, len, 40, INK, "#efe8d8", i+5);
+    mk("ellipse", {cx:cx - len/2 + 6, cy:y, rx:16, ry:21, fill:"#e9e0cc", stroke:INK, "stroke-width":6, filter:"url(#rough)"}, g);
+    mk("ellipse", {cx:cx - len/2 + 6, cy:y, rx:6, ry:8, fill:"none", stroke:INK, "stroke-width":3}, g);
+  }
+
+  // the story axe (ink), cutting at the water's edge; its head is a separate group that falls
+  handle($("ax"), 800, 1060, 260, INK, "#efe8d8");
+  head($("axHd"), 800, 800, INK, "#efe8d8", "#efe8d8");
+  // the empty place the head was (dashed ghost) and the red tag on the handle
+  mk("path", {d:"M774 770 L840 772 Q892 738 918 726 Q932 800 918 874 Q892 862 840 828 L774 830 Z", fill:"none", stroke:INK, "stroke-width":5, "stroke-dasharray":"14 12", opacity:.7}, $("ghost"));
+  const TG = $("tag");
+  mk("path", {d:"M800 860 Q770 880 752 905", fill:"none", stroke:RED, "stroke-width":4}, TG);
+  mk("path", {d:"M752 900 L700 930 L700 1000 L760 1000 L760 930 Z", fill:RED, opacity:.9, filter:"url(#rough)"}, TG);
+  mk("circle", {cx:730, cy:925, r:6, fill:"#efe8d8"}, TG);
+  // red brush ring around where the head sank
+  mk("path", {id:"ringP", d:"M820 1150 C930 1140 960 1230 880 1248 C800 1264 700 1240 712 1190 C722 1150 790 1146 840 1152", fill:"none", stroke:RED, "stroke-width":10, "stroke-linecap":"round", filter:"url(#rough)"}, $("ringR"));
+  // the stick
+  mk("path", {d:taper([[600,1116],[680,1112],[770,1118],[860,1114]], 26), fill:INK, filter:"url(#rough)"}, $("stk"));
+  mk("path", {d:taper([[700,1114],[720,1092],[732,1080]], 8), fill:INK}, $("stk"));
+  ripples($("ripA"), 880, 1116, INK, 3);
+  ripples($("ripB"), 730, 1116, INK, 3);
+  ripples($("ripC"), 880, 1116, INK, 3);
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper;
+  T.swing = at("swing"); T.tool = at("tool"); T.isnt = at("isn't"); T.his = at("his"); T.sinks = at("sinks"); T.river = at("river");
+  T.their = at("Their"); T.place = at("place"); T.small = at("small"); T.so = at("so"); T.each = at("each"); T.man = at("man"); T.cuts = at("cuts"); T.beam = at("beam");
+  T.the = at("The axe"); T.axe = at("axe"); T.head = at("head"); T.falls = at("falls"); T.water = at("water");
+  T.alas = at("Alas"); T.master = at("master"); T.borrowed = at("borrowed"); T.bEnd = K.end("borrowed");
+  T.elisha = at("Elisha"); T.throws = at("throws"); T.stick = at("stick"); T.iron = at("iron"); T.swims = at("swims");
+  K.camera(tl, [[0, T.their, 1, 1.04], [T.their, T.the, 1.0, 1.05, 0, -8], [T.the, T.elisha, 1.0, 1.05, 0, -10], [T.elisha, P + .6, 1.0, 1.06, 0, -12]]);
+  const swap = (a, b, t) => { if(a) K.hide(tl, a, t - .2, {}, .2); K.show(tl, b, t, {y:14}, .35); };
+  const rip = (sel, t) => { tl.set(sel, {opacity:1}, t); tl.fromTo(sel + " .rp", {attr:{rx:30, ry:6}, opacity:1}, {attr:{rx:200, ry:34}, opacity:0, duration:1.2, stagger:.18, ease:"power2.out", immediateRender:false}, t); };
+
+  // 1. hook on navy: gold axe swings, the head flies off and sinks
+  K.show(tl, "#hkRiver", .1, {y:20}, .4);
+  tl.set("#hkAxe,#hkHandle,#hkHead", {opacity:1}, 0);
+  tl.fromTo("#hkAxe", {opacity:0}, {opacity:1, duration:.3, immediateRender:false}, .05);
+  tl.fromTo("#hkHandle,#hkHead", {rotation:-50, svgOrigin:"540 1190"}, {rotation:-50, svgOrigin:"540 1190", duration:.01}, 0);
+  tl.to("#hkHandle,#hkHead", {rotation:24, svgOrigin:"540 1190", duration:.35, ease:"power3.in"}, T.swing - .05);
+  tl.to("#hkHead", {x:"+=70", y:"-=90", rotation:"+=150", transformOrigin:"50% 50%", duration:.6, ease:"power2.out"}, T.tool - .15);
+  tl.to("#hkHandle", {rotation:4, svgOrigin:"540 1190", duration:.5, ease:"power2.out"}, T.tool);
+  tl.to("#hkHead", {x:"-=30", y:"+=340", rotation:"+=120", transformOrigin:"50% 50%", duration:.5, ease:"power2.in"}, T.isnt + .05);
+  rip("#hkRip", T.sinks);
+  tl.to("#hkHead", {y:"+=50", opacity:.25, duration:.6, ease:"power1.out"}, T.sinks + .05);
+  tl.to("#hkHandle", {opacity:.4, duration:.4}, T.river);
+
+  // 2. the paper bleeds in; river, a house too small
+  tl.to("#inkbg", {clipPath:"circle(1500px at 540px 1000px)", duration:.9, ease:"power2.in"}, T.their - .45);
+  tl.fromTo("#inkbg canvas", {scale:1}, {scale:1.05, duration:P - T.their, ease:"none"}, T.their);
+  tl.to("#capband", {opacity:1, duration:.5}, T.their);
+  tl.to("#vignette", {opacity:0, duration:.8}, T.their - .3);
+  tl.to("#header", {color:"#8a6a26", duration:.6}, T.their);
+  tl.to("#mark", {color:"rgba(30,28,24,.6)", duration:.6}, T.their);
+  K.hide(tl, "#hkAxe,#hkRiver,#hkRip", T.their - .2, {y:-30}, .35);
+  K.show(tl, "#rvr", T.their, {y:20}, .5);
+  tl.to("#rvr .wv", {x:"+=40", duration:P - T.their, ease:"none"}, T.their);
+  K.show(tl, "#hut", T.place, {y:30}, .4);
+  swap(null, "#lbRoom", T.small - .15);
+  tl.to("#hut", {scaleX:.82, scaleY:1.06, svgOrigin:"765 1100", duration:.22, yoyo:true, repeat:1, ease:"power2.inOut"}, T.small);
+
+  // 3. each man cuts a beam: six logs stack up, the count fills
+  swap("#lbRoom", "#lbBeam", T.each);
+  K.show(tl, "#count,#countSub", T.each, {y:14}, .35);
+  tl.set("#logs", {opacity:1}, 0); tl.set("#logs .lg", {opacity:0}, 0);
+  const drops = [T.each, T.man, T.cuts, T.beam, T.beam + .4, T.beam + .8];
+  drops.forEach((t, i) => tl.fromTo("#lg"+i, {y:-150, opacity:0}, {y:0, opacity:1, duration:.28, ease:"power2.in", immediateRender:false}, t));
+  tl.to("#hut", {opacity:.3, duration:.5}, T.cuts);
+
+  // 4. the axe head falls into the water
+  K.hide(tl, "#hut", T.the - .2, {y:10}, .3);
+  swap("#lbBeam", "#lbInto", T.the);
+  tl.set("#ax,#axHd", {rotation:-38, svgOrigin:"800 1060"}, 0);
+  K.show(tl, "#ax,#axHd", T.the, {y:20}, .3);
+  tl.to("#ax,#axHd", {rotation:12, svgOrigin:"800 1060", duration:.25, ease:"power3.in"}, T.axe - .05);
+  tl.to("#axHd", {x:"-=60", y:"-=40", rotation:"+=40", transformOrigin:"50% 50%", duration:.3, ease:"power2.out"}, T.head - .05);
+  tl.to("#axHd", {x:"-=20", y:"+=380", rotation:"+=70", transformOrigin:"50% 50%", duration:.45, ease:"power2.in"}, T.falls);
+  rip("#ripA", T.falls + .45);
+  tl.to("#axHd", {y:"+=100", opacity:.35, duration:.6, ease:"power1.out"}, T.falls + .5);
+  tl.to("#ax", {rotation:2, svgOrigin:"800 1060", duration:.4, ease:"power2.out"}, T.water);
+
+  // 5. alas, master! it was borrowed
+  swap("#lbInto", "#lbGone", T.alas);
+  tl.to("#ax", {rotation:-6, svgOrigin:"800 1060", duration:.08, yoyo:true, repeat:3}, T.alas);
+  tl.fromTo("#ghost", {opacity:0}, {opacity:1, duration:.4, immediateRender:false}, T.master);
+  tl.to("#ax,#ghost", {rotation:0, svgOrigin:"800 1060", duration:.2}, T.master);
+  swap("#lbGone", "#lbBorrow", T.borrowed);
+  K.show(tl, "#tag", T.borrowed, {y:-30, rotation:-10}, .35);
+  tl.set("#ringR", {opacity:1}, T.borrowed + .2);
+  K.draw(tl, "#ringP", T.borrowed + .2, .5, 700);
+  tl.to("#tag", {rotation:8, svgOrigin:"800 860", duration:.3, yoyo:true, repeat:3, ease:"sine.inOut"}, T.bEnd);
+
+  // 6. a stick goes in, and the iron swims
+  swap("#lbBorrow", "#lbStick", T.elisha);
+  K.hide(tl, "#ringR", T.elisha, {}, .4);
+  tl.set("#stk", {opacity:1}, T.throws - .3);
+  tl.fromTo("#stk", {y:-500, rotation:-30, transformOrigin:"50% 50%"}, {y:0, rotation:0, transformOrigin:"50% 50%", duration:.6, ease:"power2.in", immediateRender:false}, T.throws - .25);
+  rip("#ripB", T.stick + .05);
+  tl.to("#stk", {y:"+=6", duration:.3, yoyo:true, repeat:3, ease:"sine.inOut"}, T.stick + .1);
+  swap("#lbStick", "#lbSwims", T.iron);
+  tl.to("#axHd", {y:"-=110", rotation:"-=100", transformOrigin:"50% 50%", opacity:1, duration:.4, ease:"power2.out"}, T.iron - .1);
+  rip("#ripC", T.iron + .2);
+  tl.to("#axHd", {y:"-=10", duration:.2, yoyo:true, repeat:3, ease:"sine.inOut"}, T.swims);
+  tl.to("#ghost", {opacity:0, duration:.3}, T.swims);
+  tl.to("#tag", {opacity:.4, duration:.3}, T.swims);
+
+  // beam count fills with the stack
+  const cel = document.getElementById("count"), cd = drops.map(t => t + .28), cnt = {t:0};
+  tl.to(cnt, {t:P, duration:P, ease:"none", onUpdate:() => { cel.textContent = cd.filter(x => x <= cnt.t + 1e-3).length; }}, 0);
+  cd.forEach(t => tl.to("#count", {scale:1.1, duration:.06, yoyo:true, repeat:1, ease:"sine.inOut"}, t));
+});

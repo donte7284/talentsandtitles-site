@@ -1,0 +1,269 @@
+<!-- @config -->
+{"no":35,
+ "hook_html":"Flocks scatter.<br>Servants weep.<br><em>The new one's glad.</em>",
+ "turn_at":"Be the one","turn_html":"Be the one <em>who goes looking.</em>","turn_size":100,"turn_hl":"goes looking",
+ "question_at":"Comment","question":"",
+ "ref":"ALMA 17 : 25–32","send_at":"Comment","send":"Comment FLOCK if you're the new guy."}
+<!-- @css -->
+/* claymation set (as ep31): the hook plays on navy; the story fades in a lit warm-tan clay room between a dark
+   band on top (labels at y 470) and a dark band below (captions at y 1330 stay cream on dark) */
+#bgWarm{opacity:0;inset:auto;left:26px;right:26px;top:574px;height:722px;border-radius:46px;
+  background:
+    radial-gradient(760px 300px at 50% 12%, rgba(255,242,214,.55), rgba(255,242,214,0) 70%),
+    linear-gradient(180deg,#f8d8a4 0%,#f2c98a 27%,#e7ad6c 31%,#dc9452 48%,#c47a3e 78%,#a45f2b 100%);
+  box-shadow:inset 0 -40px 70px rgba(70,30,6,.45), inset 0 18px 30px rgba(255,255,255,.18), 0 30px 90px rgba(0,0,0,.65)}
+#hook{top:228px}
+#hook .big{font-size:84px}
+#hook .big em{font-style:italic;color:var(--gold-hi)}
+.lb{opacity:0;font-size:38px}
+.label{text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.label.warn{color:#d9735a}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="cCream" cx=".34" cy=".28" r=".9"><stop offset="0" stop-color="#fffdf2"/><stop offset=".5" stop-color="#efe6cf"/><stop offset="1" stop-color="#b5a582"/></radialGradient>
+          <radialGradient id="cHull" cx=".38" cy=".18" r=".95"><stop offset="0" stop-color="#e6a466"/><stop offset=".45" stop-color="#a8622e"/><stop offset="1" stop-color="#5a2c10"/></radialGradient>
+          <radialGradient id="cHead" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#8a5a3a"/><stop offset=".5" stop-color="#4a2a18"/><stop offset="1" stop-color="#22120a"/></radialGradient>
+          <radialGradient id="cRed" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#ff9a80"/><stop offset=".45" stop-color="#e94f37"/><stop offset="1" stop-color="#8a2313"/></radialGradient>
+          <radialGradient id="cGold" cx=".32" cy=".26" r=".9"><stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#f6c90e"/><stop offset="1" stop-color="#8f6a04"/></radialGradient>
+          <radialGradient id="cBlue" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#bfe6fa"/><stop offset=".45" stop-color="#4f9fd2"/><stop offset="1" stop-color="#1d4f7a"/></radialGradient>
+          <radialGradient id="softSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a1a06" stop-opacity=".5"/><stop offset=".6" stop-color="#3a1a06" stop-opacity=".22"/><stop offset="1" stop-color="#3a1a06" stop-opacity="0"/></radialGradient>
+          <pattern id="fp" width="90" height="70" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke-linecap="round">
+              <path d="M10 30 Q25 14 42 28" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+              <path d="M14 36 Q27 24 40 35" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+              <path d="M52 58 Q66 44 82 56" stroke="#5a2a0a" stroke-opacity=".12" stroke-width="2"/>
+              <path d="M56 64 Q67 54 78 62" stroke="#5a2a0a" stroke-opacity=".08" stroke-width="2"/>
+              <path d="M60 14 Q70 8 80 16" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+            </g>
+          </pattern>
+        </defs>
+        <g id="pondL"></g>
+        <g id="royal"></g>
+        <g id="tokens"></g>
+        <g id="drops"></g>
+        <g id="flock"></g>
+        <g id="crookL"></g>
+        <g id="tally"></g>
+      </svg>
+      <div id="lbOffer" class="label c lb" style="top:470px">THE KING'S OFFER</div>
+      <div id="lbServ" class="label c lb" style="top:470px">I WILL BE THY SERVANT</div>
+      <div id="lbWat" class="label c lb" style="top:470px">THE WATER</div>
+      <div id="lbScat" class="label c lb warn" style="top:470px">SCATTERED</div>
+      <div id="lbFind" class="label c lb" style="top:470px">LET'S GO FIND THEM</div>
+      <div id="lbBack" class="label c lb" style="top:470px">HEAD OFF · BRING BACK</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  const FLOOR = 1240, PX = 540, PY = 1010;
+  const txt = (parent, s, attrs) => { const t = mk("text", Object.assign({x:0, "text-anchor":"middle", "font-family":"Inter", "font-weight":800, fill:"#5a2a0a"}, attrs), parent); t.textContent = s; return t; };
+
+  // a clay sheep, standing on (0,0), facing right
+  function sheep(g, wool){
+    mk("ellipse", {cx:4, cy:2, rx:50, ry:9, fill:"url(#softSh)"}, g);
+    [-24,-9,9,23].forEach(x => mk("rect", {x:x-5, y:-22, width:10, height:24, rx:5, fill:"url(#cHead)"}, g));
+    [[-30,-40,20],[-10,-52,23],[13,-50,22],[30,-38,19],[0,-34,25],[-26,-28,19],[22,-28,19]].forEach(c => mk("circle", {cx:c[0], cy:c[1], r:c[2], fill:wool||"url(#cCream)"}, g));
+    mk("ellipse", {cx:0, cy:-40, rx:50, ry:30, fill:"url(#fp)"}, g);
+    mk("path", {d:"M-22 -62 Q-8 -70 8 -64", stroke:"#fff", "stroke-width":5, "stroke-linecap":"round", fill:"none", opacity:.6}, g);
+    mk("ellipse", {cx:48, cy:-44, rx:15, ry:19, fill:"url(#cHead)"}, g);
+    mk("ellipse", {cx:38, cy:-58, rx:9, ry:5, fill:"#4a2a18", transform:"rotate(-25 38 -58)"}, g);
+    mk("circle", {cx:53, cy:-48, r:2.6, fill:"#fff4d6"}, g);
+  }
+  // a shepherd's crook standing on (0,0): shaft at x 0, hook curling right
+  function crook(g){
+    mk("ellipse", {cx:10, cy:2, rx:46, ry:9, fill:"url(#softSh)"}, g);
+    const d = "M0 0 L0 -380 Q0 -452 52 -452 Q104 -452 104 -400 Q104 -366 78 -362";
+    mk("path", {d, fill:"none", stroke:"#4a2410", "stroke-width":30, "stroke-linecap":"round", transform:"translate(4 6)"}, g);
+    mk("path", {d, fill:"none", stroke:"#a8622e", "stroke-width":28, "stroke-linecap":"round"}, g);
+    mk("path", {d:"M-5 -20 L-5 -376 Q-5 -440 46 -444", fill:"none", stroke:"#e6a466", "stroke-width":7, "stroke-linecap":"round", opacity:.75}, g);
+    mk("path", {d, fill:"none", stroke:"url(#fp)", "stroke-width":28, "stroke-linecap":"round"}, g);
+    [-120,-260].forEach(y => mk("path", {d:`M-12 ${y} L12 ${y+6}`, stroke:"#5a2c10", "stroke-width":4, "stroke-linecap":"round", opacity:.45}, g));
+  }
+
+  // the pool: a clay rim around blue clay water, with ripple rings
+  const po = mk("g", {transform:`translate(${PX} ${PY})`}, $("pondL"));
+  const p = mk("g", {id:"pond", opacity:0}, po);
+  mk("ellipse", {cx:10, cy:24, rx:270, ry:106, fill:"url(#softSh)"}, p);
+  mk("ellipse", {cx:0, cy:8, rx:255, ry:100, fill:"#5a2c10"}, p);
+  mk("ellipse", {cx:0, cy:0, rx:255, ry:98, fill:"url(#cHull)"}, p);
+  mk("ellipse", {cx:0, cy:0, rx:255, ry:98, fill:"url(#fp)"}, p);
+  mk("ellipse", {cx:0, cy:6, rx:220, ry:76, fill:"#173c5e"}, p);
+  mk("ellipse", {cx:0, cy:10, rx:214, ry:70, fill:"url(#cBlue)"}, p);
+  mk("ellipse", {cx:0, cy:10, rx:214, ry:70, fill:"url(#fp)"}, p);
+  mk("path", {d:"M-130 -18 Q-60 -40 20 -30", stroke:"#fff", "stroke-width":8, "stroke-linecap":"round", fill:"none", opacity:.5}, p);
+  [0,1,2].forEach(i => mk("ellipse", {id:"rip"+i, cx:0, cy:10, rx:60, ry:20, fill:"none", stroke:"#e6f6ff", "stroke-width":5, opacity:0}, p));
+
+  // hook: twelve gold sheep tokens clustered in the pool, then burst out
+  for(let i = 0; i < 12; i++){
+    const a = (i * 30 + 10) * Math.PI / 180;
+    const o = mk("g", {transform:`translate(${PX + Math.cos(a)*120} ${PY + 8 + Math.sin(a)*38})`}, $("tokens"));
+    const g = mk("g", {id:"tk"+i, opacity:0}, o);
+    mk("ellipse", {cx:6, cy:46, rx:40, ry:8, fill:"#000", opacity:.3}, g);
+    mk("circle", {cx:0, cy:4, r:44, fill:"#6a4a04"}, g);
+    mk("circle", {cx:0, cy:0, r:44, fill:"url(#cGold)"}, g);
+    mk("circle", {cx:0, cy:0, r:44, fill:"url(#fp)"}, g);
+    mk("circle", {cx:0, cy:0, r:35, fill:"none", stroke:"#8f6a04", "stroke-width":3, opacity:.5}, g);
+    const s = mk("g", {transform:"translate(-7 22) scale(.52)"}, g); sheep(s);
+  }
+  // hook: three clay drops (the weeping) fall into the pool
+  [-90, 20, 110].forEach((x, i) => {
+    const o = mk("g", {transform:`translate(${PX + x} 760)`}, $("drops"));
+    const g = mk("g", {id:"dr"+i, opacity:0}, o);
+    mk("path", {d:"M0 -34 Q20 -4 18 10 Q14 28 0 28 Q-14 28 -18 10 Q-20 -4 0 -34 Z", fill:"url(#cBlue)"}, g);
+    mk("path", {d:"M-7 2 Q-8 14 0 18", stroke:"#fff", "stroke-width":4, "stroke-linecap":"round", fill:"none", opacity:.6}, g);
+  });
+  // hook: the new servant's small gold crook rises out of the pool
+  const ho = mk("g", {transform:`translate(${PX} ${PY + 20}) scale(.62)`}, $("tokens"));
+  const hk = mk("g", {id:"hkCrook", opacity:0}, ho); crook(hk);
+
+  // the king's offer: a clay crown and a clay ring (wrapped so tweens stay relative)
+  const co = mk("g", {transform:"translate(290 870)"}, $("royal"));
+  const cr = mk("g", {id:"crown", opacity:0}, co);
+  mk("ellipse", {cx:8, cy:92, rx:150, ry:14, fill:"url(#softSh)"}, cr);
+  mk("path", {d:"M-130 80 L-140 -40 L-70 20 L0 -70 L70 20 L140 -40 L130 80 Z", fill:"#8f6a04", transform:"translate(4 8)"}, cr);
+  mk("path", {d:"M-130 80 L-140 -40 L-70 20 L0 -70 L70 20 L140 -40 L130 80 Z", fill:"url(#cGold)", "stroke-linejoin":"round"}, cr);
+  mk("path", {d:"M-130 80 L-140 -40 L-70 20 L0 -70 L70 20 L140 -40 L130 80 Z", fill:"url(#fp)"}, cr);
+  mk("rect", {x:-136, y:46, width:272, height:40, rx:16, fill:"url(#cGold)"}, cr);
+  [[-140,-40],[0,-70],[140,-40]].forEach(c => mk("circle", {cx:c[0], cy:c[1], r:16, fill:"url(#cGold)"}, cr));
+  [-70, 0, 70].forEach((x, i) => mk("circle", {cx:x, cy:66, r:12, fill: i === 1 ? "url(#cRed)" : "url(#cBlue)"}, cr));
+  const ro = mk("g", {transform:"translate(290 1080)"}, $("royal"));
+  const rg = mk("g", {id:"ringB", opacity:0}, ro);
+  mk("ellipse", {cx:6, cy:100, rx:100, ry:12, fill:"url(#softSh)"}, rg);
+  mk("ellipse", {cx:4, cy:36, rx:78, ry:58, fill:"none", stroke:"#8f6a04", "stroke-width":30}, rg);
+  mk("ellipse", {cx:0, cy:30, rx:78, ry:58, fill:"none", stroke:"url(#cGold)", "stroke-width":28}, rg);
+  mk("path", {d:"M-56 0 Q-30 -24 6 -26", stroke:"#fff", "stroke-width":6, "stroke-linecap":"round", fill:"none", opacity:.6}, rg);
+  mk("path", {d:"M-30 -30 L0 -70 L30 -30 L0 -16 Z", fill:"url(#cRed)"}, rg);
+  mk("path", {d:"M-12 -44 L0 -60", stroke:"#fff", "stroke-width":5, "stroke-linecap":"round", opacity:.7}, rg);
+
+  // the servant's crook: lying on the floor, then stands up
+  const so = mk("g", {transform:`translate(900 ${FLOOR - 40})`}, $("crookL"));
+  const st = mk("g", {id:"crook", opacity:0}, so); crook(st);
+
+  // the flock: twelve clay sheep in a ring around the pool; each knows where it scatters to
+  window.FLOCK = [];
+  for(let i = 0; i < 12; i++){
+    const a = (i * 30 + 15) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    const x = PX + ca * 330, y = PY + 40 + sa * 150;
+    // scatter target: along the same direction out to the edge of the clay room (x 110..970, y 780..1230)
+    const kx = ca > 0 ? (970 - PX) / ca : ca < 0 ? (110 - PX) / ca : 1e9;
+    const ky = sa > 0 ? (1230 - PY - 40) / sa : sa < 0 ? (780 - PY - 40) / sa : 1e9;
+    const k = Math.min(kx, ky) * (0.92 + 0.08 * ((i * 7) % 3) / 2);
+    window.FLOCK.push({dx: ca * k - ca * 330, dy: sa * k * 1.0 - sa * 150, rot: ((i * 37) % 30) - 15});
+    const o = mk("g", {transform:`translate(${x} ${y})`}, $("flock"));
+    const g = mk("g", {id:"sh"+i, opacity:0}, o);
+    const f = mk("g", {transform: ca < 0 ? "scale(-1 1)" : ""}, g); sheep(f);
+  }
+
+  // the tally plaque: BACK 0 .. 12
+  const to = mk("g", {transform:"translate(540 640)"}, $("tally"));
+  const t = mk("g", {id:"plaque", opacity:0}, to);
+  mk("ellipse", {cx:6, cy:46, rx:190, ry:10, fill:"url(#softSh)"}, t);
+  mk("rect", {x:-176, y:-34, width:352, height:76, rx:34, fill:"#5a2c10"}, t);
+  mk("rect", {x:-176, y:-40, width:352, height:76, rx:34, fill:"url(#cCream)"}, t);
+  mk("rect", {id:"plaqueG", x:-176, y:-40, width:352, height:76, rx:34, fill:"url(#cGold)", opacity:0}, t);
+  mk("rect", {x:-176, y:-40, width:352, height:76, rx:34, fill:"url(#fp)"}, t);
+  txt(t, "BACK", {x:-60, y:14, "font-size":40, "letter-spacing":4});
+  for(let n = 0; n <= 12; n++) txt(t, n + " / 12", {id:"n"+n, x:76, y:14, "font-size":40, opacity: n ? 0 : 1, fill: n === 12 ? "#5a2a0a" : "#8a2313"});
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper, F = window.FLOCK;
+  T.flocks = at("flocks"); T.scat = at("scatter"); T.servants = at("servants"); T.weep = at("weep"); T.nw = at("new"); T.glad = at("glad");
+  T.offered = at("Offered"); T.kings = at("king's"); T.daughter = at("daughter"); T.ammon = at("Ammon"); T.says = at("says");
+  T.iwill = at("I will"); T.be = at("be thy"); T.servant = at("servant", {from:T.be});
+  T.then = at("Then"); T.men = at("men"); T.water = at("water"); T.scat2 = at("scatter", {from:T.then}); T.flocks2 = at("flocks", {from:T.scat2});
+  T.he = at("He says"); T.lets = at("let's"); T.find = at("find"); T.they = at("They run"); T.run = at("run");
+  T.head = at("head off"); T.bring = at("bring"); T.back = at("back");
+  K.camera(tl, [[0, T.offered, 1, 1.05, 0, -8], [T.offered, T.then, 1.0, 1.05, 0, -10], [T.then, P + .6, 1.0, 1.06, 0, -14]]);
+  const pop = (sel, t, st, d) => tl.fromTo(sel, {opacity:0, scaleX:1.35, scaleY:.25, transformOrigin:"50% 100%"},
+    {opacity:1, scaleX:1, scaleY:1, transformOrigin:"50% 100%", duration:d||.6, ease:"elastic.out(1,.5)", stagger:st||0, immediateRender:false}, t);
+  const sw = (lbl, t, prev) => { if(prev) K.hide(tl, prev, t - .12, {}, .14); K.show(tl, lbl, t, {y:14}, .3); };
+  const squash = (sel, t, k) => tl.to(sel, {scaleY:k||.85, scaleX:2-(k||.85), transformOrigin:"50% 100%", duration:.1, yoyo:true, repeat:1, ease:"power2.out"}, t);
+  const ripple = t => [0,1,2].forEach(i => tl.fromTo("#rip"+i, {opacity:.8, scale:.4, transformOrigin:"50% 50%"},
+    {opacity:0, scale:2.6, duration:.9, ease:"power2.out", immediateRender:false}, t + i*.18));
+  const tk = i => "#tk" + i, sh = i => "#sh" + i, all = n => Array.from({length:12}, (_, i) => n(i)).join(",");
+
+  // HOOK on navy: a clay pool full of gold sheep tokens; they burst out on "scatter"
+  pop("#pond", .02, 0, .5);
+  pop(all(tk), .1, .025, .5);
+  tl.to(all(tk), {rotation:8, duration:.08, yoyo:true, repeat:3, ease:"sine.inOut", stagger:.01}, T.flocks);
+  for(let i = 0; i < 12; i++){
+    const a = (i * 30 + 10) * Math.PI / 180;
+    tl.to(tk(i), {x:Math.cos(a) * 300, y:Math.sin(a) * 175 - 10, rotation:((i * 53) % 60) - 30, duration:.55, ease:"back.out(1.6)"}, T.scat + (i % 4) * .03);
+  }
+  ripple(T.scat);
+  // servants weep: the tokens sink and dull, drops fall into the pool
+  tl.to(all(tk), {opacity:.4, y:"+=26", duration:.4, ease:"power2.out", stagger:.02}, T.servants);
+  [0,1,2].forEach(i => {
+    tl.fromTo("#dr"+i, {opacity:0, y:-60}, {opacity:1, y:0, duration:.15, immediateRender:false}, T.weep - .3 + i*.16);
+    tl.to("#dr"+i, {y:250, duration:.4, ease:"power2.in"}, T.weep - .15 + i*.16);
+    tl.to("#dr"+i, {opacity:0, scaleY:.3, duration:.1}, T.weep + .25 + i*.16);
+  });
+  ripple(T.weep + .3);
+  // the new servant is glad: a small gold crook rises from the pool and bounces
+  pop("#hkCrook", T.nw - .05, 0, .7);
+  squash("#hkCrook", T.glad, .82);
+  tl.to("#hkCrook", {y:-30, duration:.2, yoyo:true, repeat:1, ease:"sine.out"}, T.glad + .25);
+
+  // into the clay room
+  K.hide(tl, all(tk) + ",#hkCrook", T.offered - .3, {y:30}, .3);
+  K.hide(tl, "#pond", T.offered - .2, {scale:.9}, .3);
+  tl.to("#bgWarm", {opacity:1, duration:.55, ease:"power2.inOut"}, T.offered - .35);
+
+  // OFFERED the king's daughter: a clay crown and a clay ring
+  pop("#crown", T.offered, 0, .7);
+  pop("#ringB", T.kings, 0, .7);
+  sw("#lbOffer", T.daughter);
+  tl.to("#ringB", {rotation:-10, transformOrigin:"50% 80%", duration:.14, yoyo:true, repeat:3, ease:"sine.inOut"}, T.daughter + .1);
+  // Ammon: a plain shepherd's crook lies on the floor beside them
+  tl.set("#crook", {rotation:-90, transformOrigin:"25% 97.6%"}, 0);
+  tl.fromTo("#crook", {opacity:0, y:-60}, {opacity:1, y:0, duration:.4, ease:"bounce.out", immediateRender:false}, T.ammon);
+  tl.to("#crown", {y:-14, duration:.14, yoyo:true, repeat:1, ease:"sine.out"}, T.says);
+
+  // I WILL BE THY SERVANT: the crown and ring are pushed aside, the crook stands up
+  sw("#lbServ", T.iwill, "#lbOffer");
+  tl.to("#crown,#ringB", {x:-80, scale:.72, opacity:.4, rotation:-8, duration:.55, ease:"power3.out", stagger:.08}, T.iwill);
+  tl.to("#crook", {rotation:0, duration:.75, ease:"back.out(1.6)"}, T.be);
+  squash("#crook", T.servant, .9);
+  tl.to("#crook", {rotation:3, duration:.4, yoyo:true, repeat:1, ease:"sine.inOut"}, T.servant + .7);
+  tl.to("#crown,#ringB", {opacity:.2, duration:.4}, T.servant + .6);
+
+  // THE WATER: the pool returns in clay, the flock gathers round it
+  K.hide(tl, "#crown,#ringB", T.then - .1, {y:30}, .3);
+  K.hide(tl, "#crook", T.then - .1, {y:20}, .3);
+  sw("#lbWat", T.then, "#lbServ");
+  pop("#pond", T.then, 0, .6);
+  pop(all(sh), T.men, .07, .55);
+  ripple(T.water);
+  // SCATTERED: the sheep run off every way to the edges of the room
+  sw("#lbScat", T.scat2, "#lbWat");
+  F.forEach((f, i) => tl.to(sh(i), {x:f.dx, y:f.dy, rotation:f.rot, duration:.5, ease:"power3.out"}, T.scat2 + (i % 5) * .05));
+  ripple(T.scat2);
+  tl.to(all(sh), {y:"-=22", duration:.14, yoyo:true, repeat:1, ease:"sine.out", stagger:.03}, T.flocks2);
+  // the tally: none back yet
+  pop("#plaque", T.flocks2 + .7, 0, .6);
+
+  // LET'S GO FIND THEM: the crook stands at the pool and tips forward
+  tl.set("#crook", {x:-360, y:0, rotation:0}, T.he - .2);
+  tl.fromTo("#crook", {opacity:0, scaleY:.3}, {opacity:1, scaleY:1, transformOrigin:"25% 97.6%", duration:.6, ease:"elastic.out(1,.5)", immediateRender:false}, T.he);
+  sw("#lbFind", T.lets, "#lbScat");
+  tl.to("#crook", {rotation:24, duration:.45, ease:"back.out(2)"}, T.lets);
+  tl.to("#crook", {x:-330, duration:.5, ease:"power2.out"}, T.find);
+  ripple(T.find);
+
+  // they run, head off the flocks, and bring them back: one by one, the tally fills
+  sw("#lbBack", T.head, "#lbFind");
+  tl.to("#crook", {rotation:10, duration:.3, yoyo:true, repeat:5, ease:"sine.inOut"}, T.they);
+  const t0 = T.they, gap = (T.back + .15 - t0) / 12;
+  const order = [6, 0, 9, 3, 7, 1, 10, 4, 8, 2, 11, 5];
+  order.forEach((i, n) => {
+    const t = t0 + n * gap;
+    tl.to(sh(i), {x:0, y:0, rotation:0, duration:.4, ease:"power3.out"}, t);
+    tl.set("#n" + n, {opacity:0}, t + .3);
+    tl.set("#n" + (n + 1), {opacity:1}, t + .3);
+    tl.to("#plaque", {scale:1.06, transformOrigin:"50% 50%", duration:.08, yoyo:true, repeat:1}, t + .3);
+  });
+  tl.to("#plaqueG", {opacity:1, duration:.3}, T.back + .45);
+  tl.to(all(sh), {y:-16, duration:.14, yoyo:true, repeat:1, stagger:.02, ease:"sine.out"}, T.back + .3);
+});
