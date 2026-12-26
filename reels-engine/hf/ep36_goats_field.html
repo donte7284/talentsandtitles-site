@@ -1,0 +1,263 @@
+<!-- @config -->
+{"no":36,
+ "hook_html":"Goats can<br>buy you<br><em>a field.</em>",
+ "turn_at":"Know your","turn_html":"Know <em>your numbers</em> this week.","turn_size":104,"turn_hl":"numbers",
+ "question_at":"Comment","question":"",
+ "ref":"PROVERBS 27 : 23–27","send":"Comment GOATS if you checked yours.","send_at":"Comment"}
+<!-- @css -->
+/* ink wash (styles/build_fix.py ink_wash, as in ep32): rice paper, sumi ink, one red accent (the seal on the field) */
+#inkbg,#capband{position:absolute;inset:0;pointer-events:none}
+#inkbg{clip-path:circle(0px at 540px 1000px)}
+#inkbg canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+#capband{opacity:0}
+#hook{z-index:3}
+#hook .big em{font-style:normal;color:#e3bb5c}
+.label{color:#1b1b1d;font-size:36px}
+.label.warn{color:#b2452d}
+.lb,#count,#countSub{opacity:0}
+#hkField,#hkCrook,.hg,#grd,.coin,.fl,.tk,#lamb,#line,#robe,#goat,#plot,#seal,.jar{opacity:0}
+#count{position:absolute;left:0;right:0;top:548px;text-align:center;font:700 120px/1 Lora;color:#1b1b1d}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.4"/></filter>
+          <clipPath id="robeClip"><rect id="robeR" x="480" y="700" width="520" height="0"/></clipPath>
+        </defs>
+        <g id="hkField"></g><g id="hkGoats"></g><g id="hkCrook"></g>
+        <g id="grd"></g>
+        <g id="coins"></g>
+        <g id="flockG"></g><g id="ticks"></g>
+        <g id="lamb"></g><g id="line"></g><g id="robe" clip-path="url(#robeClip)"></g>
+        <g id="plot"></g><g id="goat"></g><g id="seal"></g>
+        <g id="jars"></g>
+      </svg>
+      <div id="lbRich" class="label c lb warn" style="top:470px">RICHES RUN OUT</div>
+      <div id="lbKnow" class="label c lb" style="top:470px">KNOW YOUR FLOCK</div>
+      <div id="lbLamb" class="label c lb" style="top:470px">LAMBS · CLOTHING</div>
+      <div id="lbGoat" class="label c lb" style="top:470px">GOATS · THE FIELD</div>
+      <div id="lbMilk" class="label c lb" style="top:470px">MILK ENOUGH FOR ALL</div>
+      <div id="count">0</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg", INK = "#141416", RED = "#c4583f", GOLD = "#e3bb5c", GHI = "#fff3c9";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  let seed = 36; const rng = () => (seed = (seed*16807) % 2147483647, (seed-1)/2147483646);
+  /* --- ink-wash paper: port of the ink_wash shader (value-noise fbm ridges, wet wash, dry brush, mist), drawn once --- */
+  const h = (x,y) => { const s = Math.sin(x*127.1 + y*311.7)*43758.5453; return s - Math.floor(s); };
+  const n2 = (x,y) => { const ix=Math.floor(x), iy=Math.floor(y); let fx=x-ix, fy=y-iy; fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy);
+    const a=h(ix,iy), b=h(ix+1,iy), c=h(ix,iy+1), d=h(ix+1,iy+1); return a+(b-a)*fx + (c-a)*fy + (a-b-c+d)*fx*fy; };
+  const fbm = (x,y,o) => { let s=0, a=.5; for(let i=0;i<(o||5);i++){ s+=a*n2(x,y); x=x*2.03+1.7; y=y*2.03+9.2; a*=.5; } return s; };
+  const ridge = (x,sd,sh) => Math.pow(Math.abs(Math.sin(x*1.3+sd)),sh)*.55 + fbm(x*2.2,sd,4)*.55 + Math.pow(Math.abs(Math.sin(x*3.1+sd*2)),sh*1.4)*.18;
+  const W = 270, H = 480, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const X = cv.getContext("2d"), img = X.createImageData(W, H), px = img.data;
+  const tops = [0,1,2].map(L => { const r = []; for(let i=0;i<W;i++){ const x = (i/W)*.5625*(1.1+L*.4) + L*3.7; r.push(.468 + ridge(x, L*5.3+1, 2+L)*(.07+L*.018) - L*.012); } return r; });
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){
+    const u = i/W*.5625, y = 1 - j/H;
+    let pr = .965 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pg = .925 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pb = .845 - fbm(u*14+3, y*14, 3)*.05;
+    let ink = 0;
+    for(let L=0;L<3;L++){
+      const x = u*(1.1+L*.4) + L*3.7, top = tops[L][i], d = top - y;
+      if(d <= -.004) continue;
+      const edge = Math.min(1, (d+.004)/.008);
+      const wet = fbm(x*4, y*3+L, 4);
+      const body = Math.exp(-d*(34-L*7))*(.75+.4*wet);
+      let dens = (.10+L*.08)*edge*Math.min(1, body);
+      dens *= 1 - .4 + .4*(.55+.9*fbm(x*30, y*90, 3));
+      const m = .474 - y; dens *= 1 - .85*Math.max(0, Math.min(1, 1 - Math.abs(m - .02)/.03));
+      ink = ink + (1-ink)*dens;
+    }
+    const k = (j*W+i)*4;
+    px[k] = 255*(pr*(1-ink) + .07*ink); px[k+1] = 255*(pg*(1-ink) + .07*ink); px[k+2] = 255*(pb*(1-ink) + .08*ink); px[k+3] = 255;
+  }
+  X.putImageData(img, 0, 0);
+  const big = document.createElement("canvas"); big.width = 1080; big.height = 1920; const B = big.getContext("2d");
+  B.imageSmoothingEnabled = true; B.drawImage(cv, 0, 0, 1080, 1920);
+  for(let i=0;i<5200;i++){ B.fillStyle = `rgba(110,88,56,${(rng()*.06).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 2+rng()*34, 1); }
+  for(let i=0;i<1600;i++){ B.fillStyle = `rgba(255,255,255,${(rng()*.18).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 1, 1+rng()*3); }
+  const vg = B.createRadialGradient(540, 860, 520, 540, 860, 1250); vg.addColorStop(0, "rgba(90,70,40,0)"); vg.addColorStop(1, "rgba(90,70,40,.20)");
+  B.fillStyle = vg; B.fillRect(0, 0, 1080, 1920);
+  const bgWrap = document.createElement("div"); bgWrap.id = "inkbg"; bgWrap.appendChild(big);
+  const stage = $("stage"); stage.parentNode.insertBefore(bgWrap, stage);
+
+  /* --- sumi band behind the captions (keeps cream captions readable on paper) --- */
+  const band = document.createElement("canvas"); band.width = 1080; band.height = 1920; const C = band.getContext("2d");
+  C.fillStyle = "rgba(20,20,22,.86)"; C.beginPath();
+  for(let x=-20;x<=1100;x+=20) C.lineTo(x, 1300 + Math.sin(x*.013)*7 + Math.sin(x*.047+1)*4);
+  for(let x=1100;x>=-20;x-=20) C.lineTo(x, 1508 + Math.sin(x*.011+2)*8 + Math.sin(x*.053)*4);
+  C.closePath(); C.fill();
+  for(let i=0;i<220;i++){ const y = 1290 + rng()*228, x0 = -40 + rng()*300, len = 700 + rng()*500; C.strokeStyle = `rgba(20,20,22,${(.10+rng()*.22).toFixed(3)})`; C.lineWidth = 1 + rng()*3.5; C.beginPath(); C.moveTo(x0, y); C.lineTo(x0+len, y + (rng()-.5)*6); C.stroke(); }
+  const bw = document.createElement("div"); bw.id = "capband"; bw.appendChild(band); stage.parentNode.insertBefore(bw, stage.nextSibling);
+
+  /* --- brush helpers --- */
+  function taper(pts, w){ // filled stroke that swells in the middle, like the style's brush helper
+    const L = [], R = [];
+    for(let i=0;i<pts.length;i++){
+      const a = pts[Math.max(0,i-1)], b = pts[Math.min(pts.length-1,i+1)], dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx,dy)||1;
+      const u = i/(pts.length-1), ww = w*(.15 + .85*Math.sin(u*Math.PI)) * (.85 + .3*h(i, w));
+      L.push([pts[i][0] - dy/l*ww/2, pts[i][1] + dx/l*ww/2]); R.push([pts[i][0] + dy/l*ww/2, pts[i][1] - dx/l*ww/2]);
+    }
+    return "M" + L.map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " L" + R.reverse().map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " Z";
+  }
+
+  /* --- objects --- */
+  const inner = (parent, x, y, s, attrs) => mk("g", attrs||{}, mk("g", {transform:`translate(${x} ${y}) scale(${s})`}, parent));
+  function goat(g, col, hi){ // stands on (0,0), faces right
+    [[-60,-64],[-40,-60],[38,-64],[58,-72]].forEach((l, i) => mk("path", {d:`M${l[0]-10} ${l[1]} Q${l[0]-3} -34 ${l[0]-5} 0 L${l[0]+8} 0 Q${l[0]+7} -34 ${l[0]+13} ${l[1]} Z`, fill:col, opacity:i%2 ? .72 : 1, filter:"url(#rough)"}, g));
+    mk("path", {d:"M-80 -64 C-88 -108 -40 -120 0 -112 C30 -110 52 -118 66 -134 L88 -116 C86 -88 74 -60 50 -50 C10 -40 -52 -40 -80 -64 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:"M48 -112 C62 -142 72 -164 92 -174 L114 -167 L138 -146 C141 -137 130 -131 118 -133 L101 -131 C97 -114 90 -98 76 -86 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:"M118 -134 L113 -104 L103 -132 Z", fill:col}, g);
+    mk("path", {d:taper([[98,-170],[92,-194],[76,-210],[56,-214],[40,-206]], 13), fill:col}, g);
+    mk("path", {d:taper([[106,-168],[104,-192],[92,-212],[74,-222],[58,-218]], 10), fill:col, opacity:.75}, g);
+    mk("path", {d:"M90 -160 L62 -156 L86 -146 Z", fill:col}, g);
+    mk("path", {d:"M-78 -92 L-100 -116 L-70 -108 Z", fill:col}, g);
+    mk("path", {d:taper([[-62,-98],[-30,-106],[0,-102],[34,-104]], 9), fill:hi, opacity:.4}, g);
+    mk("circle", {cx:108, cy:-155, r:3.4, fill:hi}, g);
+  }
+  function lamb(g, col, wool){
+    [-26,-10,14,30].forEach(x => mk("path", {d:`M${x-5} -34 L${x-4} 0 L${x+5} 0 L${x+6} -34 Z`, fill:col, filter:"url(#rough)"}, g));
+    [[-34,-52,22],[-12,-64,25],[14,-62,24],[34,-50,20],[0,-46,28],[-24,-40,20],[22,-40,20]].forEach(c => mk("circle", {cx:c[0], cy:c[1], r:c[2], fill:wool, stroke:col, "stroke-width":6, filter:"url(#rough)"}, g));
+    mk("ellipse", {cx:0, cy:-52, rx:38, ry:24, fill:wool}, g);
+    mk("path", {d:taper([[-20,-58],[-10,-66],[2,-58]], 5) + taper([[8,-46],[18,-54],[28,-46]], 5), fill:col, opacity:.6}, g);
+    mk("ellipse", {cx:54, cy:-60, rx:15, ry:20, fill:col, transform:"rotate(-20 54 -60)", filter:"url(#rough)"}, g);
+    mk("path", {d:"M46 -76 L26 -78 L42 -66 Z", fill:col}, g);
+  }
+  function plot(g, col, wash){ // a furrowed parcel in perspective with four corner stakes; centre bottom (0,0)
+    mk("path", {class:"pw", d:"M-150 -190 L150 -190 L250 0 L-250 0 Z", fill:col, opacity:wash, filter:"url(#wash)"}, g);
+    for(let i=0;i<=6;i++){ const a = -150 + i*50, b = -250 + i*83.3, p = []; for(let k=0;k<=8;k++) p.push([a + (b-a)*k/8 + Math.sin(k*1.4+i)*2, -190 + 190*k/8]); mk("path", {class:"fur", d:taper(p, 13), fill:col, filter:"url(#rough)"}, g); }
+    for(let i=0;i<6;i++) for(let k=0;k<4;k++){ const u = (k+.5)/4, x = (-125 + i*50)*(1-u) + (-208 + i*83.3)*u, y = -190 + 190*u, s = .6 + .6*u;
+      mk("path", {class:"spr", d:`M${x} ${y} Q${x-3*s} ${y-16*s} ${x-13*s} ${y-26*s} M${x} ${y} L${x} ${y-32*s} M${x} ${y} Q${x+3*s} ${y-16*s} ${x+13*s} ${y-26*s}`, stroke:col, "stroke-width":4*s, "stroke-linecap":"round", fill:"none"}, g); }
+    [[-150,-190,50],[150,-190,50],[-250,0,76],[250,0,76]].forEach(s => mk("path", {d:taper([[s[0],s[1]+8],[s[0]+2,s[1]-s[2]/2],[s[0],s[1]-s[2]]], 20), fill:col}, g));
+  }
+
+  // hook (gold on navy): a goat herd on the left walks up to a field parcel
+  plot(mk("g", {transform:"translate(740 1200) scale(.98)"}, $("hkField")), GOLD, .22);
+  [[190,1010,.86],[330,1090,1.0],[170,1200,1.14]].forEach((g, i) => goat(inner($("hkGoats"), g[0], g[1], g[2], {class:"hg", id:"hg"+i}), i === 1 ? GHI : GOLD, "#8a5f1c"));
+  mk("path", {d:"M446 1236 L446 900 Q446 842 490 842 Q532 842 532 884 Q532 910 510 914", fill:"none", stroke:GOLD, "stroke-width":18, "stroke-linecap":"round", filter:"url(#rough)"}, $("hkCrook"));
+
+  // ground line
+  const gp = []; for(let x=-60;x<=1140;x+=30) gp.push([x, 1244 + Math.sin(x*.009)*5]);
+  mk("path", {d:"M-40 1210 Q540 1190 1120 1214 L1120 1330 L-40 1330 Z", fill:INK, opacity:.16, filter:"url(#wash)"}, $("grd"));
+  mk("path", {d:taper(gp, 14), fill:INK, opacity:.9, filter:"url(#rough)"}, $("grd"));
+  for(let i=0;i<16;i++){ const x = 30 + i*68; mk("path", {d:`M${x} 1244 q-4 -16 -14 -24 M${x+4} 1244 l2 -30 M${x+8} 1244 q4 -14 14 -20`, stroke:INK, "stroke-width":4, fill:"none", opacity:.5}, $("grd")); }
+
+  // riches: three stacks of coins that crumble away
+  for(let c=0;c<3;c++) for(let r=0;r<[5,8,4][c];r++){
+    const g = inner($("coins"), 290 + c*250, 1212 - r*42, 1, {class:"coin", "data-c":c});
+    mk("path", {d:"M-92 -8 L-92 16 A92 26 0 0 0 92 16 L92 -8 Z", fill:INK, filter:"url(#rough)"}, g);
+    mk("ellipse", {cx:0, cy:-8, rx:92, ry:26, fill:"#d9cba8", stroke:INK, "stroke-width":7, filter:"url(#rough)"}, g);
+    mk("ellipse", {cx:0, cy:-8, rx:56, ry:14, fill:"none", stroke:INK, "stroke-width":3, opacity:.7}, g);
+  }
+  // the flock: ten animals in two rows, each gets a brushed tally stroke
+  for(let i=0;i<10;i++){
+    const row = i < 5 ? 0 : 1, k = i % 5, x = 130 + k*200 + (row ? 20 : -14), y = row ? 1236 : 1000;
+    const gt = (i*3 + row) % 2, g = inner($("flockG"), x, y, .9, {class:"fl", id:"fl"+i}); gt ? goat(g, INK, "#efe8d8") : lamb(g, INK, "#efe8d8");
+    const tk = inner($("ticks"), x + (gt ? -40 : 14), y - (gt ? 168 : 122), 1.1, {class:"tk", id:"tk"+i});
+    mk("path", {d:taper([[-20,2],[-8,18],[4,6],[28,-26]], 14), fill:RED}, tk);
+  }
+  // lamb -> robe on a line
+  lamb(mk("g", {transform:"translate(270 1236) scale(2.5)"}, $("lamb")), INK, "#efe8d8");
+  mk("path", {d:taper([[500,1240],[504,960],[500,690]], 20) + taper([[980,1240],[976,960],[980,690]], 20), fill:INK, filter:"url(#rough)"}, $("line"));
+  mk("path", {d:"M494 712 Q740 746 986 712", stroke:INK, "stroke-width":7, fill:"none", filter:"url(#rough)"}, $("line"));
+  const RB = $("robe");
+  mk("path", {d:"M660 728 L820 728 L950 850 L904 914 L846 868 L870 1180 L610 1180 L634 868 L576 914 L530 850 Z", fill:"#e9e0cc", stroke:INK, "stroke-width":10, "stroke-linejoin":"round", filter:"url(#rough)"}, RB);
+  mk("path", {d:"M700 728 Q740 790 780 728 Z", fill:INK, opacity:.85, filter:"url(#rough)"}, RB);
+  mk("path", {d:"M622 1040 L858 1040 L866 1130 L614 1130 Z", fill:INK, opacity:.22, filter:"url(#wash)"}, RB);
+  [[680,820,664,1160],[740,830,740,1165],[800,820,816,1160]].forEach(l => mk("path", {d:taper([[l[0],l[1]],[(l[0]+l[2])/2+4,(l[1]+l[3])/2],[l[2],l[3]]], 9), fill:INK, opacity:.65}, RB));
+  mk("path", {d:taper([[626,960],[740,974],[854,960]], 20), fill:INK, filter:"url(#rough)"}, RB);
+  // goat -> field, sealed in red
+  goat(mk("g", {transform:"translate(230 1236) scale(1.75)"}, $("goat")), INK, "#efe8d8");
+  plot(mk("g", {transform:"translate(740 1226) scale(1.08 1.6)"}, $("plot")), INK, .2);
+  const SL = $("seal");
+  mk("rect", {x:672, y:716, width:136, height:136, rx:14, fill:RED, filter:"url(#rough)", transform:"rotate(-6 740 784)"}, SL);
+  const st = mk("text", {x:740, y:798, "text-anchor":"middle", "font-family":"Inter", "font-weight":800, "font-size":40, "letter-spacing":2, fill:"#f6eedc", transform:"rotate(-6 740 784)"}, SL); st.textContent = "PAID";
+  // milk: five jars that fill
+  for(let i=0;i<5;i++){
+    const g = inner($("jars"), 156 + i*192, 1236, i === 2 ? 1.25 : 1.05, {class:"jar", id:"jar"+i}), d = "M-44 -210 L44 -210 L38 -176 Q82 -140 78 -78 Q74 -16 44 0 L-44 0 Q-74 -16 -78 -78 Q-82 -140 -38 -176 Z";
+    const cp = mk("clipPath", {id:"jc"+i}, g); mk("path", {d}, cp);
+    mk("path", {d, fill:"#8a8376"}, g);
+    const cg = mk("g", {"clip-path":`url(#jc${i})`}, g);
+    mk("rect", {class:"mlk", id:"mlk"+i, x:-90, y:0, width:180, height:220, fill:"#fffdf4"}, cg);
+    mk("path", {d, fill:"none", stroke:INK, "stroke-width":13, "stroke-linejoin":"round", filter:"url(#rough)"}, g);
+    mk("path", {d:taper([[-54,-120],[-60,-80],[-50,-36]], 12), fill:INK, opacity:.3}, g);
+    mk("ellipse", {cx:0, cy:-210, rx:48, ry:10, fill:INK, filter:"url(#rough)"}, g);
+  }
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper, IR = {immediateRender:false};
+  T.goats = at("Goats"); T.buy = at("buy"); T.field = at("field"); T.keep = at("keep"); T.watch = at("watch"); T.over = at("over");
+  T.rich = at("Riches"); T.last = at("last"); T.forever = at("forever"); T.so = at("So be"); T.dil = at("diligent"); T.know = at("know"); T.flocks = at("flocks"); T.fE = K.end("flocks");
+  T.lambs = at("The lambs"); T.become = at("become"); T.cloth = at("clothing"); T.g2 = at("The goats"); T.pay = at("pay"); T.f2 = at("field", {from:T.g2});
+  T.and = at("And there's"); T.milk = at("milk"); T.whole = at("whole"); T.house = at("household");
+  K.camera(tl, [[0, T.rich, 1, 1.04], [T.rich, T.so, 1.0, 1.05, 0, -8], [T.so, T.lambs, 1.0, 1.04, 0, -8], [T.lambs, T.and, 1.0, 1.04, 0, -8], [T.and, P + .6, 1.0, 1.05, 0, -10]]);
+  const swap = (a, b, t) => { if(a) K.hide(tl, a, t - .2, {}, .18); K.show(tl, b, t, {y:14}, .3); };
+  const pop = (sel, t, st) => tl.fromTo(sel, {opacity:0, scale:.5, transformOrigin:"50% 100%"}, Object.assign({opacity:1, scale:1, duration:.4, ease:"back.out(1.8)", stagger:st||0}, IR), t);
+
+  // 1. hook: goats walk in, the field draws itself, the crook stands watch
+  pop("#hkGoats .hg", .02, .1);
+  tl.set("#hkField", {opacity:1}, T.buy);
+  tl.fromTo("#hkField .fur", {opacity:0, y:-40}, Object.assign({opacity:1, y:0, duration:.3, stagger:.05}, IR), T.buy);
+  tl.fromTo("#hkField .pw", {opacity:0}, Object.assign({opacity:.22, duration:.4}, IR), T.buy);
+  tl.fromTo("#hkField .spr", {scaleY:0, transformOrigin:"50% 100%"}, {scaleY:1, duration:.3, stagger:.02, ease:"back.out(2)"}, T.field);
+  tl.to("#hkGoats .hg", {y:-14, duration:.13, yoyo:true, repeat:3, stagger:.06, ease:"sine.inOut"}, T.field + .1);
+  K.show(tl, "#hkCrook", T.keep, {y:80}, .35);
+  tl.to("#hkCrook", {rotation:6, svgOrigin:"446 1236", duration:.25, yoyo:true, repeat:1, ease:"sine.inOut"}, T.over);
+
+  // 2. paper bleeds in; coins stack, then crumble
+  tl.to("#inkbg", {clipPath:"circle(1500px at 540px 1000px)", duration:.8, ease:"power2.in"}, T.rich - .4);
+  tl.fromTo("#inkbg canvas", {scale:1}, {scale:1.05, duration:P - T.rich, ease:"none"}, T.rich);
+  tl.to("#capband", {opacity:1, duration:.4}, T.rich - .1);
+  tl.to("#vignette", {opacity:0, duration:.7}, T.rich - .3);
+  tl.to("#header", {color:"#8a6a26", duration:.5}, T.rich);
+  tl.to("#mark", {color:"rgba(30,28,24,.6)", duration:.5}, T.rich);
+  K.hide(tl, "#hkGoats,#hkField,#hkCrook", T.rich - .2, {y:-30}, .3);
+  K.show(tl, "#grd", T.rich, {y:20}, .4);
+  const coins = Array.from(document.querySelectorAll(".coin"));
+  coins.forEach((el, i) => tl.fromTo(el, {opacity:0, y:-160}, Object.assign({opacity:1, y:0, duration:.2, ease:"power2.in"}, IR), T.rich + .05 + (i%8)*.05));
+  swap(null, "#lbRich", Math.max(T.last, K.EP.hookOff + .3));
+  coins.slice().reverse().forEach((el, i) => tl.to(el, {x:(i%2 ? 1 : -1)*(60 + (i*37)%90), y:"+=" + (50 + (i*23)%40), rotation:(i%2 ? 1 : -1)*(20 + (i*17)%50), opacity:0, transformOrigin:"50% 50%", duration:.5, ease:"power2.in"}, T.forever + .1 + i*.075));
+
+  // 3. the flock comes in and is counted, one brush tick each
+  swap("#lbRich", "#lbKnow", T.so + .1);
+  tl.to("#hook", {opacity:0, duration:.25}, T.rich - .15);
+  for(let i=0;i<10;i++) tl.fromTo("#fl"+i, {opacity:0, x:i%2 ? 120 : -120}, Object.assign({opacity:1, x:0, duration:.4, ease:K.E}, IR), T.so + i*.09);
+  K.show(tl, "#count", T.know - .2, {y:14}, .3);
+  const step = (T.fE + .35 - T.know)/10, tt = Array.from({length:10}, (_, i) => T.know + i*step);
+  tt.forEach((t, i) => {
+    tl.fromTo("#tk"+i, {opacity:0, scale:.3, transformOrigin:"50% 50%"}, Object.assign({opacity:1, scale:1, duration:.2, ease:"back.out(3)"}, IR), t);
+    tl.to("#fl"+i, {y:-14, duration:.1, yoyo:true, repeat:1, ease:"sine.out"}, t);
+    tl.to("#count", {scale:1.1, duration:.05, yoyo:true, repeat:1}, t);
+  });
+  const cel = document.getElementById("count"), cnt = {t:0};
+  tl.to(cnt, {t:P, duration:P, ease:"none", onUpdate:() => { cel.textContent = tt.filter(x => x <= cnt.t + 1e-3).length; }}, 0);
+
+  // 4. lambs -> clothing
+  K.hide(tl, "#flockG,#ticks,#count", T.lambs - .2, {}, .2);
+  swap("#lbKnow", "#lbLamb", T.lambs);
+  K.show(tl, "#lamb", T.lambs, {x:-160}, .4);
+  tl.to("#lamb", {y:-16, duration:.14, yoyo:true, repeat:1, ease:"sine.out"}, T.become - .1);
+  K.show(tl, "#line", T.become - .15, {y:40}, .35);
+  tl.set("#robe", {opacity:1}, T.become);
+  tl.to("#robeR", {attr:{height:520}, duration:.6, ease:"power2.out"}, T.cloth - .1);
+  tl.to("#robe", {skewX:3, svgOrigin:"740 728", duration:.35, yoyo:true, repeat:1, ease:"sine.inOut"}, T.cloth + .4);
+
+  // 5. goats pay for the field
+  K.hide(tl, "#lamb,#line,#robe", T.g2 - .2, {}, .2);
+  swap("#lbLamb", "#lbGoat", T.g2);
+  K.show(tl, "#goat", T.g2, {x:-160}, .4);
+  tl.set("#plot", {opacity:1}, T.pay - .1);
+  tl.fromTo("#plot .fur", {opacity:0, y:-40}, Object.assign({opacity:1, y:0, duration:.25, stagger:.04}, IR), T.pay - .1);
+  tl.fromTo("#plot .pw", {opacity:0}, Object.assign({opacity:.2, duration:.3}, IR), T.pay - .1);
+  tl.fromTo("#plot .spr", {scaleY:0, transformOrigin:"50% 100%"}, {scaleY:1, duration:.25, stagger:.015, ease:"back.out(2)"}, T.pay + .15);
+  tl.fromTo("#seal", {opacity:0, scale:1.8, transformOrigin:"50% 50%"}, Object.assign({opacity:1, scale:1, duration:.22, ease:"power3.in"}, IR), T.f2);
+  tl.to("#plot,#goat", {y:6, duration:.05, yoyo:true, repeat:3}, T.f2 + .22);
+
+  // 6. milk enough for the whole household: five jars fill
+  K.hide(tl, "#goat,#plot,#seal", T.and - .2, {}, .2);
+  swap("#lbGoat", "#lbMilk", T.and);
+  pop("#jars .jar", T.and, .06);
+  tl.set("#jars .mlk", {attr:{y:0}}, 0);
+  const mf = (P - .15 - T.milk)/5;
+  for(let i=0;i<5;i++) tl.to("#mlk"+i, {attr:{y:-172}, duration:mf + .25, ease:"power1.inOut"}, T.milk + i*mf*.9);
+});

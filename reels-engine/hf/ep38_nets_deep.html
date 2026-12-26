@@ -1,0 +1,189 @@
+<!-- @config -->
+{"no":38,
+ "hook_html":"Fished all night.<br>Caught nothing.<br><em>Then the net breaks.</em>",
+ "turn_at":"Try once","turn_html":"Try once more. <em>Bring partners.</em>","turn_size":104,"turn_hl":"Bring partners",
+ "question_at":"Comment","question":"",
+ "send_at":"Comment","send":"Comment NETS if you're going out again.",
+ "ref":"LUKE 5 : 4–7"}
+<!-- @css -->
+/* hook on navy; story in paper_cutout (warm paper, layered cut shapes, soft drop shadows: styles/build_b.py, as in ep34) */
+#hook{top:246px}
+#hook .big{font-size:88px}
+#hook .big em{font-style:normal;color:#e3bb5c}
+#paperBg{position:absolute;left:-300px;top:-300px;width:1680px;height:2520px;opacity:0;
+  background:radial-gradient(1100px 1200px at 50% 45%, #f1e6d4 0%, #e9dcc9 55%, #dccab0 100%)}
+#paperVig{position:absolute;left:-300px;top:-300px;width:1680px;height:2520px;opacity:0;pointer-events:none;
+  background:radial-gradient(900px 1300px at 50% 42%, rgba(0,0,0,0) 55%, rgba(74,46,24,.30) 100%)}
+.label{color:#6e4810}
+.label.warn{color:#a8432c}
+.lb{opacity:0;font-size:38px;top:470px}
+#world,#front{position:absolute;left:0;top:0}
+#hookSea,#sea,#front,#boatA,#boatB,#net,#ghost,#sun,#cloth,.nf,.hf,.fa,.fb{opacity:0}
+<!-- @html -->
+      <div id="paperBg"></div>
+      <svg id="world" class="obj" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="cut" x="-15%" y="-15%" width="130%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/>
+            <feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="0" k2="1" k3="-.08" k4="0" result="tex"/><feDropShadow in="tex" dx="6" dy="12" stdDeviation="7" flood-color="#1a1a24" flood-opacity=".38"/></filter>
+          <filter id="cutS" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="#1a1a24" flood-opacity=".45"/></filter>
+          <linearGradient id="moonG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset=".55" stop-color="#e3bb5c"/><stop offset="1" stop-color="#b8861e"/></linearGradient>
+          <clipPath id="bagH"><path d="M-170 0 L170 0 Q190 150 90 240 Q0 290 -90 240 Q-190 150 -170 0 Z"/></clipPath>
+        </defs>
+        <g id="hookSea"><g id="hMoonW"><path id="hMoon" d="M0 -46 A46 46 0 1 0 0 46 A29 46 0 0 1 0 -46 Z" fill="url(#moonG)" filter="url(#cut)"/></g><g id="hBack"></g><g id="hBoat"></g><g id="hFront"></g><g id="hNet"></g><g id="hFish"></g></g>
+        <g id="sun"></g>
+        <g id="sea"><g id="deep"></g></g>
+        <g id="boatA"></g><g id="boatB"></g>
+        <g id="seaF"></g>
+        <g id="ghost"></g><g id="net"></g><g id="nFish"></g>
+      </svg>
+      <div id="paperVig"></div>
+      <svg id="front" class="obj" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <rect x="-300" y="1272" width="1680" height="900" fill="#12243a"/>
+        <path d="M-300 1262 L1380 1262 L1380 1272 L-300 1272 Z" fill="#2b4a68"/>
+        <g stroke="#1f3a56" stroke-width="3" fill="none"><path d="M0 1560 Q300 1540 540 1566 T1080 1552"/><path d="M0 1640 Q360 1660 620 1630 T1080 1646"/><path d="M0 1730 Q260 1712 520 1740 T1080 1724"/></g>
+      </svg>
+      <div id="lbDeep" class="label c lb">GO DEEPER</div>
+      <div id="lbSimon" class="label c lb">SIMON ANSWERS</div>
+      <div id="lbWord" class="label c lb">AT THY WORD</div>
+      <div id="lbPart" class="label c lb">CALL THE PARTNERS</div>
+      <div id="lbBoth" class="label c lb">BOTH BOATS FULL</div>
+      <div id="lbSink" class="label c lb warn">BEGINNING TO SINK</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  const wave = (y, a, w, ph, bot) => { let d = `M-160 ${bot} L-160 ${y}`; for(let x=-160;x<1240;x+=w) d += ` q ${w/4} ${-a} ${w/2} 0 t ${w/2} 0`; return d + ` L1240 ${bot} Z`; };
+  // boat: hull waterline at (0,0), bow to the right
+  function boat(g, hull, plank, sail){
+    const b = mk("g", {filter:"url(#cut)"}, g);
+    mk("rect", {x:-26, y:-292, width:15, height:230, rx:5, fill:plank}, b);
+    mk("path", {d:"M-6 -286 Q96 -210 112 -104 L-6 -104 Z", fill:sail}, b);
+    mk("path", {d:"M-36 -268 Q-96 -190 -104 -112 L-36 -112 Z", fill:sail, opacity:.88}, b);
+    return b;
+  }
+  function hullOf(g, hull, plank){ const b = mk("g", {filter:"url(#cut)"}, g);
+    mk("path", {d:"M-196 -78 Q-60 -58 60 -62 Q150 -66 214 -104 Q196 10 116 52 L-122 52 Q-180 10 -196 -78 Z", fill:hull}, b);
+    mk("path", {d:"M-190 -52 Q-60 -34 60 -38 Q150 -42 206 -74 L200 -52 Q150 -20 60 -16 Q-60 -12 -184 -30 Z", fill:plank}, b); }
+  // net: rope mesh bag hanging from (0,0), 340 wide and 260 deep
+  function net(g, col, cls){
+    const c = mk("g", {"clip-path":"url(#bagH)"}, g);
+    for(let i=-9;i<=9;i++){ mk("path", {class:cls, d:`M${i*42} -10 Q${i*42+70} 130 ${i*42+190} 290`, stroke:col, "stroke-width":5, fill:"none"}, c); mk("path", {class:cls, d:`M${i*42} -10 Q${i*42-70} 130 ${i*42-190} 290`, stroke:col, "stroke-width":5, fill:"none"}, c); }
+    mk("path", {class:"rim", d:"M-170 0 L170 0 Q190 150 90 240 Q0 290 -90 240 Q-190 150 -170 0 Z", fill:"none", stroke:col, "stroke-width":10, "stroke-linejoin":"round"}, g);
+    for(let i=0;i<6;i++) mk("circle", {cx:-160 + i*64, cy:0, r:12, fill:"#c98a4a"}, g);
+  }
+  const FC = ["#d9825a","#e0b04e","#c9c2b0","#8fb0a8","#d9735a"];
+  function fish(g, i, s){ const f = mk("g", {transform:`scale(${s*(i%2 ? -1 : 1)} ${s}) rotate(${(i*29)%36 - 18})`, filter:"url(#cutS)"}, g), c = FC[i%5];
+    mk("path", {d:"M-34 0 L-66 -24 L-58 0 L-66 24 Z", fill:c}, f); mk("path", {d:"M-42 0 Q-6 -34 46 -4 Q52 0 46 5 Q-6 34 -42 0 Z", fill:c}, f);
+    mk("path", {d:"M-14 -14 Q2 0 -14 14 M4 -15 Q18 0 4 15", stroke:"#5a3a24", "stroke-width":3, fill:"none", opacity:.45}, f); mk("circle", {cx:32, cy:-4, r:4, fill:"#22160c"}, f); }
+  const at = (parent, x, y, attrs) => mk("g", attrs, mk("g", {transform:`translate(${x} ${y})`}, parent));
+  // spots inside a bag, bottom up
+  const SP = [[0,222],[-62,206],[62,206],[-108,160],[0,170],[108,160],[-56,142],[56,140],[-122,104],[122,100],[0,112],[-66,78],[66,74],[-124,48],[124,44],[0,50]];
+
+  // hook (night)
+  $("hMoonW").setAttribute("transform", "translate(170 760)");
+  mk("path", {d:wave(850, 16, 260, 0, 1320), fill:"#1f4468", filter:"url(#cut)"}, $("hBack"));
+  mk("path", {d:wave(1010, 14, 320, 0, 1320), fill:"#193a5a"}, $("hBack")); mk("path", {d:wave(1150, 12, 280, 0, 1320), fill:"#132e4a"}, $("hBack"));
+  const hb = mk("g", {id:"hbIn"}, mk("g", {transform:"translate(560 850) scale(.72)"}, $("hBoat"))); boat(hb, "#8a5a36", "#a8743c", "#e8dcc0"); hullOf(hb, "#7a4a2a", "#c08a50");
+  mk("path", {id:"hWv", d:wave(872, 14, 220, 0, 930), fill:"#27557e", opacity:.95}, $("hFront"));
+  const hn = at($("hNet"), 540, 968, {id:"hnIn"}); mk("path", {d:"M-170 0 L-60 -96 M170 0 L90 -96", stroke:"#e3bb5c", "stroke-width":7}, hn); net(hn, "#e3bb5c", "hm");
+  SP.forEach((p, i) => fish(at($("hFish"), 540 + p[0], 968 + p[1], {class:"hf", id:"hf"+i}), i, .95));
+
+  // story: sun, sea in layers, a shore shelf that falls away to deep water
+  const su = $("sun"), sg = mk("g", {transform:"translate(840 700)"}, su), si = mk("g", {id:"sunIn", filter:"url(#cut)"}, sg);
+  for(let i=0;i<12;i++) mk("path", {d:"M-13 -84 L0 -126 L13 -84 Z", fill:"#e0b04e", transform:`rotate(${i*30})`}, si); mk("circle", {r:74, fill:"url(#moonG)"}, si);
+  const D = $("deep");
+  mk("path", {d:wave(880, 16, 260, 0, 1320), fill:"#8fb8c4", filter:"url(#cut)"}, D);
+  mk("path", {id:"dp1", d:wave(990, 14, 320, 0, 1320), fill:"#5f93a8", filter:"url(#cut)"}, D);
+  mk("path", {id:"dp2", d:wave(1100, 12, 280, 0, 1320), fill:"#3d7089", filter:"url(#cut)"}, D);
+  mk("path", {id:"dp3", d:wave(1200, 10, 300, 0, 1320), fill:"#28536e", filter:"url(#cut)"}, D);
+  mk("path", {id:"shore", d:"M-160 1320 L-160 872 L60 890 Q250 930 330 1060 Q390 1180 520 1290 L520 1320 Z", fill:"#d2ab74", filter:"url(#cut)"}, D);
+  [["boatA",0,0],["boatB",0,0]].forEach((q, n) => {
+    const g = mk("g", {id:q[0]+"In"}, mk("g", {transform:`translate(${n ? 800 : 280} 880)`}, $(q[0])));
+    boat(g, "", n ? "#8a5a36" : "#7a4a2a", n ? "#d9825a" : "#f4ead2");
+    for(let i=0;i<11;i++){ const r = i < 6 ? 0 : 1, x = r ? -90 + (i-6)*52 : -140 + i*54, y = r ? -112 - (i%2)*10 : -78 - (i%2)*8; fish(at(g, x, y, {class:n ? "fb" : "fa", id:(n ? "fb" : "fa")+i}), i + n*3, .86); }
+    hullOf(g, n ? "#6b4a5a" : "#8a4a2c", n ? "#9a7488" : "#c98a4a");
+    if(!n){ const c = mk("g", {id:"cloth"}, mk("g", {transform:"translate(160 120) scale(.75)"}, g)); mk("path", {d:"M-18 -300 L-18 -420", stroke:"#7a4a2a", "stroke-width":9, "stroke-linecap":"round"}, c); mk("path", {id:"flag", d:"M-14 -418 Q40 -440 84 -414 Q104 -404 120 -412 L112 -346 Q80 -340 56 -352 Q20 -366 -14 -350 Z", fill:"#c0452e", filter:"url(#cut)"}, c); }
+  });
+  mk("path", {id:"sWv", d:wave(906, 14, 220, 0, 968), fill:"#a5c9d0", filter:"url(#cut)", opacity:0}, $("seaF"));
+  mk("path", {id:"ghP", d:"M370 980 L710 980 Q730 1130 630 1220 Q540 1270 450 1220 Q350 1130 370 980 Z", fill:"none", stroke:"#f4ead2", "stroke-width":7, "stroke-dasharray":"18 14"}, $("ghost"));
+  mk("path", {id:"ghA", d:"M540 1040 L540 1160 M500 1122 L540 1164 L580 1122", fill:"none", stroke:"#f4ead2", "stroke-width":12, "stroke-linecap":"round", "stroke-linejoin":"round"}, $("ghost"));
+  const n = at($("net"), 540, 980, {id:"netIn"}); mk("path", {id:"ropes", d:"M-170 0 L-70 -110 M170 0 L90 -110", stroke:"#6e4810", "stroke-width":7}, n); net(n, "#f1dcae", "sm");
+  SP.forEach((p, i) => fish(at($("nFish"), 540 + p[0], 980 + p[1], {class:"nf", id:"nf"+i}), i, .95));
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper, IR = {immediateRender:false};
+  T.night = at("night"); T.caught = at("caught"); T.nothing = at("nothing"); T.then = at("then"); T.net0 = at("net"); T.starts = at("starts"); T.brk = at("breaking");
+  T.jesus = at("Jesus"); T.go = at("go deeper"); T.deeper = at("deeper"); T.let1 = at("let down"); T.nets = at("nets");
+  T.simon = at("Simon"); T.never = at("nevertheless"); T.thy = at("thy"); T.let2 = at("let down", {from:T.never}); T.netE = K.end("net", {from:T.never});
+  T.they = at("They wave"); T.wave = at("wave"); T.part = at("partners"); T.both = at("both"); T.boats = at("boats"); T.fill = at("fill"); T.begin = at("begin"); T.sink = at("sink");
+  const swap = (a, b, t) => { if(a) K.hide(tl, a, t - .18, {}, .16); K.show(tl, b, t, {y:14}, .28); };
+  K.camera(tl, [[0, T.jesus, 1, 1.04], [T.jesus, T.simon, 1.0, 1.04, 0, -6], [T.simon, T.they, 1.0, 1.06, 0, -12], [T.they, P + .6, 1.0, 1.04, 0, -8]]);
+
+  // HOOK: a night boat, an empty net; the moon crosses; then fish pour in and the net snaps
+  tl.fromTo("#hookSea", {opacity:0}, {opacity:1, duration:.25}, 0);
+  tl.fromTo("#hMoon", {x:0, y:40}, {x:760, y:0, duration:T.then, ease:"sine.inOut"}, 0);
+  tl.fromTo("#hWv", {x:0}, {x:-110, duration:T.jesus, ease:"none"}, 0);
+  tl.fromTo("#hbIn", {rotation:-3, transformOrigin:"50% 90%"}, {rotation:3, duration:.7, yoyo:true, repeat:5, ease:"sine.inOut"}, 0);
+  tl.fromTo("#hnIn", {y:-60, scaleY:.6, transformOrigin:"50% 0%"}, {y:0, scaleY:1, duration:.6, ease:K.E}, .05);
+  tl.to("#hnIn", {rotation:5, transformOrigin:"50% 0%", duration:.2, yoyo:true, repeat:3, ease:"sine.inOut"}, T.caught);
+  for(let i=0;i<16;i++) tl.fromTo("#hf"+i, {opacity:0, x:(i%2 ? 1 : -1)*(420 + (i*31)%120), y:120 - (i*47)%200}, Object.assign({opacity:1, x:0, y:0, duration:.32, ease:"power2.out"}, IR), T.then - .1 + i*.04);
+  tl.to("#hnIn", {scaleX:1.1, scaleY:1.06, transformOrigin:"50% 0%", duration:.3, ease:"power2.out"}, T.net0);
+  tl.to("#hnIn .hm:nth-child(3n)", {attr:{"stroke-dasharray":"70 46"}, opacity:.5, duration:.15, stagger:.03}, T.starts);
+  tl.to("#hnIn .rim", {attr:{"stroke-dasharray":"150 60"}, stroke:"#d9735a", duration:.15}, T.brk);
+  [0,1,2,3,5,8,9].forEach((i, k) => tl.to("#hf"+i, {x:(k%2 ? 1 : -1)*(110 + k*34), y:70 + (k*29)%60, rotation:(k%2 ? 1 : -1)*50, duration:.6, ease:"power2.out"}, T.brk + .05 + k*.04));
+  tl.to("#hookSea", {x:7, duration:.05, yoyo:true, repeat:5}, T.brk);
+
+  // navy -> warm paper: morning, a boat near the shore
+  const s0 = T.jesus - .15;
+  tl.to("#hook", {opacity:0, duration:.25}, s0 - .1);
+  tl.to("#hookSea", {opacity:0, duration:.35}, s0);
+  tl.to("#paperBg,#paperVig", {opacity:1, duration:.4, ease:"none"}, s0);
+  tl.to("#front", {opacity:1, duration:.4}, s0);
+  tl.to("#header", {color:"#7a5418", opacity:1, duration:.4}, s0); tl.to("#header span", {backgroundColor:"#9c7a2f", duration:.4}, s0); tl.to("#mark", {color:"rgba(74,46,24,.62)", duration:.4}, s0);
+  tl.to(".beam", {opacity:0, duration:.4}, s0); tl.to("#vignette", {opacity:.25, duration:.4}, s0);
+  K.show(tl, "#sea", s0 + .05, {y:120}, .45); tl.fromTo("#sWv", {opacity:0}, Object.assign({opacity:1, duration:.3}, IR), s0 + .2);
+  tl.fromTo("#sWv", {x:0}, Object.assign({x:-140, duration:P + .6 - s0, ease:"none"}, IR), s0);
+  tl.set("#boatA", {opacity:1}, s0 + .15); tl.fromTo("#boatAIn", {x:-420}, Object.assign({x:-90, duration:.6, ease:K.E}, IR), s0 + .15);
+  // GO DEEPER: the boat leaves the shelf, darker layers rise, a dashed net points down
+  swap(null, "#lbDeep", T.go);
+  tl.to("#boatAIn", {x:260, duration:1.1, ease:"power2.inOut"}, T.go);
+  tl.to("#shore", {x:-190, duration:1.1, ease:"power2.inOut"}, T.go);
+  tl.fromTo("#dp1,#dp2,#dp3", {y:50}, Object.assign({y:0, duration:.7, stagger:.12, ease:"back.out(1.6)"}, IR), T.go);
+  tl.fromTo("#ghost", {opacity:0, y:-90}, Object.assign({opacity:1, y:0, duration:.45, ease:K.E}, IR), T.let1);
+  tl.to("#ghA", {y:22, duration:.25, yoyo:true, repeat:5, ease:"sine.inOut"}, T.nets);
+
+  // SIMON ANSWERS: the sun climbs, the boat rocks; AT THY WORD the net goes down
+  swap("#lbDeep", "#lbSimon", T.simon);
+  tl.set("#sun", {opacity:1}, T.simon); tl.fromTo("#sunIn", {y:230, rotation:-40}, Object.assign({y:0, rotation:0, duration:1.1, ease:"power2.out"}, IR), T.simon);
+  tl.to("#sunIn", {rotation:60, duration:5, ease:"none"}, T.simon + 1.15);
+  tl.to("#boatAIn", {rotation:-4, transformOrigin:"50% 90%", duration:.35, yoyo:true, repeat:3, ease:"sine.inOut"}, T.simon);
+  swap("#lbSimon", "#lbWord", T.never);
+  tl.set("#net", {opacity:1}, T.never); tl.fromTo("#netIn", {y:-110, scaleY:.12, transformOrigin:"50% 0%"}, Object.assign({y:-84, scaleY:.2, duration:.4, ease:"back.out(2)"}, IR), T.never);
+  tl.to("#netIn", {y:0, scaleY:1, transformOrigin:"50% 0%", duration:.8, ease:"power2.inOut"}, T.thy + .55);
+  tl.to("#ghost", {opacity:0, duration:.25}, T.let2 + .2);
+  for(let i=0;i<16;i++) tl.fromTo("#nf"+i, {opacity:0, x:(i%2 ? 1 : -1)*(460 + (i*31)%120), y:80 - (i*47)%160}, Object.assign({opacity:1, x:0, y:0, duration:.42, ease:"power2.out"}, IR), T.netE - .25 + i*.075);
+  tl.to("#netIn", {scaleX:1.08, duration:.5, transformOrigin:"50% 0%", ease:"power2.out"}, T.netE + .4);
+
+  // CALL THE PARTNERS: a red cloth waves, the second boat comes in
+  swap("#lbWord", "#lbPart", T.they);
+  K.hide(tl, "#sun", T.they - .1, {y:-40}, .3);
+  tl.to("#boatAIn", {x:0, rotation:0, duration:.7, ease:"power2.inOut"}, T.they - .15);
+  tl.fromTo("#cloth", {opacity:0, y:60}, Object.assign({opacity:1, y:0, duration:.25, ease:"back.out(2)"}, IR), T.they);
+  tl.fromTo("#cloth", {rotation:-14}, Object.assign({rotation:16, svgOrigin:"-18 -300", duration:.16, yoyo:true, repeat:9, ease:"sine.inOut"}, IR), T.wave);
+  tl.set("#boatB", {opacity:1}, T.part - .3); tl.fromTo("#boatBIn", {x:520}, Object.assign({x:0, duration:.75, ease:K.E}, IR), T.part - .3);
+  tl.set("#ropes", {attr:{d:"M-170 0 L-180 -96 M170 0 L190 -96"}}, T.they + .3);
+
+  // BOTH BOATS FULL: fish go from the net into both boats
+  swap("#lbPart", "#lbBoth", T.both);
+  for(let i=0;i<11;i++) ["a","b"].forEach((b, n) => { const t = T.both + i*.115 + n*.05;
+    tl.fromTo("#f"+b+i, {opacity:0, x:n ? -150 : 150, y:-130, rotation:n ? -70 : 70}, Object.assign({opacity:1, x:0, y:0, rotation:0, duration:.3, ease:"power2.in"}, IR), t); });
+  for(let i=0;i<16;i++) tl.to("#nf"+(15-i), {opacity:0, y:-150, duration:.25, ease:"power2.in"}, T.both - .05 + i*.075);
+  tl.to("#netIn", {scaleY:.5, scaleX:.9, transformOrigin:"50% 0%", duration:1.1, ease:"power1.in"}, T.both + .1);
+
+  // BEGINNING TO SINK: both hulls settle low and tilt
+  swap("#lbBoth", "#lbSink", T.begin);
+  tl.to("#boatAIn", {y:62, rotation:-5, transformOrigin:"50% 80%", duration:P + .3 - T.fill, ease:"power1.in"}, T.fill);
+  tl.to("#boatBIn", {y:66, rotation:5, transformOrigin:"50% 80%", duration:P + .3 - T.fill, ease:"power1.in"}, T.fill);
+  tl.to("#sWv", {y:-14, duration:.8, ease:"sine.inOut"}, T.begin);
+});

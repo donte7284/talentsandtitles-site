@@ -155,10 +155,14 @@ Added by each weekly run (step a2). Skip = % who swiped away in the first 3 s; w
 | 25 | Dec 13 | 31.2 s | 406 | 6.5 s | 61% | 0 | 0 |
 | 26 | Dec 14 | 37.5 s | 24 | 6.9 s | 64% | 0 | 0 |
 | 27 | Dec 16 | 32.9 s | 47 | 4.2 s | 57% | 0 | 0 |
-| 28 | Dec 18 | 22.7 s | 66 | 5.1 s | 58% | 0 | 0 |
+| 28 | Dec 18 | 22.7 s | 99 | 5.6 s | 57% | 0 | 0 |
+| 29 | Dec 20 | 24.6 s | 46 | 4.0 s | 49% | 0 | 0 |
+| 30 | Dec 21 | 24.2 s | 64 | 6.2 s | 62% | 0 | 13 |
+| 31 | Dec 23 | 20.6 s | 63 | 5.6 s | 65% | 0 | 0 |
+| 32 | Dec 25 | 20.4 s | 136 | 7.0 s | 45% | 0 | 0 |
 
 No. 24-27 (Dec 11-16) were made before the growth rules; they are the "before" batch to compare No. 28 onward against.
-No. 24 shows only 6 views and no skip rate (Metricool, Dec 19); likely a delivery or data problem, so leave it out of comparisons. No. 28 had one day of data when measured (Dec 19 run); re-read it next week.
+No. 24 shows only 6 views and no skip rate (Metricool, Dec 19); likely a delivery or data problem, so leave it out of comparisons. No. 28 was re-read in the Dec 26 run. No. 32 had one day of data then; re-read it next week. Dec 26 reading of No. 28-32: the hook that shows one concrete thing going wrong (No. 32, "One swing, and a tool that isn't his sinks in the river.") skips least at 45%; the abstract principle (No. 31, "The small job decides whether you ever get the big one.") skips most at 65%. Open on an object and an event, not a rule.
 
 ## Story backlog
 Roughly one Book of Mormon story in every four. References checked against `scripture/`.
@@ -174,6 +178,10 @@ Roughly one Book of Mormon story in every four. References checked against `scri
 | A multitude of counsellors | Proverbs 15:22 | "Without counsel purposes are disappointed: but in the multitude of counsellors they are established." Get advisers before you launch. |
 | **King Benjamin's own hands** (BoM) | Mosiah 2:14 | "I, myself, have labored with mine own hands that I might serve you," so the people "should not be laden with taxes." Lead by doing the work. |
 | Iron sharpeneth iron | Proverbs 27:17 | "Iron sharpeneth iron; so a man sharpeneth the countenance of his friend." Keep people around who sharpen you. |
+| Isaac digs again | Genesis 26:15-22 | The Philistines had stopped his father's wells with earth. Isaac digs them again; herdmen strive over two new wells, so he digs another, and they strive not. Rehoboth: "now the LORD hath made room for us." Dig the next well instead of fighting over the last one. |
+| **The title of liberty** (BoM) | Alma 46:11-13 | Moroni rends his coat, writes on a piece of it what they are defending, and fastens it on the end of a pole. Write down what you're building for and put it where people can see it. |
+| One more year for the fig tree | Luke 13:6-9 | Three years, no fruit: "cut it down." The dresser asks for this year also, "till I shall dig about it, and dung it." Give it one more season of real work, with a deadline. |
+| Two are better than one | Ecclesiastes 4:9-12 | "If they fall, the one will lift up his fellow"; "a threefold cord is not quickly broken." Don't build alone. |
 Add new ideas at the bottom; mark a story done by moving it to the episode log.
 
 **Keep the backlog stocked (every weekly run):** before writing narrations, if fewer than eight stories would remain after this run's four, add new ones to the bottom until at least eight remain: stories that fit the series (a concrete action a builder can learn from), every reference checked with `verse.py`, about one in four from the Book of Mormon, no story already in the episode log. Name the added stories in the report.
