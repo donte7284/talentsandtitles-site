@@ -164,25 +164,30 @@ Added by each weekly run (step a2). Skip = % who swiped away in the first 3 s; w
 | 29 | Dec 20 | 24.6 s | 46 | 4.0 s | 49% | 0 | 0 |
 | 30 | Dec 21 | 24.2 s | 64 | 6.2 s | 62% | 0 | 13 |
 | 31 | Dec 23 | 20.6 s | 63 | 5.6 s | 65% | 0 | 0 |
-| 32 | Dec 25 | 20.4 s | 136 | 7.0 s | 45% | 0 | 0 |
+| 32 | Dec 25 | 20.4 s | 138 | 7.0 s | 46% | 0 | 0 |
+| 33 | Dec 27 | 22.2 s | 36 | 4.2 s | 78% | 0 | 0 |
+| 34 | Dec 28 | 23.4 s | 48 | 4.7 s | 62% | 0 | 0 |
+| 35 | Dec 30 | 24.9 s | 14 | 4.7 s | 62% | 0 | 0 |
+| 36 | Jan 1 | 21.6 s | 5 | 11.4 s | 33% | 0 | 0 |
 
 No. 24-27 (Dec 11-16) were made before the growth rules; they are the "before" batch to compare No. 28 onward against.
 No. 24 shows only 6 views and no skip rate (Metricool, Dec 19); likely a delivery or data problem, so leave it out of comparisons. No. 28 was re-read in the Dec 26 run. No. 32 had one day of data then; re-read it next week. Dec 26 reading of No. 28-32: the hook that shows one concrete thing going wrong (No. 32, "One swing, and a tool that isn't his sinks in the river.") skips least at 45%; the abstract principle (No. 31, "The small job decides whether you ever get the big one.") skips most at 65%. Open on an object and an event, not a rule.
+Jan 2 reading: No. 32 was re-read (46%, still the best hook with real views). Worst is No. 33 at 78% ("The same hands that lay the first stone are promised the last one."): a promise stated in the abstract, with nothing going wrong. No. 35 (14 views) and No. 36 (5 views, one day old) are too small to judge; re-read both next week. Views since Dec 27 are low (5-48 a reel).
 
 ## Story backlog
 Roughly one Book of Mormon story in every four. References checked against `scripture/`.
 
 | Story | Reference | The builder's turn (draft angle) |
 |---|---|---|
-| In all labour there is profit | Proverbs 14:23 | "In all labour there is profit: but the talk of the lips tendeth only to penury." Do the work, not the talk. |
-| The wise builder of the house | Proverbs 14:1 | "Every wise woman buildeth her house: but the foolish plucketh it down with her hands." The same hands build or tear down. |
-| A multitude of counsellors | Proverbs 15:22 | "Without counsel purposes are disappointed: but in the multitude of counsellors they are established." Get advisers before you launch. |
-| **King Benjamin's own hands** (BoM) | Mosiah 2:14 | "I, myself, have labored with mine own hands that I might serve you," so the people "should not be laden with taxes." Lead by doing the work. |
 | Iron sharpeneth iron | Proverbs 27:17 | "Iron sharpeneth iron; so a man sharpeneth the countenance of his friend." Keep people around who sharpen you. |
 | Isaac digs again | Genesis 26:15-22 | The Philistines had stopped his father's wells with earth. Isaac digs them again; herdmen strive over two new wells, so he digs another, and they strive not. Rehoboth: "now the LORD hath made room for us." Dig the next well instead of fighting over the last one. |
 | **The title of liberty** (BoM) | Alma 46:11-13 | Moroni rends his coat, writes on a piece of it what they are defending, and fastens it on the end of a pole. Write down what you're building for and put it where people can see it. |
 | One more year for the fig tree | Luke 13:6-9 | Three years, no fruit: "cut it down." The dresser asks for this year also, "till I shall dig about it, and dung it." Give it one more season of real work, with a deadline. |
 | Two are better than one | Ecclesiastes 4:9-12 | "If they fall, the one will lift up his fellow"; "a threefold cord is not quickly broken." Don't build alone. |
+| The bag with holes | Haggai 1:5-8 | "He that earneth wages earneth wages to put it into a bag with holes." "Consider your ways. Go up to the mountain, and bring wood, and build the house." Find the leak, then build what matters. |
+| Go again seven times | 1 Kings 18:41-45 | The servant looks toward the sea and there is nothing. Elijah: "Go again seven times." At the seventh, a little cloud like a man's hand, then a great rain. Check again. |
+| **Nephi works the timbers** (BoM) | 1 Nephi 18:1-4 | The Lord shows him "from time to time" how to work the timbers; he goes into the mount oft. When it's finished, his brethren see that it is good. You get the next step, not the whole plan. |
+| Around the wall | Joshua 6:3-20 | Once a day for six days, seven times on the seventh, then the shout and the wall falls down flat. Keep going round before anything moves. |
 Add new ideas at the bottom; mark a story done by moving it to the episode log.
 
 **Keep the backlog stocked (every weekly run):** before writing narrations, if fewer than eight stories would remain after this run's four, add new ones to the bottom until at least eight remain: stories that fit the series (a concrete action a builder can learn from), every reference checked with `verse.py`, about one in four from the Book of Mormon, no story already in the episode log. Name the added stories in the report.
