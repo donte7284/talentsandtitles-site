@@ -1,0 +1,236 @@
+<!-- @config -->
+{"no":40,
+ "hook_html":"All day he talks<br>about the work.<br><em>His purse is empty.</em>",
+ "turn_at":"Say less","turn_html":"Say less. <em>Dig today.</em>","turn_size":112,"turn_hl":"Dig today",
+ "question_at":"Comment","question":"",
+ "ref":"PROVERBS 14 : 23","send":"Comment DIG if you're starting now.","send_at":"Comment"}
+<!-- @css -->
+/* ink wash (styles/build_fix.py ink_wash, as in ep36): rice paper, sumi ink, red and gold accents */
+#inkbg,#capband{position:absolute;inset:0;pointer-events:none}
+#inkbg{clip-path:circle(0px at 540px 1000px)}
+#inkbg canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+#capband{opacity:0}
+#hook{z-index:3;top:246px}
+#hook .big{font-size:88px}
+#hook .big em{font-style:normal;color:#e3bb5c}
+.label{color:#1b1b1d;font-size:36px}
+.label.warn{color:#b2452d}
+.lb{opacity:0;top:470px}
+#hkPurse,.hb,#grd,#hole,#spade,#purseF,.pc,.clod,.jb,.jc,#rowsF,.rc,.tb,#purseE,#strike{opacity:0}
+<!-- @html -->
+      <svg id="scene" class="obj" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs>
+          <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.4"/></filter>
+        </defs>
+        <g id="hkTalk"></g><g id="hkPurse"></g>
+        <g id="grd"></g>
+        <g id="hole"></g><g id="clods"></g><g id="purseF"></g><g id="pcoins"></g><g id="spade"></g>
+        <g id="jobs"></g>
+        <g id="rowsF"></g><g id="rcoins"></g>
+        <g id="talk2"></g><g id="purseE"></g><g id="strike"></g>
+      </svg>
+      <div id="lbDig" class="label c lb">THE ONE WHO DIGS</div>
+      <div id="lbAll" class="label c lb">ALL LABOUR · PROFIT</div>
+      <div id="lbSome" class="label c lb warn">NOT SOME</div>
+      <div id="lbAll2" class="label c lb">ALL OF IT</div>
+      <div id="lbRow" class="label c lb">EVERY ROW PAYS</div>
+      <div id="lbTalk" class="label c lb warn">TALK PAYS NOTHING</div>
+      <div id="lbPoor" class="label c lb warn">ONLY TALK · POOR</div>
+<!-- @js -->
+(function(){
+  const NS = "http://www.w3.org/2000/svg", INK = "#141416", RED = "#c4583f", GOLD = "#e3bb5c", GHI = "#fff3c9";
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for(const k in attrs) el.setAttribute(k, attrs[k]); if(parent) parent.appendChild(el); return el; };
+  const $ = id => document.getElementById(id);
+  let seed = 40; const rng = () => (seed = (seed*16807) % 2147483647, (seed-1)/2147483646);
+  /* --- ink-wash paper: port of the ink_wash shader (value-noise fbm ridges, wet wash, dry brush, mist), drawn once --- */
+  const h = (x,y) => { const s = Math.sin(x*127.1 + y*311.7)*43758.5453; return s - Math.floor(s); };
+  const n2 = (x,y) => { const ix=Math.floor(x), iy=Math.floor(y); let fx=x-ix, fy=y-iy; fx=fx*fx*(3-2*fx); fy=fy*fy*(3-2*fy);
+    const a=h(ix,iy), b=h(ix+1,iy), c=h(ix,iy+1), d=h(ix+1,iy+1); return a+(b-a)*fx + (c-a)*fy + (a-b-c+d)*fx*fy; };
+  const fbm = (x,y,o) => { let s=0, a=.5; for(let i=0;i<(o||5);i++){ s+=a*n2(x,y); x=x*2.03+1.7; y=y*2.03+9.2; a*=.5; } return s; };
+  const ridge = (x,sd,sh) => Math.pow(Math.abs(Math.sin(x*1.3+sd)),sh)*.55 + fbm(x*2.2,sd,4)*.55 + Math.pow(Math.abs(Math.sin(x*3.1+sd*2)),sh*1.4)*.18;
+  const W = 270, H = 480, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const X = cv.getContext("2d"), img = X.createImageData(W, H), px = img.data;
+  const tops = [0,1,2].map(L => { const r = []; for(let i=0;i<W;i++){ const x = (i/W)*.5625*(1.1+L*.4) + L*3.7; r.push(.468 + ridge(x, L*5.3+1, 2+L)*(.07+L*.018) - L*.012); } return r; });
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){
+    const u = i/W*.5625, y = 1 - j/H;
+    let pr = .965 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pg = .925 - fbm(u*30, y*20, 3)*.025 - fbm(u*14, y*14, 4)*.05, pb = .845 - fbm(u*14+3, y*14, 3)*.05;
+    let ink = 0;
+    for(let L=0;L<3;L++){
+      const x = u*(1.1+L*.4) + L*3.7, top = tops[L][i], d = top - y;
+      if(d <= -.004) continue;
+      const edge = Math.min(1, (d+.004)/.008);
+      const wet = fbm(x*4, y*3+L, 4);
+      const body = Math.exp(-d*(34-L*7))*(.75+.4*wet);
+      let dens = (.10+L*.08)*edge*Math.min(1, body);
+      dens *= 1 - .4 + .4*(.55+.9*fbm(x*30, y*90, 3));
+      const m = .474 - y; dens *= 1 - .85*Math.max(0, Math.min(1, 1 - Math.abs(m - .02)/.03));
+      ink = ink + (1-ink)*dens;
+    }
+    const k = (j*W+i)*4;
+    px[k] = 255*(pr*(1-ink) + .07*ink); px[k+1] = 255*(pg*(1-ink) + .07*ink); px[k+2] = 255*(pb*(1-ink) + .08*ink); px[k+3] = 255;
+  }
+  X.putImageData(img, 0, 0);
+  const big = document.createElement("canvas"); big.width = 1080; big.height = 1920; const B = big.getContext("2d");
+  B.imageSmoothingEnabled = true; B.drawImage(cv, 0, 0, 1080, 1920);
+  for(let i=0;i<5200;i++){ B.fillStyle = `rgba(110,88,56,${(rng()*.06).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 2+rng()*34, 1); }
+  for(let i=0;i<1600;i++){ B.fillStyle = `rgba(255,255,255,${(rng()*.18).toFixed(3)})`; B.fillRect(rng()*1080, rng()*1920, 1, 1+rng()*3); }
+  const vg = B.createRadialGradient(540, 860, 520, 540, 860, 1250); vg.addColorStop(0, "rgba(90,70,40,0)"); vg.addColorStop(1, "rgba(90,70,40,.20)");
+  B.fillStyle = vg; B.fillRect(0, 0, 1080, 1920);
+  const bgWrap = document.createElement("div"); bgWrap.id = "inkbg"; bgWrap.appendChild(big);
+  const stage = $("stage"); stage.parentNode.insertBefore(bgWrap, stage);
+
+  /* --- sumi band behind the captions (keeps cream captions readable on paper) --- */
+  const band = document.createElement("canvas"); band.width = 1080; band.height = 1920; const C = band.getContext("2d");
+  C.fillStyle = "rgba(20,20,22,.86)"; C.beginPath();
+  for(let x=-20;x<=1100;x+=20) C.lineTo(x, 1300 + Math.sin(x*.013)*7 + Math.sin(x*.047+1)*4);
+  for(let x=1100;x>=-20;x-=20) C.lineTo(x, 1508 + Math.sin(x*.011+2)*8 + Math.sin(x*.053)*4);
+  C.closePath(); C.fill();
+  for(let i=0;i<220;i++){ const y = 1290 + rng()*228, x0 = -40 + rng()*300, len = 700 + rng()*500; C.strokeStyle = `rgba(20,20,22,${(.10+rng()*.22).toFixed(3)})`; C.lineWidth = 1 + rng()*3.5; C.beginPath(); C.moveTo(x0, y); C.lineTo(x0+len, y + (rng()-.5)*6); C.stroke(); }
+  const bw = document.createElement("div"); bw.id = "capband"; bw.appendChild(band); stage.parentNode.insertBefore(bw, stage.nextSibling);
+
+  /* --- brush helpers --- */
+  function taper(pts, w){ // filled stroke that swells in the middle, like the style's brush helper
+    const L = [], R = [];
+    for(let i=0;i<pts.length;i++){
+      const a = pts[Math.max(0,i-1)], b = pts[Math.min(pts.length-1,i+1)], dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx,dy)||1;
+      const u = i/(pts.length-1), ww = w*(.15 + .85*Math.sin(u*Math.PI)) * (.85 + .3*h(i, w));
+      L.push([pts[i][0] - dy/l*ww/2, pts[i][1] + dx/l*ww/2]); R.push([pts[i][0] + dy/l*ww/2, pts[i][1] - dx/l*ww/2]);
+    }
+    return "M" + L.map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " L" + R.reverse().map(p => p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L") + " Z";
+  }
+
+  /* --- objects --- */
+  const inner = (parent, x, y, s, attrs) => mk("g", attrs||{}, mk("g", {transform:`translate(${x} ${y}) scale(${s})`}, parent));
+  function bubble(g, col, hi, flip){ // brushed speech bubble with three scribbled lines, centre (0,0)
+    mk("path", {d:`M-150 -70 Q-140 -108 0 -112 Q146 -108 152 -60 Q160 20 130 50 Q80 74 ${flip ? 60 : -20} 72 L${flip ? 104 : -98} 128 L${flip ? 6 : -76} 70 Q-140 60 -152 10 Q-160 -40 -150 -70 Z`, fill:col, filter:"url(#rough)"}, g);
+    [[-96,-58,96],[-104,-18,70],[-90,22,40]].forEach((l, i) => { const p = []; for(let k=0;k<=12;k++) p.push([l[0] + (l[2]-l[0])*k/12, l[1] + Math.sin(k*1.9+i)*6]); mk("path", {d:taper(p, 13), fill:hi}, g); });
+  }
+  const coin = (g, col, face) => { mk("ellipse", {cx:3, cy:5, rx:31, ry:31, fill:INK, opacity:.35}, g); mk("circle", {r:30, fill:face, stroke:col, "stroke-width":6, filter:"url(#rough)"}, g); mk("circle", {r:17, fill:"none", stroke:col, "stroke-width":4, opacity:.8}, g); };
+  function purseFull(g, col, hi){ // tied bag standing on (0,0)
+    mk("path", {d:"M-46 -190 Q-150 -130 -140 -40 Q-130 4 0 4 Q130 4 140 -40 Q150 -130 46 -190 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:"M-58 -196 Q-90 -250 -60 -262 Q-20 -236 0 -262 Q24 -236 62 -262 Q88 -246 58 -196 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:taper([[-70,-194],[0,-186],[70,-194]], 30), fill:RED}, g);
+    mk("path", {d:taper([[-86,-110],[-96,-70],[-80,-30]], 12) + taper([[30,-150],[56,-100],[58,-50]], 9), fill:hi, opacity:.55}, g);
+  }
+  function purseEmpty(g, col, hi, dark){ // the same bag turned upside down and shaken out: thin body, open mouth at the bottom (0,0), loose cords
+    mk("path", {d:"M-52 -40 Q-66 -110 -58 -180 Q-50 -232 -8 -236 Q40 -238 56 -184 Q66 -110 52 -40 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:"M-50 -52 Q-72 -26 -92 2 Q0 26 92 2 Q72 -26 50 -52 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("ellipse", {cx:0, cy:3, rx:90, ry:17, fill:dark, stroke:col, "stroke-width":6, filter:"url(#rough)"}, g);
+    mk("path", {d:taper([[-54,-46],[0,-38],[54,-46]], 14), fill:"#c4583f"}, g);
+    mk("path", {d:"M52 -44 Q92 -40 96 4 Q98 30 90 52 M52 -44 Q112 -56 124 -6 Q128 16 122 34", stroke:"#c4583f", "stroke-width":7, fill:"none", "stroke-linecap":"round"}, g);
+    mk("path", {d:taper([[-26,-200],[-34,-140],[-24,-76]], 11) + taper([[14,-214],[22,-150],[10,-80]], 9), fill:hi, opacity:.6}, g);
+  }
+  const ghost = (g, x, y, col) => mk("circle", {cx:x, cy:y, r:30, fill:"none", stroke:col, "stroke-width":6, "stroke-dasharray":"13 11"}, g);
+  function spade(g, col, hi){ // blade tip at (0,0), handle straight up
+    mk("path", {d:"M-52 -150 L52 -150 Q56 -60 0 6 Q-56 -60 -52 -150 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:taper([[0,-140],[3,-280],[0,-430]], 34), fill:col, filter:"url(#rough)"}, g); mk("rect", {x:-11, y:-430, width:22, height:290, fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:"M-60 -440 Q0 -470 60 -440 L54 -412 Q0 -430 -54 -412 Z", fill:col, filter:"url(#rough)"}, g);
+    mk("path", {d:taper([[-24,-132],[-26,-80],[-4,-24]], 10), fill:hi, opacity:.7}, g);
+  }
+  // hook (gold on navy): talk bubbles pile up over a purse that drops empty
+  [[300,790,1.0,0],[560,900,.86,1],[290,1030,.92,0],[790,760,.78,1]].forEach((b, i) => bubble(inner($("hkTalk"), b[0], b[1], b[2], {class:"hb", id:"hb"+i}), i%2 ? GHI : GOLD, "#14294c", b[3]));
+  { const g = mk("g", {transform:"translate(770 1150) scale(1.15)"}, $("hkPurse")); purseEmpty(mk("g", {id:"hkPin"}, g), GOLD, "#7a5418", "#0a1428"); ghost(g, 0, 84, GHI); }
+
+  // ground
+  const gp = []; for(let x=-60;x<=1140;x+=30) gp.push([x, 1244 + Math.sin(x*.009)*5]);
+  mk("path", {d:"M-40 1210 Q540 1190 1120 1214 L1120 1330 L-40 1330 Z", fill:INK, opacity:.16, filter:"url(#wash)"}, $("grd"));
+  mk("path", {d:taper(gp, 14), fill:INK, opacity:.9, filter:"url(#rough)"}, $("grd"));
+  for(let i=0;i<16;i++){ const x = 30 + i*68; mk("path", {d:`M${x} 1244 q-4 -16 -14 -24 M${x+4} 1244 l2 -30 M${x+8} 1244 q4 -14 14 -20`, stroke:INK, "stroke-width":4, fill:"none", opacity:.5}, $("grd")); }
+  // digging: spade, a heap that grows, a purse that gets coins
+  mk("path", {d:"M210 1240 Q330 1290 450 1240 Q420 1262 330 1266 Q240 1262 210 1240 Z", fill:INK, filter:"url(#rough)"}, $("hole"));
+  spade(mk("g", {transform:"translate(330 1262) rotate(8) scale(1.25)"}, $("spade")), INK, "#efe8d8");
+  for(let i=0;i<9;i++) { const r = i < 4 ? 0 : i < 7 ? 1 : 2, k = [0,1,2,3,0,1,2,0,1][i]; const g = inner($("clods"), 480 + k*54 + r*28, 1226 - r*36, 1, {class:"clod", id:"cl"+i}); mk("path", {d:`M-36 14 Q-42 -20 -10 -28 Q26 -32 38 -4 Q40 18 8 20 Z`, fill:i%2 ? "#2c2a28" : INK, transform:`rotate(${(i*41)%60-30})`, filter:"url(#rough)"}, g); }
+  purseFull(mk("g", {transform:"translate(860 1240) scale(1.08)"}, $("purseF")), INK, "#efe8d8");
+  for(let i=0;i<3;i++) coin(inner($("pcoins"), 800 + i*62, 912 - (i%2)*34, 1.1, {class:"pc", id:"pc"+i}), INK, GOLD);
+  // five kinds of labour, each with its coin
+  const JB = [[220,880],[540,880],[860,880],[350,1190],[700,1190]];
+  JB.forEach((p, i) => {
+    const g = inner($("jobs"), p[0], p[1], 1, {class:"jb", id:"jb"+i});
+    mk("ellipse", {cx:0, cy:6, rx:110, ry:16, fill:INK, opacity:.22, filter:"url(#wash)"}, g);
+    if(i === 0) spade(mk("g", {transform:"translate(0 6) rotate(14) scale(.5)"}, g), INK, "#efe8d8");
+    if(i === 1){ mk("path", {d:taper([[-70,0],[0,-90],[70,-180]], 30), fill:INK, filter:"url(#rough)"}, g); mk("path", {d:"M10 -212 L112 -130 L82 -94 L-20 -176 Z", fill:INK, filter:"url(#rough)"}, g); mk("path", {d:taper([[24,-196],[60,-166],[96,-138]], 8), fill:"#efe8d8", opacity:.7}, g); }
+    if(i === 2){ for(let k=0;k<7;k++){ const a = -48 + k*16; mk("path", {d:taper([[a*.5,0],[a*.3,-80],[a*1.5,-190]], 10), fill:INK}, g); for(let m=0;m<4;m++) mk("ellipse", {cx:a*(1.1+m*.13), cy:-136 - m*20, rx:7, ry:13, fill:GOLD, stroke:INK, "stroke-width":3}, g); } mk("path", {d:taper([[-34,-74],[0,-64],[34,-74]], 22), fill:RED}, g); }
+    if(i === 3){ [[-96,-62,92],[4,-62,92],[-48,-124,96]].forEach((b, k) => { mk("rect", {x:b[0], y:b[1], width:b[2], height:60, rx:9, fill:k === 2 ? "#3a3733" : INK, filter:"url(#rough)"}, g); mk("path", {d:taper([[b[0]+14,b[1]+14],[b[0]+44,b[1]+11],[b[0]+76,b[1]+14]], 7), fill:"#efe8d8", opacity:.6}, g); }); }
+    if(i === 4){ mk("path", {d:"M-34 -196 L34 -196 L28 -168 Q76 -130 70 -70 Q64 -12 38 0 L-38 0 Q-64 -12 -70 -70 Q-76 -130 -28 -168 Z", fill:INK, filter:"url(#rough)"}, g); mk("path", {d:taper([[-44,-120],[-52,-76],[-40,-30]], 11), fill:"#efe8d8", opacity:.6}, g); mk("path", {d:"M34 -176 Q108 -160 64 -92", stroke:INK, "stroke-width":14, fill:"none"}, g); }
+    coin(inner($("jobs"), p[0] + (i === 3 ? 146 : 112), p[1] - 30, 1.15, {class:"jc", id:"jc"+i}), INK, GOLD);
+  });
+  // a field of six rows running away from us, a coin at the near end of each
+  for(let i=0;i<6;i++){
+    const xb = 130 + i*164, xt = 330 + i*84, p = []; for(let k=0;k<=10;k++) p.push([xt + (xb-xt)*k/10 + Math.sin(k*1.4+i)*3, 820 + 340*k/10]);
+    const g = mk("g", {class:"rw", id:"rw"+i}, $("rowsF")); mk("path", {d:taper(p, 30), fill:INK, filter:"url(#rough)"}, g);
+    for(let k=1;k<=6;k++){ const u = k/6.5, x = xt + (xb-xt)*u + 20 + 14*u, y = 820 + 340*u, s = .7 + .9*u; mk("path", {d:`M${x} ${y} Q${x-3*s} ${y-16*s} ${x-13*s} ${y-26*s} M${x} ${y} L${x} ${y-34*s} M${x} ${y} Q${x+3*s} ${y-16*s} ${x+13*s} ${y-26*s}`, stroke:"#3f4a2c", "stroke-width":4.5*s, "stroke-linecap":"round", fill:"none"}, g); }
+    coin(inner($("rcoins"), xb, 1206, 1.35, {class:"rc", id:"rc"+i}), INK, GOLD);
+  }
+  // talk again: three bubbles in ink, and the limp purse
+  [[280,760,1.05,0],[660,720,.95,1],[330,980,.9,0]].forEach((b, i) => bubble(inner($("talk2"), b[0], b[1], b[2], {class:"tb", id:"tb"+i}), INK, "#efe8d8", b[3]));
+  purseEmpty(mk("g", {id:"pEin"}, mk("g", {transform:"translate(760 1110) scale(1.25)"}, $("purseE"))), INK, "#efe8d8", "#8a8376");
+  ghost($("purseE"), 760, 1206, RED);
+  mk("path", {id:"stk", d:taper([[150,1060],[480,880],[840,640]], 34), fill:RED, filter:"url(#rough)"}, $("strike"));
+})();
+K.run(function(tl, K){
+  const at = K.at, T = {}, P = K.EP.paper, IR = {immediateRender:false};
+  T.talks = at("talks"); T.about = at("about"); T.work = at("work"); T.purse = at("purse"); T.ends = at("ends"); T.empty = at("empty");
+  T.one = at("The one"); T.digs = at("digs"); T.goes = at("goes"); T.home = at("home"); T.some = at("something");
+  T.in = at("In all"); T.w = [at("all",{from:T.in}), at("labour"), at("there"), at("is"), at("profit")]; T.not = at("Not some"); T.s2 = at("some", {from:T.not}); T.allof = at("All of it");  T.itE = K.end("All of it");
+  T.every = at("Every row"); T.row = at("row"); T.pays = at("pays"); T.little = at("little"); T.talk = at("Talk pays"); T.noth = at("nothing"); T.only = at("It only"); T.poor = at("poor");
+  K.camera(tl, [[0, T.one, 1, 1.04], [T.one, T.in, 1.0, 1.04, 0, -8], [T.in, T.every, 1.0, 1.04, 0, -8], [T.every, T.talk, 1.0, 1.04, 0, -8], [T.talk, P + .6, 1.0, 1.05, 0, -10]]);
+  const swap = (a, b, t) => { if(a) K.hide(tl, a, t - .2, {}, .18); K.show(tl, b, t, {y:14}, .28); };
+  const pop = (sel, t, st, org) => tl.fromTo(sel, {opacity:0, scale:.4, transformOrigin:org||"50% 50%"}, Object.assign({opacity:1, scale:1, duration:.35, ease:"back.out(1.9)", stagger:st||0}, IR), t);
+
+  // 1. hook: bubbles keep coming, the purse drops limp
+  pop("#hb0", .03); pop("#hb1", T.talks); pop("#hb2", T.about); pop("#hb3", T.work);
+  tl.to(".hb", {y:-14, duration:.18, yoyo:true, repeat:5, stagger:.07, ease:"sine.inOut"}, .45);
+  tl.fromTo("#hkPurse", {opacity:0, y:-240}, Object.assign({opacity:1, y:0, duration:.35, ease:"bounce.out"}, IR), T.purse - .15);
+  tl.fromTo("#hkPin", {rotation:-180, svgOrigin:"0 -110"}, Object.assign({rotation:0, duration:.45, ease:"power2.out"}, IR), T.ends + .1);
+  tl.to("#hkPin", {y:-18, duration:.1, yoyo:true, repeat:5, ease:"sine.inOut"}, T.empty);
+
+  // 2. paper bleeds in; the spade digs, coins land in the purse
+  tl.to("#inkbg", {clipPath:"circle(1500px at 540px 1000px)", duration:.7, ease:"power2.in"}, T.one - .45);
+  tl.fromTo("#inkbg canvas", {scale:1}, {scale:1.05, duration:P - T.one, ease:"none"}, T.one);
+  tl.to("#capband", {opacity:1, duration:.35}, T.one - .1);
+  tl.to("#vignette", {opacity:0, duration:.6}, T.one - .3);
+  tl.to("#header", {color:"#8a6a26", duration:.4}, T.one); tl.to("#mark", {color:"rgba(30,28,24,.6)", duration:.4}, T.one);
+  tl.to("#hook", {opacity:0, duration:.25}, T.one - .25);
+  K.hide(tl, "#hkTalk,#hkPurse", T.one - .25, {y:-30}, .25);
+  K.show(tl, "#grd", T.one - .05, {y:20}, .3);
+  swap(null, "#lbDig", T.one + .1);
+  K.show(tl, "#spade", T.one, {y:-180}, .35);
+  tl.set("#hole", {opacity:1}, T.digs);
+  const dig = [T.digs, T.goes, T.home + .05, T.some + .15];
+  dig.forEach((t, i) => { tl.to("#spade", {y:26, duration:.1, ease:"power3.in"}, t - .06); tl.to("#spade", {y:-70, rotation:-10, svgOrigin:"330 1262", duration:.14, ease:"power2.out"}, t + .06); tl.to("#spade", {y:0, rotation:0, svgOrigin:"330 1262", duration:.12}, t + .21);
+    [0,1,2].forEach(k => { const j = i*3 + k; if(j < 9) tl.fromTo("#cl"+j, {opacity:0, x:-150, y:-110 - k*30}, Object.assign({opacity:1, x:0, y:0, duration:.26, ease:"power2.in"}, IR), t + .08 + k*.04); }); });
+  K.show(tl, "#purseF", T.goes, {x:140}, .35);
+  for(let i=0;i<3;i++){ const t = T.home + .1 + i*.24; tl.fromTo("#pc"+i, {opacity:0, y:-130}, Object.assign({opacity:1, y:0, duration:.16, ease:"power1.in"}, IR), t); tl.to("#pc"+i, {opacity:0, x:(1-i)*55, y:110, duration:.14, ease:"power2.in"}, t + .22); tl.to("#purseF", {scaleY:1.05, scaleX:1.03, svgOrigin:"860 1240", duration:.07, yoyo:true, repeat:1}, t + .34); }
+
+  // 3. all labour: five kinds of work on five words; two coins, then all five
+  K.hide(tl, "#spade,#hole,#clods,#purseF", T.in - .22, {}, .2);
+  swap("#lbDig", "#lbAll", T.in);
+  T.w.forEach((t, i) => pop("#jb"+i, t - .06, 0, "50% 100%"));
+  pop(".jc", T.w[4] + .2, .07);
+  swap("#lbAll", "#lbSome", T.not);
+  [1,2,4].forEach((i, k) => { tl.to("#jc"+i, {opacity:0, scale:.5, transformOrigin:"50% 50%", duration:.15}, T.not + k*.05); tl.to("#jb"+i, {opacity:.25, duration:.2}, T.not + k*.05); });
+  swap("#lbSome", "#lbAll2", T.allof);
+  [1,2,4].forEach((i, k) => { tl.to("#jb"+i, {opacity:1, duration:.15}, T.allof + k*.1); tl.to("#jc"+i, {opacity:1, scale:1, duration:.25, ease:"back.out(2.4)"}, T.allof + k*.1); });
+  tl.to(".jb", {y:-16, duration:.13, yoyo:true, repeat:1, stagger:.07, ease:"sine.out"}, T.itE - .05);
+
+  // 4. every row pays
+  K.hide(tl, ".jb,.jc", T.every - .22, {}, .2);
+  swap("#lbAll2", "#lbRow", T.every);
+  tl.set("#rowsF", {opacity:1}, T.every - .05);
+  const step = (T.little + .3 - T.every)/6;
+  for(let i=0;i<6;i++){ tl.fromTo("#rw"+i, {opacity:0, y:-50}, Object.assign({opacity:1, y:0, duration:.25, ease:K.E}, IR), T.every + i*step*.9); pop("#rc"+i, T.every + .2 + i*step); }
+  tl.to("#rcoins .rc", {y:-16, duration:.12, yoyo:true, repeat:1, stagger:.06, ease:"sine.out"}, T.little + .45);
+
+  // 5. talk pays nothing: bubbles, limp purse, red stroke, then it all thins out
+  K.hide(tl, "#rowsF,.rc", T.talk - .22, {}, .2);
+  swap("#lbRow", "#lbTalk", T.talk);
+  [0,1,2].forEach(i => pop("#tb"+i, T.talk + i*.16));
+  tl.fromTo("#purseE", {opacity:0, y:-160}, Object.assign({opacity:1, y:0, duration:.3, ease:"bounce.out"}, IR), T.talk + .45);
+  tl.fromTo("#strike", {opacity:0, scale:.1, svgOrigin:"150 1060"}, Object.assign({opacity:1, scale:1, duration:.28, ease:"power3.out"}, IR), T.noth);
+  swap("#lbTalk", "#lbPoor", T.only);
+  tl.to("#strike", {opacity:0, duration:.2}, T.only);
+  [0,1,2].forEach(i => tl.to("#tb"+i, {opacity:0, scale:1.25, y:-90, transformOrigin:"50% 50%", duration:.35, ease:"power1.in"}, T.only + .15 + i*.2));
+  tl.to("#purseE", {scale:1.25, svgOrigin:"760 1240", y:0, x:-220, duration:.6, ease:"power2.inOut"}, T.only + .35);
+  tl.to("#pEin", {y:-20, duration:.1, yoyo:true, repeat:5, ease:"sine.inOut"}, T.poor);
+});
